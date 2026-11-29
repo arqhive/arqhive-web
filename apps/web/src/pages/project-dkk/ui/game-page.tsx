@@ -19,7 +19,7 @@ export function ProjectDkkGamePage({ game }: { readonly game: CatalogGame }) {
         href="/project-dkk"
         className="inline-block text-ink-sub text-sm underline underline-offset-4 hover:text-stamp"
       >
-        <span aria-hidden="true">← </span>프로젝트 DKK 작품 목록
+        <span aria-hidden="true">← </span>프로젝트 DKK 목록
       </Link>
       <header className="space-y-2 border-stamp border-t-4 pt-4">
         <h1 className="break-keep font-bold font-title text-3xl leading-tight wrap-anywhere sm:text-5xl">
