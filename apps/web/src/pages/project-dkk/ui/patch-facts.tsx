@@ -30,6 +30,14 @@ function ReviewList({ notes }: { readonly notes: readonly string[] }) {
   );
 }
 
+function HardwareStatus({ hardware }: { readonly hardware: string }) {
+  return hardware === '확인 못함' ? (
+    <span className="font-semibold text-stamp">제보를 기다립니다</span>
+  ) : (
+    hardware
+  );
+}
+
 export function PatchFacts({
   game,
   patchVersion,
@@ -80,7 +88,9 @@ export function PatchFacts({
               <dt className="text-ink-sub">에뮬레이터</dt>
               <dd className="min-w-0 break-keep wrap-anywhere">{details.emulators.join(', ')}</dd>
               <dt className="text-ink-sub">실기</dt>
-              <dd>{details.hardware}</dd>
+              <dd>
+                <HardwareStatus hardware={details.hardware} />
+              </dd>
             </dl>
           </section>
           <section className="space-y-2 border-line border-t pt-4">
