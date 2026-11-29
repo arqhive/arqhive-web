@@ -1,60 +1,66 @@
 [
   {
+    "slug": "donkey-kong-country-sfc",
     "name": "슈퍼 동키콩",
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 1994,
     "releaseMonth": 11,
-    "releaseDay": 26,
+    "releaseDay": 18,
     "platform": "SFC",
     "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.com/jp/games/feature/nintendo-classics/s-2055_j/index.html"
+    "releaseRegion": "UK",
+    "releaseSource": "https://www.raregamer.co.uk/games/donkey-kong-country-rare-retrospective/"
   },
   {
+    "slug": "donkey-kong-land",
     "name": "슈퍼 동키콩 GB",
     "northAmericanName": "동키콩 랜드",
     "releaseYear": 1995,
-    "releaseMonth": 7,
-    "releaseDay": 27,
+    "releaseMonth": 6,
+    "releaseDay": 26,
     "platform": "GB",
     "series": "동키콩 랜드",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n02/dmg/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.copyrightencyclopedia.com/donkey-kong-country-bad-hair-day-and-26-other-titles-donkey-3/"
   },
   {
+    "slug": "donkey-kong-country-2-sfc",
     "name": "슈퍼 동키콩 2 딕시 & 디디",
     "northAmericanName": "동키콩 컨트리 2 디디의 콩 퀘스트",
     "releaseYear": 1995,
     "releaseMonth": 11,
-    "releaseDay": 21,
+    "releaseDay": 20,
     "platform": "SFC",
     "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/wii/vc/vc_sdk2/vc_sdk2_01.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendolife.com/games/snes/donkey_kong_country_2_diddys_kong_quest"
   },
   {
+    "slug": "donkey-kong-land-2",
     "name": "동키콩 랜드",
     "northAmericanName": "동키콩 랜드 2",
     "releaseYear": 1996,
-    "releaseMonth": 11,
+    "releaseMonth": 9,
     "releaseDay": 23,
     "platform": "GB",
     "series": "동키콩 랜드",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n02/dmg/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.copyrightencyclopedia.com/donkey-kong-country-bad-hair-day-and-26-other-titles-donkey-3/"
   },
   {
+    "slug": "donkey-kong-country-3-sfc",
     "name": "슈퍼 동키콩 3 수수께끼의 크레미스 섬",
     "northAmericanName": "동키콩 컨트리 3 딕시콩의 더블 트러블",
     "releaseYear": 1996,
     "releaseMonth": 11,
-    "releaseDay": 23,
+    "releaseDay": 18,
     "platform": "SFC",
     "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/wii/vc/vc_sdk3/vc_sdk3_01.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.virtual-boy.com/events/e3-1996/articles/733030/"
   },
   {
+    "slug": "diddy-kong-racing",
     "name": "디디콩 레이싱",
     "northAmericanName": "디디콩 레이싱",
     "releaseYear": 1997,
@@ -66,50 +72,56 @@
     "releaseSource": "https://www.nintendo.co.jp/n01/n64/software/1997.html"
   },
   {
+    "slug": "donkey-kong-64",
     "name": "동키콩 64",
     "northAmericanName": "동키콩 64",
     "releaseYear": 1999,
-    "releaseMonth": 12,
-    "releaseDay": 10,
+    "releaseMonth": 11,
+    "releaseDay": 22,
     "platform": "N64",
     "series": "동키콩 64",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n01/n64/software/1999.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.mariowiki.com/Donkey_Kong_64"
   },
   {
+    "slug": "donkey-kong-land-3",
     "name": "동키콩 GB 딩키콩 & 딕시콩",
     "northAmericanName": "동키콩 랜드 3",
-    "releaseYear": 2000,
-    "releaseMonth": 1,
-    "releaseDay": 28,
-    "platform": "GBC",
-    "series": "동키콩 랜드",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n02/dmg/ad3j/index.html"
-  },
-  {
-    "name": "동키콩 2001",
-    "northAmericanName": "동키콩 컨트리",
-    "releaseYear": 2001,
-    "releaseMonth": 1,
+    "releaseYear": 1997,
+    "releaseMonth": 10,
     "releaseDay": 21,
     "platform": "GBC",
-    "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n02/dmg/index.html"
+    "series": "동키콩 랜드",
+    "releaseRegion": "NA",
+    "releasePlatform": "GB",
+    "releaseSource": "https://www.copyrightencyclopedia.com/donkey-kong-country-bad-hair-day-and-26-other-titles-donkey-3/"
   },
   {
+    "slug": "donkey-kong-2001",
+    "name": "동키콩 2001",
+    "northAmericanName": "동키콩 컨트리",
+    "releaseYear": 2000,
+    "releaseMonth": 11,
+    "releaseDay": 17,
+    "platform": "GBC",
+    "series": "슈퍼 동키콩",
+    "releaseRegion": "EU",
+    "releaseSource": "https://www.nintendo.com/en-gb/Games/Game-Boy-Color/Donkey-Kong-Country-265889.html"
+  },
+  {
+    "slug": "donkey-kong-country-gba",
     "name": "슈퍼 동키콩",
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 2003,
-    "releaseMonth": 12,
-    "releaseDay": 12,
+    "releaseMonth": 6,
+    "releaseDay": 6,
     "platform": "GBA",
     "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n08/a5nj/index.html"
+    "releaseRegion": "EU",
+    "releaseSource": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Donkey-Kong-Country-266551.html"
   },
   {
+    "slug": "donkey-konga",
     "name": "동키콩가",
     "northAmericanName": "동키콩가",
     "releaseYear": 2003,
@@ -121,28 +133,31 @@
     "releaseSource": "https://www.nintendo.co.jp/ngc/gkgj/index.html"
   },
   {
+    "slug": "mario-vs-donkey-kong",
     "name": "마리오 vs. 동키콩",
     "northAmericanName": "마리오 vs. 동키콩",
     "releaseYear": 2004,
-    "releaseMonth": 6,
-    "releaseDay": 10,
+    "releaseMonth": 5,
+    "releaseDay": 24,
     "platform": "GBA",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n08/before/n2005_b01.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2005/050126e.pdf"
   },
   {
+    "slug": "donkey-kong-country-2-gba",
     "name": "슈퍼 동키콩 2",
     "northAmericanName": "동키콩 컨트리 2",
     "releaseYear": 2004,
-    "releaseMonth": 7,
-    "releaseDay": 1,
+    "releaseMonth": 6,
+    "releaseDay": 25,
     "platform": "GBA",
     "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n08/b2dj/index.html"
+    "releaseRegion": "EU",
+    "releaseSource": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Donkey-Kong-Country-2-266562.html"
   },
   {
+    "slug": "donkey-konga-2",
     "name": "동키콩가 2 히트송 퍼레이드",
     "northAmericanName": "동키콩가 2",
     "releaseYear": 2004,
@@ -154,6 +169,7 @@
     "releaseSource": "https://www.nintendo.co.jp/ngc/gy2j/index.html"
   },
   {
+    "slug": "donkey-kong-jungle-beat-gc",
     "name": "동키콩 정글 비트",
     "northAmericanName": "동키콩 정글 비트",
     "releaseYear": 2004,
@@ -165,6 +181,7 @@
     "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2005/050126e.pdf"
   },
   {
+    "slug": "donkey-konga-3",
     "name": "동키콩가 3 무한 리필! 봄철 갓 딴 50곡",
     "northAmericanName": null,
     "releaseYear": 2005,
@@ -176,28 +193,31 @@
     "releaseSource": "https://www.nintendo.co.jp/ngc/gy3j/index.html"
   },
   {
+    "slug": "dk-king-of-swing",
     "name": "대롱대롱 동키",
     "northAmericanName": "DK 킹 오브 스윙",
     "releaseYear": 2005,
-    "releaseMonth": 5,
-    "releaseDay": 19,
+    "releaseMonth": 2,
+    "releaseDay": 4,
     "platform": "GBA",
     "series": "클라이머 시리즈",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n08/bbkj/index.html"
+    "releaseRegion": "EU",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2005/050527.pdf"
   },
   {
+    "slug": "donkey-kong-country-3-gba",
     "name": "슈퍼 동키콩 3",
     "northAmericanName": "동키콩 컨트리 3",
     "releaseYear": 2005,
-    "releaseMonth": 12,
-    "releaseDay": 1,
+    "releaseMonth": 11,
+    "releaseDay": 4,
     "platform": "GBA",
     "series": "슈퍼 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/n08/bdqj/index.html"
+    "releaseRegion": "EU",
+    "releaseSource": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Donkey-Kong-Country-3-266573.html"
   },
   {
+    "slug": "diddy-kong-racing-ds",
     "name": "디디콩 레이싱 DS",
     "northAmericanName": "디디콩 레이싱 DS",
     "releaseYear": 2007,
@@ -209,17 +229,19 @@
     "releaseSource": "https://www.sec.gov/Archives/edgar/vprr/0702/07023161.pdf"
   },
   {
+    "slug": "mario-vs-donkey-kong-2",
     "name": "마리오 vs. 동키콩 2 미니미니 대행진!",
     "northAmericanName": "마리오 vs. 동키콩 2: 미니들의 행진",
-    "releaseYear": 2007,
-    "releaseMonth": 4,
-    "releaseDay": 12,
+    "releaseYear": 2006,
+    "releaseMonth": 9,
+    "releaseDay": 25,
     "platform": "NDS",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/ds/amqj/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2007/070125e.pdf"
   },
   {
+    "slug": "donkey-kong-barrel-blast",
     "name": "동키콩 나무통 제트 레이스",
     "northAmericanName": "동키콩 배럴 블라스트",
     "releaseYear": 2007,
@@ -231,6 +253,7 @@
     "releaseSource": "https://www.nintendo.co.jp/wii/rdkj/index.html"
   },
   {
+    "slug": "dk-jungle-climber",
     "name": "동키콩 정글 클라이머",
     "northAmericanName": "DK: 정글 클라이머",
     "releaseYear": 2007,
@@ -242,6 +265,7 @@
     "releaseSource": "https://www.nintendo.co.jp/ds/softlist/n2007.html"
   },
   {
+    "slug": "donkey-kong-jungle-beat-wii",
     "name": "Wii로 즐기는 동키콩 정글 비트",
     "northAmericanName": "뉴 플레이 컨트롤! 동키콩 정글 비트",
     "releaseYear": 2008,
@@ -253,50 +277,55 @@
     "releaseSource": "https://www.nintendo.co.jp/wii/r49j/index.html"
   },
   {
+    "slug": "mario-vs-donkey-kong-minis-march-again",
     "name": "마리오 vs. 동키콩 미니미니 재행진!",
     "northAmericanName": "마리오 vs. 동키콩: 미니들의 재행진!",
     "releaseYear": 2009,
-    "releaseMonth": 10,
-    "releaseDay": 7,
+    "releaseMonth": 6,
+    "releaseDay": 8,
     "platform": "NDS",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/ds/dsiware/kdmj/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.gamespot.com/articles/mario-vs-donkey-kong-return-exclusively-to-dsiware/1100-6210846/"
   },
   {
+    "slug": "mario-vs-donkey-kong-mini-land-mayhem",
     "name": "마리오 vs. 동키콩 돌격! 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 미니랜드 대소동!",
     "releaseYear": 2010,
-    "releaseMonth": 12,
-    "releaseDay": 2,
+    "releaseMonth": 11,
+    "releaseDay": 14,
     "platform": "NDS",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/ds/v2gj/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2011/110128e.pdf"
   },
   {
+    "slug": "donkey-kong-returns",
     "name": "동키콩 리턴즈",
     "northAmericanName": "동키콩 컨트리 리턴즈",
     "releaseYear": 2010,
-    "releaseMonth": 12,
-    "releaseDay": 9,
+    "releaseMonth": 11,
+    "releaseDay": 21,
     "platform": "Wii",
     "series": "동키콩 리턴즈",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/wii/sf8j/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2011/110128e.pdf"
   },
   {
+    "slug": "mario-and-donkey-kong-minis-on-the-move",
     "name": "마리오 AND 동키콩 미니미니 카니발",
     "northAmericanName": "마리오와 동키콩: 미니들의 이동 작전",
     "releaseYear": 2013,
-    "releaseMonth": 7,
-    "releaseDay": 24,
+    "releaseMonth": 5,
+    "releaseDay": 9,
     "platform": "3DS",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/3ds/dl/jb7j/index.html"
+    "releaseRegion": "EU",
+    "releaseSource": "https://www.nintendo.com/en-gb/Games/Nintendo-3DS-download-software/Mario-and-Donkey-Kong-Minis-on-the-Move-755053.html"
   },
   {
+    "slug": "donkey-kong-tropical-freeze",
     "name": "동키콩 트로피컬 프리즈",
     "northAmericanName": "동키콩 컨트리 트로피컬 프리즈",
     "releaseYear": 2014,
@@ -308,28 +337,31 @@
     "releaseSource": "https://www.nintendo.co.jp/wiiu/arkj/index.html"
   },
   {
+    "slug": "mario-vs-donkey-kong-tipping-stars-3ds",
     "name": "마리오 vs. 동키콩 다 함께 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 티핑 스타즈",
     "releaseYear": 2015,
     "releaseMonth": 3,
-    "releaseDay": 19,
+    "releaseDay": 5,
     "platform": "3DS",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2015/150507_4.pdf"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2015/150507_4e.pdf"
   },
   {
+    "slug": "mario-vs-donkey-kong-tipping-stars-wii-u",
     "name": "마리오 vs. 동키콩 다 함께 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 티핑 스타즈",
     "releaseYear": 2015,
     "releaseMonth": 3,
-    "releaseDay": 19,
+    "releaseDay": 5,
     "platform": "Wii U",
     "series": "마리오 vs. 동키콩",
-    "releaseRegion": "JP",
-    "releaseSource": "https://www.nintendo.co.jp/wiiu/wafj/index.html"
+    "releaseRegion": "NA",
+    "releaseSource": "https://www.nintendo.co.jp/ir/pdf/2015/150507_4e.pdf"
   },
   {
+    "slug": "mini-mario-amiibo-challenge-wii-u",
     "name": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "northAmericanName": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "releaseYear": 2016,
@@ -341,6 +373,7 @@
     "releaseSource": "https://www.nintendo.co.jp/wiiu/ap5j/index.html"
   },
   {
+    "slug": "mini-mario-amiibo-challenge-3ds",
     "name": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "northAmericanName": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "releaseYear": 2016,
