@@ -203,11 +203,11 @@ export function DkkComments({
     <section aria-labelledby={titleId} className="space-y-4 border-line border-t pt-6 sm:pt-8">
       <div className="space-y-1">
         <h2 id={titleId} className="font-bold font-title text-2xl">
-          댓글
+          의견 및 제보
         </h2>
         <p className="text-ink-sub text-sm">
-          로그인 없이 작성할 수 있습니다. DKK 전체에서 댓글과 답글을 합산해 IP당 한 시간에 한 번
-          작성할 수 있습니다.
+          로그인 없이 작성할 수 있습니다. 의견이나 제보 등 남기고 싶은 내용을 자유롭게 작성해
+          주세요. DKK 전체에서 댓글과 답글을 합산해 IP당 한 시간에 한 번 작성할 수 있습니다.
         </p>
       </div>
       <CommentForm

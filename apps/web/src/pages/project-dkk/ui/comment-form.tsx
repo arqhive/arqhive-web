@@ -146,7 +146,7 @@ export function CommentForm({
           />
         </label>
         <label className="min-w-0 space-y-1 text-sm">
-          <span>{target ? '답글' : '댓글'}</span>
+          <span>내용</span>
           <textarea
             ref={bodyRef}
             name="body"
