@@ -1,12 +1,17 @@
 'use client';
 
+import {
+  COMMENT_NICKNAME_MAX_LENGTH,
+  COMMENT_NICKNAME_PATTERN,
+  cleanCommentNickname,
+} from '@arqhive/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { type Ref, useRef, useState } from 'react';
 import { commentsKey, postComment, type ReplyTarget } from '../api/comments.ts';
 import { CommentChallenge } from './comment-challenge.tsx';
 
 const fieldClass =
-  'w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-stamp';
+  'block min-h-9 w-full rounded-lg border border-line bg-paper px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-stamp sm:px-3';
 const nextTime = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul',
   hour: 'numeric',
@@ -17,6 +22,15 @@ const errors: Readonly<Record<string, string>> = {
   owner: '운영자 키가 올바르지 않습니다.',
   bot: '봇 확인을 다시 한 뒤 보내 주세요.',
 };
+
+function cleanNicknameInput(input: HTMLInputElement) {
+  const cleaned = cleanCommentNickname(input.value);
+  if (cleaned !== input.value) {
+    const cursor = cleanCommentNickname(input.value.slice(0, input.selectionStart ?? undefined));
+    input.value = cleaned;
+    input.setSelectionRange(cursor.length, cursor.length);
+  }
+}
 
 function resultMessage(result: Awaited<ReturnType<typeof postComment>>, reply: boolean) {
   if (result.ok) {
@@ -98,7 +112,7 @@ export function CommentForm({
         event.preventDefault();
         return submit(event.currentTarget, target?.id);
       }}
-      className="space-y-3 rounded-xl border border-line bg-card/50 p-4 sm:p-5"
+      className="space-y-2.5 rounded-xl border border-line bg-card/50 p-3 sm:p-4"
     >
       {target ? (
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
@@ -112,28 +126,38 @@ export function CommentForm({
           </button>
         </div>
       ) : null}
-      <label className="block max-w-xs space-y-1 text-sm">
-        <span>닉네임</span>
-        <input
-          name="nickname"
-          autoComplete="nickname"
-          maxLength={24}
-          required={true}
-          className={fieldClass}
-        />
-      </label>
-      <label className="block space-y-1 text-sm">
-        <span>{target ? '답글' : '댓글'}</span>
-        <textarea
-          ref={bodyRef}
-          name="body"
-          rows={3}
-          maxLength={1000}
-          required={true}
-          readOnly={isPending}
-          className={`${fieldClass} resize-y`}
-        />
-      </label>
+      <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-3">
+        <label className="space-y-1 text-sm">
+          <span>닉네임</span>
+          <input
+            name="nickname"
+            autoComplete="nickname"
+            placeholder="한글 10자"
+            maxLength={COMMENT_NICKNAME_MAX_LENGTH}
+            pattern={COMMENT_NICKNAME_PATTERN}
+            onInput={({ currentTarget, nativeEvent }) => {
+              if (!(nativeEvent instanceof InputEvent && nativeEvent.isComposing)) {
+                cleanNicknameInput(currentTarget);
+              }
+            }}
+            onCompositionEnd={({ currentTarget }) => cleanNicknameInput(currentTarget)}
+            required={true}
+            className={fieldClass}
+          />
+        </label>
+        <label className="min-w-0 space-y-1 text-sm">
+          <span>{target ? '답글' : '댓글'}</span>
+          <textarea
+            ref={bodyRef}
+            name="body"
+            rows={1}
+            maxLength={1000}
+            required={true}
+            readOnly={isPending}
+            className={`${fieldClass} resize-y`}
+          />
+        </label>
+      </div>
       <details className="text-ink-sub text-xs">
         <summary className="w-fit">운영자 작성</summary>
         <label className="mt-2 block max-w-xs space-y-1">
@@ -147,8 +171,8 @@ export function CommentForm({
           />
         </label>
       </details>
-      <CommentChallenge key={attempt} siteKey={siteKey} onToken={setToken} />
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <CommentChallenge key={attempt} siteKey={siteKey} onToken={setToken} />
         <button
           type="submit"
           disabled={token === null || isPending}

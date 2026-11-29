@@ -1,4 +1,5 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
+import { COMMENT_NICKNAME_PATTERN } from '@arqhive/shared';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
@@ -9,7 +10,7 @@ import { insertComment, listComments } from './store.ts';
 
 const gameSlugs = new Set(projectDkkGames.map((game) => game.slug));
 const commentId = /^\d{13}-[0-9a-f-]{36}$/u;
-const nicknameLimit = 24;
+const validNickname = new RegExp(`^${COMMENT_NICKNAME_PATTERN}$`, 'u');
 const bodyTextLimit = 1000;
 const requestBytes = 16_384;
 const ownerKeyMinLength = 32;
@@ -27,7 +28,7 @@ const codes = {
 
 function formText(form: FormData, name: string): string {
   const value = form.get(name);
-  return typeof value === 'string' ? value.trim() : '';
+  return typeof value === 'string' ? value : '';
 }
 
 async function operatorAuthorized(secret: string | undefined, authorization: string) {
@@ -98,13 +99,11 @@ export const dkkCommentsRoute = new Hono<{ Bindings: ApiEnv }>()
     if (!form) {
       return c.json({ ok: false, code: 'invalid' } as const, codes.invalid);
     }
-    const nickname = formText(form, 'nickname');
-    const body = formText(form, 'body');
-    const parentId = formText(form, 'parent') || null;
+    const nickname = formText(form, 'nickname').normalize('NFC');
+    const body = formText(form, 'body').trim();
+    const parentId = formText(form, 'parent').trim() || null;
     if (
-      !nickname ||
-      nickname.length > nicknameLimit ||
-      !body ||
+      !(validNickname.test(nickname) && body) ||
       body.length > bodyTextLimit ||
       (parentId !== null && !commentId.test(parentId))
     ) {
@@ -113,7 +112,7 @@ export const dkkCommentsRoute = new Hono<{ Bindings: ApiEnv }>()
 
     const check = await verifyTurnstile(
       turnstileSecret,
-      formText(form, 'cf-turnstile-response'),
+      formText(form, 'cf-turnstile-response').trim(),
       ip,
     );
     if (!check.ok) {
