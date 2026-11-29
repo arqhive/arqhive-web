@@ -43,7 +43,30 @@ export function ProjectDkkGamePage({
             <TitleScreen game={game} />
           )}
           {story ? (
-            <MarkdownBody markdown={story.paragraphs.join('\n\n')} variant="reading" />
+            <div className="space-y-2">
+              <MarkdownBody markdown={story.paragraphs.join('\n\n')} variant="reading" />
+              {story.source ? (
+                <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-ink-sub text-xs">
+                  <span className="font-semibold">출처</span>
+                  <span>{story.source.title}</span>
+                  <span className="inline-flex gap-x-1 whitespace-nowrap">
+                    {story.source.links.map(({ label, href }, index) => (
+                      <span key={href}>
+                        {index > 0 ? <span aria-hidden="true">· </span> : null}
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline underline-offset-2 hover:text-stamp"
+                        >
+                          {label}
+                        </a>
+                      </span>
+                    ))}
+                  </span>
+                </p>
+              ) : null}
+            </div>
           ) : null}
         </div>
         <PatchFacts game={game} patchVersion={patchVersion} />
