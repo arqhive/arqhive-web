@@ -8,6 +8,7 @@ export function PatchFacts({
   readonly patchVersion: string | undefined;
 }) {
   const details = game.patchDetails;
+  const reviewNotes = details?.reviewNotes ?? [];
 
   return (
     <div className="min-w-0 space-y-5 text-sm sm:text-base">
@@ -60,6 +61,18 @@ export function PatchFacts({
                 <em>일본어는 한 글자도 남지 않았습니다.</em>
               </p>
             ) : null}
+          </section>
+          <section className="space-y-2 border-line border-t pt-4">
+            <h2 className="font-bold font-title">작업자 검수 내역</h2>
+            {reviewNotes.length === 0 ? (
+              <p className="text-ink-sub">검수 내역을 정리 중입니다.</p>
+            ) : (
+              <ul className="list-disc space-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
+                {reviewNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            )}
           </section>
         </>
       ) : null}
