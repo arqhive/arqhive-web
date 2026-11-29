@@ -8,7 +8,10 @@ const SORT_OPTIONS = {
 } as const;
 
 type SortOrder = keyof typeof SORT_OPTIONS;
-type CatalogGame = ProjectDkkGame & { readonly titleScreen?: string };
+type CatalogGame = ProjectDkkGame & {
+  readonly titleScreen?: string;
+  readonly patchVersion?: string;
+};
 
 function groupCatalog(games: readonly CatalogGame[], order: SortOrder) {
   const chronological = games.toSorted(

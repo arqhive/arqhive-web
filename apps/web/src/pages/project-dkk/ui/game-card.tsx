@@ -18,7 +18,7 @@ export function GameCard({
       data-dkk-card={game.slug}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
     >
-      <TitleScreen game={game} patchVersion="vn.n" />
+      <TitleScreen game={game} patchVersion={game.patchVersion ?? 'vn.n'} />
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex flex-1 flex-col gap-0.5">
           <Heading className="break-keep font-bold font-title text-base leading-tight wrap-anywhere group-hover:text-stamp sm:text-lg">

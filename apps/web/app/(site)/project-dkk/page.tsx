@@ -1,6 +1,6 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { Metadata } from 'next';
-import { ProjectDkkCatalog, withTitleScreen } from '@/pages/project-dkk';
+import { fetchDkkPatchVersions, ProjectDkkCatalog, withTitleScreen } from '@/pages/project-dkk';
 import { pageMetadata } from '@/shared/lib';
 
 // biome-ignore lint/security/noSecrets: 공개 페이지의 한국어 소개 문구다.
@@ -12,7 +12,16 @@ export const metadata: Metadata = pageMetadata({
   path: '/project-dkk',
 });
 
-export default function ProjectDkkRoute() {
+// GitHub 릴리스 데이터의 캐시(GITHUB_CACHE_SECONDS)와 같은 주기로 목록을 갱신한다.
+export const revalidate = 600;
+
+export default async function ProjectDkkRoute() {
+  const patchVersions = await fetchDkkPatchVersions();
+  const games = projectDkkGames.map((game) => {
+    const preview = withTitleScreen(game);
+    const patchVersion = patchVersions[game.slug];
+    return patchVersion === undefined ? preview : { ...preview, patchVersion };
+  });
   const completedPatches = projectDkkGames.filter((game) => game.patchCompleted === true).length;
 
   return (
@@ -26,7 +35,7 @@ export default function ProjectDkkRoute() {
           {projectDkkGames.length}개 중 {completedPatches}개의 패치가 만들어졌습니다.
         </p>
       </header>
-      <ProjectDkkCatalog games={projectDkkGames.map(withTitleScreen)} />
+      <ProjectDkkCatalog games={games} />
     </div>
   );
 }
