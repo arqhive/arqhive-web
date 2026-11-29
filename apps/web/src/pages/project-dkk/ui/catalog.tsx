@@ -40,7 +40,7 @@ export function ProjectDkkCatalog({ games }: { readonly games: readonly Released
 
   return (
     <div ref={contentRef} className="space-y-8">
-      <fieldset className="flex gap-1 border-line border-y py-3 sm:gap-2">
+      <fieldset className="flex gap-1 border-line border-y py-3 max-md:sticky max-md:top-[env(safe-area-inset-top)] max-md:z-20 max-md:justify-around max-md:bg-paper sm:gap-2">
         <legend className="sr-only">작품 정렬</legend>
         {sortOrders.map((option) => (
           <button
