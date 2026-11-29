@@ -1,0 +1,44 @@
+.dkk-screenshot-gallery {
+  --dkk-slide-offset: 100%;
+}
+
+.dkk-screenshot-gallery[data-direction="previous"] {
+  --dkk-slide-offset: -100%;
+}
+
+.dkk-screenshot-gallery [data-slide="exit"] {
+  visibility: hidden;
+}
+
+@media (hover: none) {
+  .dkk-gallery-chevron {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dkk-screenshot-gallery [data-slide="enter"] {
+    animation: dkk-slide-in 300ms ease-out both;
+  }
+
+  .dkk-screenshot-gallery [data-slide="exit"] {
+    animation: dkk-slide-out 300ms ease-out both;
+  }
+}
+
+@keyframes dkk-slide-in {
+  from {
+    transform: translateX(var(--dkk-slide-offset));
+  }
+}
+
+@keyframes dkk-slide-out {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    transform: translateX(calc(-1 * var(--dkk-slide-offset)));
+    visibility: hidden;
+  }
+}

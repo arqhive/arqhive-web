@@ -2,6 +2,27 @@ import Image from 'next/image';
 import type { CatalogGame } from '../model/catalog.ts';
 import './title-screen.css';
 
+export function ScreenshotImage({
+  src,
+  alt,
+  loading,
+}: {
+  readonly src: string;
+  readonly alt: string;
+  readonly loading?: 'eager';
+}) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill={true}
+      unoptimized={true}
+      loading={loading}
+      className="bg-neutral-950 object-contain [image-rendering:pixelated]"
+    />
+  );
+}
+
 export function TitleScreen({
   game,
   patchVersion,
@@ -17,13 +38,7 @@ export function TitleScreen({
         </span>
       ) : null}
       {game.titleScreen ? (
-        <Image
-          src={game.titleScreen}
-          alt={`${game.name} 타이틀 화면`}
-          fill={true}
-          unoptimized={true}
-          className="bg-neutral-950 object-contain [image-rendering:pixelated]"
-        />
+        <ScreenshotImage src={game.titleScreen} alt={`${game.name} 타이틀 화면`} />
       ) : (
         <span className="flex flex-col items-center gap-2.5">
           <span

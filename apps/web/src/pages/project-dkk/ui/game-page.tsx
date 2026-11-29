@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { type CatalogGame, gameRelease, gameTitle } from '../model/catalog.ts';
+import { ScreenshotGallery } from './screenshot-gallery.tsx';
 import { TitleScreen } from './title-screen.tsx';
 
 const REGIONS = new Map([
@@ -9,9 +10,16 @@ const REGIONS = new Map([
   ['UK', '영국'],
 ]);
 
-export function ProjectDkkGamePage({ game }: { readonly game: CatalogGame }) {
+export function ProjectDkkGamePage({
+  game,
+  screenshots,
+}: {
+  readonly game: CatalogGame;
+  readonly screenshots: readonly string[];
+}) {
   const release = gameRelease(game);
   const region = REGIONS.get(game.releaseRegion) ?? game.releaseRegion;
+  const images = game.titleScreen ? [game.titleScreen, ...screenshots] : screenshots;
 
   return (
     <article className="space-y-6">
@@ -31,7 +39,11 @@ export function ProjectDkkGamePage({ game }: { readonly game: CatalogGame }) {
         <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
-        <TitleScreen game={game} />
+        {images.length > 0 ? (
+          <ScreenshotGallery game={game} images={images} />
+        ) : (
+          <TitleScreen game={game} />
+        )}
         <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 border-line border-y py-4 text-sm sm:text-base">
           <dt className="text-ink-sub">기종</dt>
           <dd className="font-num font-semibold">{game.platform}</dd>
