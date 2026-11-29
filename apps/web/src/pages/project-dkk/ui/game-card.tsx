@@ -1,13 +1,12 @@
-import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
-import { gameRelease, gameTitle } from '../model/catalog.ts';
+import { type CatalogGame, gameRelease, gameTitle } from '../model/catalog.ts';
 import { TitleScreen } from './title-screen.tsx';
 
 export function GameCard({
   game,
   grouped,
 }: {
-  readonly game: ProjectDkkGame;
+  readonly game: CatalogGame;
   readonly grouped: boolean;
 }) {
   const release = gameRelease(game);
@@ -19,7 +18,7 @@ export function GameCard({
       data-dkk-card={game.slug}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
     >
-      <TitleScreen patchVersion="vn.n" />
+      <TitleScreen game={game} patchVersion="vn.n" />
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex flex-1 flex-col gap-0.5">
           <Heading className="break-keep font-bold font-title text-base leading-tight wrap-anywhere group-hover:text-stamp sm:text-lg">

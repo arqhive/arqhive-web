@@ -1,7 +1,7 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ProjectDkkGamePage } from '@/pages/project-dkk';
+import { ProjectDkkGamePage, withTitleScreen } from '@/pages/project-dkk';
 import { pageMetadata } from '@/shared/lib';
 
 type Props = PageProps<'/project-dkk/[slug]'>;
@@ -31,5 +31,5 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function ProjectDkkGameRoute(props: Props) {
-  return <ProjectDkkGamePage game={await getGame(props)} />;
+  return <ProjectDkkGamePage game={withTitleScreen(await getGame(props))} />;
 }

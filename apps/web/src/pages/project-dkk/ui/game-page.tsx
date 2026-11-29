@@ -1,6 +1,5 @@
-import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
-import { gameRelease, gameTitle } from '../model/catalog.ts';
+import { type CatalogGame, gameRelease, gameTitle } from '../model/catalog.ts';
 import { TitleScreen } from './title-screen.tsx';
 
 const REGIONS = new Map([
@@ -10,7 +9,7 @@ const REGIONS = new Map([
   ['UK', '영국'],
 ]);
 
-export function ProjectDkkGamePage({ game }: { readonly game: ProjectDkkGame }) {
+export function ProjectDkkGamePage({ game }: { readonly game: CatalogGame }) {
   const release = gameRelease(game);
   const region = REGIONS.get(game.releaseRegion) ?? game.releaseRegion;
 
@@ -32,7 +31,7 @@ export function ProjectDkkGamePage({ game }: { readonly game: ProjectDkkGame }) 
         <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
-        <TitleScreen />
+        <TitleScreen game={game} />
         <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 border-line border-y py-4 text-sm sm:text-base">
           <dt className="text-ink-sub">기종</dt>
           <dd className="font-num font-semibold">{game.platform}</dd>
