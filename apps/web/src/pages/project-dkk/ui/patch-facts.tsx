@@ -1,5 +1,15 @@
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
 
+function ReviewList({ notes }: { readonly notes: readonly string[] }) {
+  return (
+    <ul className="list-disc space-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
+      {notes.map((note) => (
+        <li key={note}>{note}</li>
+      ))}
+    </ul>
+  );
+}
+
 export function PatchFacts({
   game,
   patchVersion,
@@ -9,6 +19,7 @@ export function PatchFacts({
 }) {
   const details = game.patchDetails;
   const reviewNotes = details?.reviewNotes ?? [];
+  const unverifiedReviewNotes = details?.unverifiedReviewNotes ?? [];
 
   return (
     <div className="min-w-0 space-y-5 text-sm sm:text-base">
@@ -63,17 +74,19 @@ export function PatchFacts({
             ) : null}
           </section>
           <section className="space-y-2 border-line border-t pt-4">
-            <h2 className="font-bold font-title">작업자 검수 내역</h2>
+            <h2 className="font-bold font-title">검수내역</h2>
             {reviewNotes.length === 0 ? (
               <p className="text-ink-sub">검수 내역을 정리 중입니다.</p>
             ) : (
-              <ul className="list-disc space-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
-                {reviewNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
+              <ReviewList notes={reviewNotes} />
             )}
           </section>
+          {unverifiedReviewNotes.length > 0 ? (
+            <section className="space-y-2 border-line border-t pt-4">
+              <h2 className="font-bold font-title">검수하지 않은 부분</h2>
+              <ReviewList notes={unverifiedReviewNotes} />
+            </section>
+          ) : null}
         </>
       ) : null}
     </div>
