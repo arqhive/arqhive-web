@@ -3,14 +3,25 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cwd } from 'node:process';
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
+import { DKK_MEDIA_ORIGIN } from '@/shared/config';
 import type { CatalogGame, GameScreenshot } from './catalog.ts';
+import publishedScreenshots from './published-screenshots.json' with { type: 'json' };
 
 const pngSizeOffset = { chunkType: 12, width: 16, height: 20, end: 24 };
+const published: Readonly<Record<string, readonly GameScreenshot[] | undefined>> =
+  publishedScreenshots;
 
-/** 로컬 미리보기 폴더에 타이틀 이미지가 있는 작품에만 이미지 주소를 붙인다. */
+function mediaUrl(slug: string, path: string): string {
+  return `${DKK_MEDIA_ORIGIN}/${slug}/${path}`;
+}
+
 function withTitleScreen(game: ProjectDkkGame): CatalogGame {
   const path = `dkk-screens/${game.slug}/title.png`;
-  return existsSync(join(cwd(), 'public', path)) ? { ...game, titleScreen: `/${path}` } : game;
+  if (existsSync(join(cwd(), 'public', path))) {
+    return { ...game, titleScreen: `/${path}` };
+  }
+  const title = published[game.slug]?.[0];
+  return title ? { ...game, titleScreen: mediaUrl(game.slug, title.src) } : game;
 }
 
 function readScreenshot(folder: string, name: string): GameScreenshot[] {
@@ -34,7 +45,7 @@ function readScreenshot(folder: string, name: string): GameScreenshot[] {
     : [];
 }
 
-function gameScreenshots(slug: string): GameScreenshot[] {
+function localScreenshots(slug: string): GameScreenshot[] {
   const folder = `dkk-screens/${slug}`;
   const title = readScreenshot(folder, 'title.png');
   const path = `${folder}/screenshots`;
@@ -50,6 +61,13 @@ function gameScreenshots(slug: string): GameScreenshot[] {
     .flatMap((name) => readScreenshot(path, name));
 
   return [...title, ...screenshots];
+}
+
+function gameScreenshots(slug: string): GameScreenshot[] {
+  const local = localScreenshots(slug);
+  return local.length > 0
+    ? local
+    : (published[slug] ?? []).map((image) => ({ ...image, src: mediaUrl(slug, image.src) }));
 }
 
 export { gameScreenshots, withTitleScreen };
