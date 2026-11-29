@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { type CatalogGame, gameTitle } from '../model/catalog.ts';
+import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
 import { PatchFacts } from './patch-facts.tsx';
 import { ScreenshotGallery } from './screenshot-gallery.tsx';
 import { TitleScreen } from './title-screen.tsx';
@@ -10,11 +10,9 @@ export function ProjectDkkGamePage({
   patchVersion,
 }: {
   readonly game: CatalogGame;
-  readonly screenshots: readonly string[];
+  readonly screenshots: readonly GameScreenshot[];
   readonly patchVersion: string | undefined;
 }) {
-  const images = game.titleScreen ? [game.titleScreen, ...screenshots] : screenshots;
-
   return (
     <article className="space-y-6">
       <Link
@@ -33,8 +31,8 @@ export function ProjectDkkGamePage({
         <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
-        {images.length > 0 ? (
-          <ScreenshotGallery game={game} images={images} />
+        {screenshots.length > 0 ? (
+          <ScreenshotGallery game={game} images={screenshots} />
         ) : (
           <TitleScreen game={game} />
         )}

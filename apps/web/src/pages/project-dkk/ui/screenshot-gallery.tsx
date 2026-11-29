@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { CatalogGame } from '../model/catalog.ts';
+import type { CatalogGame, GameScreenshot } from '../model/catalog.ts';
 import { ScreenshotImage } from './title-screen.tsx';
 import './screenshot-gallery.css';
 
@@ -58,12 +58,13 @@ export function ScreenshotGallery({
   images,
 }: {
   readonly game: CatalogGame;
-  readonly images: readonly string[];
+  readonly images: readonly GameScreenshot[];
 }) {
   const [slide, setSlide] = useState<Slide>({ index: 0, previous: null, direction: 'next' });
   const [playing, setPlaying] = useState(true);
   const count = images.length;
   const canRotate = count > 1;
+  const activeImage = images[slide.index];
 
   useEffect(() => {
     if (!(playing && canRotate)) {
@@ -77,9 +78,10 @@ export function ScreenshotGallery({
     <section
       aria-label={`${game.name} 스크린샷`}
       data-direction={slide.direction}
-      className="dkk-screenshot-gallery group/gallery relative isolate aspect-[4/3] w-full overflow-hidden bg-neutral-950"
+      className="dkk-screenshot-gallery group/gallery relative isolate w-full overflow-hidden bg-neutral-950"
+      style={{ aspectRatio: activeImage && `${activeImage.width} / ${activeImage.height}` }}
     >
-      {images.map((src, index) => (
+      {images.map(({ src }, index) => (
         <div
           key={src}
           data-slide={slideState(slide, index)}
