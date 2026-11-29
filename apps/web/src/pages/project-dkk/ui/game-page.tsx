@@ -1,4 +1,4 @@
-import { projectDkkFeatures } from '@arqhive/content/project-dkk';
+import { projectDkkFeatures, projectDkkStories } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
 import { MarkdownBody } from '@/shared/markdown';
 import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
@@ -16,6 +16,7 @@ export function ProjectDkkGamePage({
   readonly patchVersion: string | undefined;
 }) {
   const features = projectDkkFeatures.find(({ slug }) => slug === game.slug);
+  const story = projectDkkStories.find(({ slug }) => slug === game.slug);
 
   return (
     <article className="space-y-6">
@@ -35,11 +36,19 @@ export function ProjectDkkGamePage({
         <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
-        {screenshots.length > 0 ? (
-          <ScreenshotGallery game={game} images={screenshots} />
-        ) : (
-          <TitleScreen game={game} />
-        )}
+        <div className="min-w-0 space-y-5">
+          {screenshots.length > 0 ? (
+            <ScreenshotGallery game={game} images={screenshots} />
+          ) : (
+            <TitleScreen game={game} />
+          )}
+          {story ? (
+            <section className="space-y-3">
+              <h2 className="font-bold font-title text-xl">스토리</h2>
+              <MarkdownBody markdown={story.paragraphs.join('\n\n')} variant="reading" />
+            </section>
+          ) : null}
+        </div>
         <PatchFacts game={game} patchVersion={patchVersion} />
       </div>
       {features ? (
