@@ -9,15 +9,19 @@ function WorkMethodContent() {
         <h3 className="font-bold font-title">판본 선정</h3>
         <p>
           웹 자료를 조사하고 게임 파일을 정적으로 분석해 판본별 차이와 버그 수정 내역을 확인합니다.
-          이를 바탕으로 버그 수정이 반영된 최신 빌드를 선정합니다.
+          이를 바탕으로 버그 수정이 반영된 최신 빌드를 선정합니다. 유럽판·북미판·일본판 사이에
+          차이가 없으면 일본판을 선택합니다.
         </p>
       </li>
       <li className="space-y-1 pl-1">
         <h3 className="font-bold font-title">번역 기준</h3>
-        <p>
-          한국닌텐도의 공식 한국어 번역 방식을 따르며, 원문은 일본어판을 기준으로 삼습니다. 패치를
-          적용할 판본이 북미판이나 유럽판이어도 일본어판 원문에서 번역합니다.
-        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            한국닌텐도의 공식 한국어 번역 방식을 따르며, 원문은 일본어판을 기준으로 삼습니다. 패치를
+            적용할 판본이 북미판이나 유럽판이어도 일본어판 원문에서 번역합니다.
+          </li>
+          <li>이 게임이 한국에 정식 발매됐다면 어떤 번역이었을지 상상하며 작업합니다.</li>
+        </ul>
       </li>
       <li className="space-y-2 pl-1">
         <h3 className="font-bold font-title">말투와 표기</h3>
