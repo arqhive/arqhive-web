@@ -11,6 +11,8 @@ declare global {
       readonly NEXT_PUBLIC_API_URL?: string;
       /** Cloudflare Turnstile 사이트 키(공개용). 없으면 위젯을 그리지 않는다 */
       readonly NEXT_PUBLIC_TURNSTILE_SITE_KEY?: string;
+      readonly NEXT_PUBLIC_DKK_COMMENT_API_URL?: string;
+      readonly NEXT_PUBLIC_DKK_COMMENT_SITE_KEY?: string;
     }
   }
 }
@@ -25,4 +27,12 @@ export function reportApiUrl(): string | undefined {
 export function turnstileSiteKey(): string | undefined {
   // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: 빌드 때 글자 그대로 바뀌는 공개 값이라 이 모양으로 읽어야 한다
   return process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined;
+}
+
+export function dkkCommentConfig() {
+  // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: Next.js가 공개 환경 변수 접근을 그대로 치환한다.
+  const apiUrl = process.env.NEXT_PUBLIC_DKK_COMMENT_API_URL;
+  // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: 로컬 댓글에서는 별도의 시험용 키를 쓸 수 있다.
+  const siteKey = process.env.NEXT_PUBLIC_DKK_COMMENT_SITE_KEY || turnstileSiteKey();
+  return apiUrl && siteKey ? { apiUrl, siteKey } : null;
 }

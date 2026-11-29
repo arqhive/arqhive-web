@@ -1,7 +1,10 @@
 import { projectDkkFeatures, projectDkkStories } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
+import { dkkCommentConfig } from '@/shared/config';
 import { MarkdownBody } from '@/shared/markdown';
+import { QueryProvider } from '@/shared/query';
 import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
+import { DkkComments } from './comments.tsx';
 import { PatchFacts } from './patch-facts.tsx';
 import { ScreenshotGallery } from './screenshot-gallery.tsx';
 import { TitleScreen } from './title-screen.tsx';
@@ -17,6 +20,7 @@ export function ProjectDkkGamePage({
 }) {
   const features = projectDkkFeatures.find(({ slug }) => slug === game.slug);
   const story = projectDkkStories.find(({ slug }) => slug === game.slug);
+  const comments = dkkCommentConfig();
 
   return (
     <article className="space-y-6">
@@ -76,6 +80,16 @@ export function ProjectDkkGamePage({
           <h2 className="font-bold font-title text-2xl sm:text-3xl">{features.title}</h2>
           <MarkdownBody markdown={features.markdown.join('\n')} variant="reading" />
         </section>
+      ) : null}
+      {comments ? (
+        <QueryProvider>
+          <DkkComments
+            key={game.slug}
+            apiUrl={comments.apiUrl}
+            siteKey={comments.siteKey}
+            slug={game.slug}
+          />
+        </QueryProvider>
       ) : null}
     </article>
   );
