@@ -43,10 +43,7 @@ export function ProjectDkkGamePage({
             <TitleScreen game={game} />
           )}
           {story ? (
-            <section className="space-y-3">
-              <h2 className="font-bold font-title text-xl">스토리</h2>
-              <MarkdownBody markdown={story.paragraphs.join('\n\n')} variant="reading" />
-            </section>
+            <MarkdownBody markdown={story.paragraphs.join('\n\n')} variant="reading" />
           ) : null}
         </div>
         <PatchFacts game={game} patchVersion={patchVersion} />
