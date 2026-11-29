@@ -17,9 +17,21 @@ function groupCatalog(games: readonly ProjectDkkGame[], order: SortOrder) {
       a.releaseDay - b.releaseDay,
   );
 
-  return order === 'release'
-    ? [['', chronological] as const]
-    : [...Map.groupBy(chronological, (game) => game[order])];
+  if (order === 'release') {
+    return [['', chronological] as const];
+  }
+
+  const groups = Map.groupBy(chronological, (game) => game[order]);
+  if (order === 'series') {
+    const marioSeries = '마리오 vs. 동키콩';
+    const marioGames = groups.get(marioSeries);
+    if (marioGames) {
+      groups.delete(marioSeries);
+      groups.set(marioSeries, marioGames);
+    }
+  }
+
+  return [...groups];
 }
 
 function gameRelease(game: ProjectDkkGame) {
