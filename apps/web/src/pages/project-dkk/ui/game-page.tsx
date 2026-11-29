@@ -9,6 +9,30 @@ import { DkkComments } from './comments.tsx';
 import { PatchFacts } from './patch-facts.tsx';
 import { ScreenshotGallery } from './screenshot-gallery.tsx';
 import { TitleScreen } from './title-screen.tsx';
+import './game-page.css';
+
+function PatchDownloadLink({
+  href,
+  className,
+}: {
+  readonly href: string;
+  readonly className: string;
+}) {
+  return (
+    <a
+      href={href}
+      className={`min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-stamp/60 bg-paper px-4 font-semibold text-ink text-sm transition-colors hover:border-stamp hover:bg-card focus-visible:outline-2 focus-visible:outline-stamp focus-visible:outline-offset-2 motion-reduce:transition-none ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="grid size-6 place-items-center rounded-md bg-stamp/10 text-base text-stamp leading-none"
+      >
+        ↓
+      </span>
+      패치 다운로드
+    </a>
+  );
+}
 
 export function ProjectDkkGamePage({
   game,
@@ -42,12 +66,7 @@ export function ProjectDkkGamePage({
           <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
         </div>
         {patch ? (
-          <a
-            href={patch.downloadUrl}
-            className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-20 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-5 font-semibold text-paper text-sm shadow-lg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-stamp focus-visible:outline-offset-2 md:static md:shadow-none"
-          >
-            패치 다운로드
-          </a>
+          <PatchDownloadLink href={patch.downloadUrl} className="hidden md:inline-flex" />
         ) : null}
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
@@ -101,6 +120,11 @@ export function ProjectDkkGamePage({
             slug={game.slug}
           />
         </QueryProvider>
+      ) : null}
+      {patch ? (
+        <div className="dkk-download-bar sticky bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-20 -mx-4 bg-linear-to-t from-paper via-paper/90 to-paper/0 px-4 py-2 sm:-mx-6 sm:px-6 md:hidden">
+          <PatchDownloadLink href={patch.downloadUrl} className="flex w-full shadow-md" />
+        </div>
       ) : null}
     </article>
   );

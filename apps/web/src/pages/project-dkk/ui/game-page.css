@@ -1,0 +1,9 @@
+@media (width < 48rem) {
+  main:has(.dkk-download-bar) {
+    padding-bottom: 0;
+  }
+
+  main:has(.dkk-download-bar) + footer {
+    margin-top: 0.5rem;
+  }
+}
