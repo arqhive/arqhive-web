@@ -154,33 +154,37 @@ export function CommentForm({
             maxLength={1000}
             required={true}
             readOnly={isPending}
-            className={`${fieldClass} resize-y`}
+            className={`${fieldClass} resize-none`}
           />
         </label>
       </div>
-      <details className="text-ink-sub text-xs">
-        <summary className="w-fit">운영자 작성</summary>
-        <label className="mt-2 block max-w-xs space-y-1">
-          <span>운영자 키</span>
-          <input
-            name="ownerKey"
-            type="password"
-            autoComplete="off"
-            maxLength={128}
-            className={fieldClass}
-          />
-        </label>
-      </details>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="space-y-2 border-line border-t pt-2">
+        <div className="flex items-start justify-between gap-3">
+          <details className="min-w-0 flex-1 text-ink-sub text-xs">
+            <summary className="w-fit cursor-pointer rounded-sm py-2.5 hover:text-ink focus-visible:outline-2 focus-visible:outline-stamp">
+              운영자 작성
+            </summary>
+            <label className="block max-w-xs space-y-1">
+              <span>운영자 키</span>
+              <input
+                name="ownerKey"
+                type="password"
+                autoComplete="off"
+                maxLength={128}
+                className={fieldClass}
+              />
+            </label>
+          </details>
+          <button
+            type="submit"
+            disabled={token === null || isPending}
+            className="min-h-9 shrink-0 rounded-full bg-ink px-4 font-semibold text-paper text-sm hover:opacity-90 disabled:opacity-40"
+          >
+            {target ? '답글 등록' : '댓글 등록'}
+          </button>
+        </div>
         <CommentChallenge key={attempt} siteKey={siteKey} onToken={setToken} />
-        <button
-          type="submit"
-          disabled={token === null || isPending}
-          className="rounded-full bg-ink px-4 py-2 font-semibold text-paper text-sm hover:opacity-90 disabled:opacity-40"
-        >
-          {target ? '답글 등록' : '댓글 등록'}
-        </button>
-        <p role="status" className="text-ink-sub text-sm">
+        <p role="status" className="text-ink-sub text-sm empty:sr-only">
           {message || (isPending ? '등록 중…' : '')}
         </p>
       </div>

@@ -13,6 +13,7 @@ interface Turnstile {
       readonly 'expired-callback': () => void;
       readonly 'error-callback': () => void;
       readonly theme: 'auto';
+      readonly appearance: 'interaction-only';
       readonly size: 'compact';
       readonly 'response-field': false;
     },
@@ -41,6 +42,7 @@ export function CommentChallenge({
     const widget = api.render(container, {
       sitekey: siteKey,
       theme: 'auto',
+      appearance: 'interaction-only',
       size: 'compact',
       'response-field': false,
       callback: (token) => {
@@ -57,7 +59,7 @@ export function CommentChallenge({
   }, [onToken, ready, siteKey]);
 
   return (
-    <div className="max-w-sm space-y-1">
+    <div className="max-w-sm">
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         onReady={() => setReady(true)}
@@ -65,7 +67,7 @@ export function CommentChallenge({
       />
       <div ref={containerRef} />
       {failed ? (
-        <p role="status" className="text-sm text-stamp">
+        <p role="status" className="mb-2 text-sm text-stamp">
           봇 확인을 불러오지 못했습니다.
         </p>
       ) : null}
