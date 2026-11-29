@@ -21,7 +21,6 @@ export default async function ProjectDkkRoute() {
     const patchVersion = patchVersions?.[game.slug];
     return patchVersion === undefined ? [] : [{ ...withTitleScreen(game), patchVersion }];
   });
-  const completedPatches = projectDkkGames.filter((game) => game.patchCompleted === true).length;
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -30,9 +29,12 @@ export default async function ProjectDkkRoute() {
           프로젝트 DKK
         </h1>
         <p className="break-keep text-ink-sub text-sm sm:text-base">{description}</p>
-        <p className="break-keep text-ink-sub text-sm sm:text-base">
-          {projectDkkGames.length}개 중 {completedPatches}개의 패치가 만들어졌습니다.
-        </p>
+        {patchVersions === null ? null : (
+          <p className="break-keep text-ink-sub text-sm sm:text-base">
+            {projectDkkGames.length}개 중 <strong className="font-bold">{games.length}개</strong>의
+            패치가 만들어졌습니다.
+          </p>
+        )}
       </header>
       {games.length > 0 ? (
         <ProjectDkkCatalog games={games} />
