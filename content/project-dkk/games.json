@@ -4,6 +4,18 @@
     "name": "슈퍼 동키콩",
     "patchCompleted": false,
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판 Rev 1",
+      "emulators": ["Mesen 2(Windows)", "Wii U VC"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고",
+        "게임 메뉴와 저장 화면",
+        "크랭키콩·펑키콩·캔디콩 대사",
+        "월드·스테이지 이름",
+        "엔딩의 가짜 크레딧과 출연진 소개"
+      ]
+    },
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 1994,
     "releaseMonth": 11,
@@ -18,6 +30,12 @@
     "name": "슈퍼 동키콩 GB",
     "patchCompleted": false,
     "patchAssetPrefix": "GB-Super.Donkey.Kong.GB.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "emulators": ["Mesen 2(Windows)", "Wii U VC"],
+      "hardware": "확인 못함",
+      "translationScope": ["타이틀 로고", "게임 선택·지우기·저장 화면의 제목", "엔딩 축하 문구"]
+    },
     "northAmericanName": "동키콩 랜드",
     "releaseYear": 1995,
     "releaseMonth": 6,
@@ -32,6 +50,22 @@
     "name": "슈퍼 동키콩 2 딕시 & 디디",
     "patchCompleted": false,
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.2.Dixie.Diddy.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판 Rev 1",
+      "emulators": ["Mesen 2(Windows)", "Wii U VC"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고와 부제",
+        "게임 메뉴와 모드 선택",
+        "캐릭터 대사와 스왕키 퀴즈",
+        "캐릭터별 메뉴와 가격 표시",
+        "월드·스테이지 이름",
+        "보너스 스테이지 시작 문구",
+        "해적 대소동 선장실 쪽지",
+        "로스트 월드 크랭키콩 집의 간판과 반사",
+        "엔딩 출연진 소개"
+      ]
+    },
     "subtitle": "딕시 & 디디",
     "northAmericanName": "동키콩 컨트리 2 디디의 콩 퀘스트",
     "releaseYear": 1995,
