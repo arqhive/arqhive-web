@@ -1,4 +1,6 @@
+import { projectDkkFeatures } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
+import { MarkdownBody } from '@/shared/markdown';
 import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
 import { PatchFacts } from './patch-facts.tsx';
 import { ScreenshotGallery } from './screenshot-gallery.tsx';
@@ -13,6 +15,8 @@ export function ProjectDkkGamePage({
   readonly screenshots: readonly GameScreenshot[];
   readonly patchVersion: string | undefined;
 }) {
+  const features = projectDkkFeatures.find(({ slug }) => slug === game.slug);
+
   return (
     <article className="space-y-6">
       <Link
@@ -38,6 +42,12 @@ export function ProjectDkkGamePage({
         )}
         <PatchFacts game={game} patchVersion={patchVersion} />
       </div>
+      {features ? (
+        <section className="space-y-5 border-line border-t pt-6 sm:pt-8">
+          <h2 className="font-bold font-title text-2xl sm:text-3xl">{features.title}</h2>
+          <MarkdownBody markdown={features.markdown.join('\n')} variant="reading" />
+        </section>
+      ) : null}
     </article>
   );
 }
