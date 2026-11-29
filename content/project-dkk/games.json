@@ -6,6 +6,7 @@
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판 Rev 1",
+      "editionSelection": "일본판은 스테이지 난이도가 낮아졌습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "3ADEF543", "sha1": "DF02860E691FBEE453E345DD343C08B6DA08D4EA" },
@@ -40,6 +41,7 @@
     "patchAssetPrefix": "GB-Super.Donkey.Kong.GB.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
+      "editionSelection": "일본판은 KONG 패널 연출이 개선되었습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "695F4600", "sha1": "FCA5EBC5EEBC20B0088423631719FB2DC862B276" },
@@ -67,6 +69,7 @@
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.2.Dixie.Diddy.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판 Rev 1",
+      "editionSelection": "일본판은 다시 저장할 때 드는 바나나 코인이 더 적습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "46079C0F", "sha1": "710903D52EC009BB7A54CD5CCDFDC93594E440E2" },

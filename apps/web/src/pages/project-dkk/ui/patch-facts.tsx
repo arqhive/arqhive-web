@@ -38,6 +38,38 @@ function HardwareStatus({ hardware }: { readonly hardware: string }) {
   );
 }
 
+function OriginalEdition({
+  edition,
+  selection,
+}: {
+  readonly edition: string;
+  readonly selection?: string;
+}) {
+  if (!selection) {
+    return <dd className="font-semibold">{edition}</dd>;
+  }
+
+  return (
+    <dd className="min-w-0">
+      <details className="group">
+        <summary className="flex w-fit cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-1 rounded focus-visible:outline-2 focus-visible:outline-stamp [&::-webkit-details-marker]:hidden">
+          <span className="font-semibold">{edition}</span>
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-2 py-0.5 font-semibold text-ink-sub text-xs group-hover:border-ink-sub">
+            선정기준
+            <span
+              aria-hidden="true"
+              className="size-1.5 rotate-45 border-current border-r border-b group-open:-rotate-135"
+            />
+          </span>
+        </summary>
+        <p className="mt-2 break-keep border-line border-l pl-3 text-ink-sub text-sm leading-relaxed wrap-anywhere">
+          {selection}
+        </p>
+      </details>
+    </dd>
+  );
+}
+
 export function PatchFacts({
   game,
   patchVersion,
@@ -64,7 +96,10 @@ export function PatchFacts({
         {details ? (
           <>
             <dt className="text-ink-sub">원본</dt>
-            <dd className="font-semibold">{details.originalEdition}</dd>
+            <OriginalEdition
+              edition={details.originalEdition}
+              selection={details.editionSelection}
+            />
           </>
         ) : null}
         {hashes && hashes.version === patchVersion ? (
