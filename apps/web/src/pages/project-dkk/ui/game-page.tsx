@@ -36,14 +36,14 @@ export function ProjectDkkGamePage({
         <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
-        <div className="min-w-0 space-y-5">
+        <div className="min-w-0">
           {screenshots.length > 0 ? (
             <ScreenshotGallery game={game} images={screenshots} />
           ) : (
             <TitleScreen game={game} />
           )}
           {story ? (
-            <div className="space-y-2">
+            <div className="mt-5 hidden space-y-2 md:block">
               <MarkdownBody markdown={story.paragraphs.join('\n\n')} variant="reading" />
               {story.source ? (
                 <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-ink-sub text-xs">
