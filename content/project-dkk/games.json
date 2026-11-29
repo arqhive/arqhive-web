@@ -26,6 +26,7 @@
   {
     "slug": "donkey-kong-country-2-sfc",
     "name": "슈퍼 동키콩 2 딕시 & 디디",
+    "subtitle": "딕시 & 디디",
     "northAmericanName": "동키콩 컨트리 2 디디의 콩 퀘스트",
     "releaseYear": 1995,
     "releaseMonth": 11,
@@ -50,6 +51,7 @@
   {
     "slug": "donkey-kong-country-3-sfc",
     "name": "슈퍼 동키콩 3 수수께끼의 크레미스 섬",
+    "subtitle": "수수께끼의 크레미스 섬",
     "northAmericanName": "동키콩 컨트리 3 딕시콩의 더블 트러블",
     "releaseYear": 1996,
     "releaseMonth": 11,
@@ -86,6 +88,7 @@
   {
     "slug": "donkey-kong-land-3",
     "name": "동키콩 GB 딩키콩 & 딕시콩",
+    "subtitle": "딩키콩 & 딕시콩",
     "northAmericanName": "동키콩 랜드 3",
     "releaseYear": 1997,
     "releaseMonth": 10,
@@ -159,6 +162,7 @@
   {
     "slug": "donkey-konga-2",
     "name": "동키콩가 2 히트송 퍼레이드",
+    "subtitle": "히트송 퍼레이드",
     "northAmericanName": "동키콩가 2",
     "releaseYear": 2004,
     "releaseMonth": 7,
@@ -183,6 +187,7 @@
   {
     "slug": "donkey-konga-3",
     "name": "동키콩가 3 무한 리필! 봄철 갓 딴 50곡",
+    "subtitle": "무한 리필! 봄철 갓 딴 50곡",
     "northAmericanName": null,
     "releaseYear": 2005,
     "releaseMonth": 3,
@@ -231,6 +236,7 @@
   {
     "slug": "mario-vs-donkey-kong-2",
     "name": "마리오 vs. 동키콩 2 미니미니 대행진!",
+    "subtitle": "미니미니 대행진!",
     "northAmericanName": "마리오 vs. 동키콩 2: 미니들의 행진",
     "releaseYear": 2006,
     "releaseMonth": 9,
@@ -279,6 +285,7 @@
   {
     "slug": "mario-vs-donkey-kong-minis-march-again",
     "name": "마리오 vs. 동키콩 미니미니 재행진!",
+    "subtitle": "미니미니 재행진!",
     "northAmericanName": "마리오 vs. 동키콩: 미니들의 재행진!",
     "releaseYear": 2009,
     "releaseMonth": 6,
@@ -291,6 +298,7 @@
   {
     "slug": "mario-vs-donkey-kong-mini-land-mayhem",
     "name": "마리오 vs. 동키콩 돌격! 미니랜드",
+    "subtitle": "돌격! 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 미니랜드 대소동!",
     "releaseYear": 2010,
     "releaseMonth": 11,
@@ -315,6 +323,7 @@
   {
     "slug": "mario-and-donkey-kong-minis-on-the-move",
     "name": "마리오 AND 동키콩 미니미니 카니발",
+    "subtitle": "미니미니 카니발",
     "northAmericanName": "마리오와 동키콩: 미니들의 이동 작전",
     "releaseYear": 2013,
     "releaseMonth": 5,
@@ -339,6 +348,7 @@
   {
     "slug": "mario-vs-donkey-kong-tipping-stars-3ds",
     "name": "마리오 vs. 동키콩 다 함께 미니랜드",
+    "subtitle": "다 함께 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 티핑 스타즈",
     "releaseYear": 2015,
     "releaseMonth": 3,
@@ -351,6 +361,7 @@
   {
     "slug": "mario-vs-donkey-kong-tipping-stars-wii-u",
     "name": "마리오 vs. 동키콩 다 함께 미니랜드",
+    "subtitle": "다 함께 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 티핑 스타즈",
     "releaseYear": 2015,
     "releaseMonth": 3,
@@ -363,6 +374,7 @@
   {
     "slug": "mini-mario-amiibo-challenge-wii-u",
     "name": "미니 마리오 & 프렌즈 amiibo 챌린지",
+    "subtitle": "amiibo 챌린지",
     "northAmericanName": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "releaseYear": 2016,
     "releaseMonth": 1,
@@ -375,6 +387,7 @@
   {
     "slug": "mini-mario-amiibo-challenge-3ds",
     "name": "미니 마리오 & 프렌즈 amiibo 챌린지",
+    "subtitle": "amiibo 챌린지",
     "northAmericanName": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "releaseYear": 2016,
     "releaseMonth": 1,

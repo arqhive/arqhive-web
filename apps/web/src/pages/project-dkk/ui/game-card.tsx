@@ -1,6 +1,6 @@
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
-import { gameRelease } from '../model/catalog.ts';
+import { gameRelease, gameTitle } from '../model/catalog.ts';
 import { TitleScreen } from './title-screen.tsx';
 
 export function GameCard({
@@ -22,7 +22,12 @@ export function GameCard({
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex flex-1 flex-col gap-0.5">
           <Heading className="break-keep font-bold font-title text-base leading-tight wrap-anywhere group-hover:text-stamp sm:text-lg">
-            {game.name}
+            <span className="block">{gameTitle(game)}</span>
+            {game.subtitle ? (
+              <span className="mt-0.5 block font-semibold text-sm sm:text-base">
+                {game.subtitle}
+              </span>
+            ) : null}
           </Heading>
           <p className="break-keep text-ink-sub text-xs leading-snug wrap-anywhere sm:text-sm">
             ({game.northAmericanName ?? '북미 미발매'})

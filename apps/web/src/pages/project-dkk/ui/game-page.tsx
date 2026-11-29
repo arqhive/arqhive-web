@@ -1,6 +1,6 @@
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
 import Link from 'next/link';
-import { gameRelease } from '../model/catalog.ts';
+import { gameRelease, gameTitle } from '../model/catalog.ts';
 import { TitleScreen } from './title-screen.tsx';
 
 const REGIONS = new Map([
@@ -24,7 +24,10 @@ export function ProjectDkkGamePage({ game }: { readonly game: ProjectDkkGame }) 
       </Link>
       <header className="space-y-2 border-stamp border-t-4 pt-4">
         <h1 className="break-keep font-bold font-title text-3xl leading-tight wrap-anywhere sm:text-5xl">
-          {game.name}
+          <span className="block">{gameTitle(game)}</span>
+          {game.subtitle ? (
+            <span className="mt-1 block font-semibold text-xl sm:text-3xl">{game.subtitle}</span>
+          ) : null}
         </h1>
         <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
       </header>

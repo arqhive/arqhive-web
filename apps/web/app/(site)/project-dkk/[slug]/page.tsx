@@ -25,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const game = await getGame(props);
   return pageMetadata({
     title: `${game.name} (${game.platform})`,
-    description: `프로젝트 DKK의 ${game.name} ${game.platform}판 출시 기록입니다.`,
+    description: `프로젝트 DKK에서 다루는 ${game.name} ${game.platform}판입니다.`,
     path: `/project-dkk/${game.slug}`,
   });
 }

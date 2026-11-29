@@ -30,5 +30,10 @@ function gameRelease(game: ProjectDkkGame) {
   return { iso, month: `${game.releaseYear}.${month}`, date: formatDate(iso) };
 }
 
+function gameTitle(game: ProjectDkkGame): string {
+  const suffix = game.subtitle ? ` ${game.subtitle}` : '';
+  return suffix && game.name.endsWith(suffix) ? game.name.slice(0, -suffix.length) : game.name;
+}
+
 export type { SortOrder };
-export { gameRelease, groupCatalog, SORT_OPTIONS };
+export { gameRelease, gameTitle, groupCatalog, SORT_OPTIONS };

@@ -3,9 +3,12 @@ import type { Metadata } from 'next';
 import { ProjectDkkCatalog } from '@/pages/project-dkk';
 import { pageMetadata } from '@/shared/lib';
 
+// biome-ignore lint/security/noSecrets: 공개 페이지의 한국어 소개 문구다.
+const description = '동키콩 시리즈의 한글 패치를 제작하는 프로젝트입니다.';
+
 export const metadata: Metadata = pageMetadata({
   title: '프로젝트 DKK',
-  description: '동키콩 시리즈의 작품을 출시순, 기종별, 시리즈별로 찾아봅니다.',
+  description,
   path: '/project-dkk',
 });
 
@@ -16,7 +19,7 @@ export default function ProjectDkkRoute() {
         <h1 className="break-keep font-bold font-title text-4xl leading-tight sm:text-5xl">
           프로젝트 DKK
         </h1>
-        <p className="break-keep text-ink-sub text-sm sm:text-base">동키콩 시리즈 출시 기록</p>
+        <p className="break-keep text-ink-sub text-sm sm:text-base">{description}</p>
       </header>
       <ProjectDkkCatalog games={projectDkkGames} />
     </div>
