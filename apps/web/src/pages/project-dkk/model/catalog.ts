@@ -10,10 +10,10 @@ const SORT_OPTIONS = {
 type SortOrder = keyof typeof SORT_OPTIONS;
 type CatalogGame = ProjectDkkGame & {
   readonly titleScreen?: string;
-  readonly patchVersion?: string;
 };
+type ReleasedGame = CatalogGame & { readonly patchVersion: string };
 
-function groupCatalog(games: readonly CatalogGame[], order: SortOrder) {
+function groupCatalog(games: readonly ReleasedGame[], order: SortOrder) {
   const chronological = games.toSorted(
     (a, b) =>
       a.releaseYear - b.releaseYear ||
@@ -51,5 +51,5 @@ function gameTitle(game: ProjectDkkGame): string {
   return suffix && game.name.endsWith(suffix) ? game.name.slice(0, -suffix.length) : game.name;
 }
 
-export type { CatalogGame, SortOrder };
+export type { CatalogGame, ReleasedGame, SortOrder };
 export { gameRelease, gameTitle, groupCatalog, SORT_OPTIONS };

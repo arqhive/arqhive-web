@@ -44,8 +44,11 @@ const cachedAssetNames = unstable_cache(readAssetNames, ['dkk-patch-assets'], {
   revalidate: GITHUB_CACHE_SECONDS,
 });
 
-export async function fetchDkkPatchVersions(): Promise<Record<string, string | undefined>> {
-  const assetNames = await cachedAssetNames(releaseUrl).catch(() => []);
+export async function fetchDkkPatchVersions(): Promise<Record<string, string | undefined> | null> {
+  const assetNames = await cachedAssetNames(releaseUrl).catch(() => null);
+  if (assetNames === null) {
+    return null;
+  }
 
   return Object.fromEntries(
     projectDkkGames.flatMap(({ slug, patchAssetPrefix }) => {

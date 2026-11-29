@@ -17,10 +17,9 @@ export const revalidate = 600;
 
 export default async function ProjectDkkRoute() {
   const patchVersions = await fetchDkkPatchVersions();
-  const games = projectDkkGames.map((game) => {
-    const preview = withTitleScreen(game);
-    const patchVersion = patchVersions[game.slug];
-    return patchVersion === undefined ? preview : { ...preview, patchVersion };
+  const games = projectDkkGames.flatMap((game) => {
+    const patchVersion = patchVersions?.[game.slug];
+    return patchVersion === undefined ? [] : [{ ...withTitleScreen(game), patchVersion }];
   });
   const completedPatches = projectDkkGames.filter((game) => game.patchCompleted === true).length;
 
@@ -35,7 +34,15 @@ export default async function ProjectDkkRoute() {
           {projectDkkGames.length}개 중 {completedPatches}개의 패치가 만들어졌습니다.
         </p>
       </header>
-      <ProjectDkkCatalog games={games} />
+      {games.length > 0 ? (
+        <ProjectDkkCatalog games={games} />
+      ) : (
+        <p className="text-ink-sub text-sm sm:text-base">
+          {patchVersions === null
+            ? '패치 출시 정보를 불러오지 못했습니다.'
+            : '아직 공개된 패치가 없습니다.'}
+        </p>
+      )}
     </div>
   );
 }

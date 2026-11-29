@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { CatalogGame } from '../model/catalog.ts';
+import type { ReleasedGame } from '../model/catalog.ts';
 import { GameCard } from './game-card.tsx';
 import './release-timeline.css';
 
@@ -24,7 +24,7 @@ function timelinePlacement(index: number): CSSProperties {
   return Object.fromEntries(positions) as CSSProperties;
 }
 
-export function ReleaseTimeline({ games }: { readonly games: readonly CatalogGame[] }) {
+export function ReleaseTimeline({ games }: { readonly games: readonly ReleasedGame[] }) {
   return (
     <section aria-label="출시순 작품">
       <ol className="dkk-timeline">
