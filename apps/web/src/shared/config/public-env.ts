@@ -30,8 +30,11 @@ export function turnstileSiteKey(): string | undefined {
 }
 
 export function dkkCommentConfig() {
+  // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: Vercel 운영 빌드에서만 기존 제보 API를 기본값으로 쓴다.
+  const production = process.env.VERCEL_ENV === 'production';
   // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: Next.js가 공개 환경 변수 접근을 그대로 치환한다.
-  const apiUrl = process.env.NEXT_PUBLIC_DKK_COMMENT_API_URL;
+  const configuredApiUrl = process.env.NEXT_PUBLIC_DKK_COMMENT_API_URL;
+  const apiUrl = configuredApiUrl || (production ? reportApiUrl() : undefined);
   // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: 로컬 댓글에서는 별도의 시험용 키를 쓸 수 있다.
   const siteKey = process.env.NEXT_PUBLIC_DKK_COMMENT_SITE_KEY || turnstileSiteKey();
   return apiUrl && siteKey ? { apiUrl, siteKey } : null;
