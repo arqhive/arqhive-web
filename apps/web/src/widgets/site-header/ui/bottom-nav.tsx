@@ -2,17 +2,20 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { isCurrent, NAV } from '../model/nav.ts';
+import { BOTTOM_NAV, isCurrent } from '../model/nav.ts';
 
 /**
  * 메뉴 아이콘(Tabler Icons 3.49 outline 모양을 그대로 옮김, MIT License). 아이콘 라이브러리를 설치하지 않고 경로만 둔다.
- * 홈=집, 한글 패치=퍼즐 조각(게임에 끼워 넣는 패치), 가이드=책, 제보=말풍선. 메뉴 주소(href)로 고른다.
+ * 홈=집, 프로젝트 DKK=폴더, 한글 패치=퍼즐 조각, 가이드=책, 제보=말풍선.
  */
-const ICON_PATHS: Readonly<Record<(typeof NAV)[number]['href'], readonly string[]>> = {
+const ICON_PATHS: Readonly<Record<(typeof BOTTOM_NAV)[number]['href'], readonly string[]>> = {
   '/': [
     'M5 12l-2 0l9 -9l9 9l-2 0',
     'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7',
     'M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6',
+  ],
+  '/project-dkk': [
+    'M5 4h4l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2',
   ],
   '/korean-translation': [
     'M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1',
@@ -31,7 +34,7 @@ const ICON_PATHS: Readonly<Record<(typeof NAV)[number]['href'], readonly string[
   ],
 };
 
-function NavIcon({ href }: { readonly href: (typeof NAV)[number]['href'] }) {
+function NavIcon({ href }: { readonly href: (typeof BOTTOM_NAV)[number]['href'] }) {
   return (
     <svg
       aria-hidden="true"
@@ -62,19 +65,21 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주 메뉴"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-line border-t bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-line border-t bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
-      {NAV.map((item) => (
+      {BOTTOM_NAV.map((item) => (
         <Link
           key={item.label}
           href={item.href}
           aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
-          className="group flex h-14 flex-col items-center justify-center gap-0.5 border-transparent border-t-2 text-[0.6875rem] text-ink-sub transition-colors active:bg-ink/5 aria-[current=page]:border-stamp aria-[current=page]:font-bold aria-[current=page]:text-ink"
+          className="group flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 border-transparent border-t-2 text-[0.6875rem] text-ink-sub leading-none transition-colors active:bg-ink/5 aria-[current=page]:border-stamp aria-[current=page]:font-bold aria-[current=page]:text-ink"
         >
           <span className="group-aria-[current=page]:text-stamp">
             <NavIcon href={item.href} />
           </span>
-          {item.label}
+          <span className="grid min-h-[2em] max-w-full place-items-center break-keep px-0.5 text-center min-[400px]:min-h-[1em]">
+            {item.label}
+          </span>
         </Link>
       ))}
     </nav>
