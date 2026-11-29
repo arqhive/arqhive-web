@@ -1,5 +1,25 @@
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
 
+interface FileHashes {
+  readonly crc32: string;
+  readonly sha1: string;
+}
+
+function HashValues({ hashes }: { readonly hashes: FileHashes }) {
+  return (
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs">
+      <dt className="text-ink-sub">CRC32</dt>
+      <dd>
+        <code className="break-all font-num">{hashes.crc32}</code>
+      </dd>
+      <dt className="text-ink-sub">SHA-1</dt>
+      <dd>
+        <code className="break-all font-num">{hashes.sha1}</code>
+      </dd>
+    </dl>
+  );
+}
+
 function ReviewList({ notes }: { readonly notes: readonly string[] }) {
   return (
     <ul className="list-disc space-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
@@ -18,6 +38,7 @@ export function PatchFacts({
   readonly patchVersion: string | undefined;
 }) {
   const details = game.patchDetails;
+  const hashes = details?.hashes;
   const reviewNotes = details?.reviewNotes ?? [];
   const unverifiedReviewNotes = details?.unverifiedReviewNotes ?? [];
 
@@ -36,6 +57,18 @@ export function PatchFacts({
           <>
             <dt className="text-ink-sub">원본</dt>
             <dd className="font-semibold">{details.originalEdition}</dd>
+          </>
+        ) : null}
+        {hashes && hashes.version === patchVersion ? (
+          <>
+            <dt className="whitespace-nowrap text-ink-sub">적용 전</dt>
+            <dd className="min-w-0">
+              <HashValues hashes={hashes.original} />
+            </dd>
+            <dt className="whitespace-nowrap text-ink-sub">적용 후</dt>
+            <dd className="min-w-0">
+              <HashValues hashes={hashes.patched} />
+            </dd>
           </>
         ) : null}
       </dl>

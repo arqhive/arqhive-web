@@ -6,6 +6,11 @@
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판 Rev 1",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "3ADEF543", "sha1": "DF02860E691FBEE453E345DD343C08B6DA08D4EA" },
+        "patched": { "crc32": "1DA9ABCF", "sha1": "5622A6E7571A40B5CDD48173FE4CC26E5B2D36C1" }
+      },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
       "noJapaneseTextRemaining": true,
@@ -35,6 +40,11 @@
     "patchAssetPrefix": "GB-Super.Donkey.Kong.GB.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "695F4600", "sha1": "FCA5EBC5EEBC20B0088423631719FB2DC862B276" },
+        "patched": { "crc32": "99761C41", "sha1": "C4AA3AF3EA56EE5DCD4B277D0E4F864D6129C169" }
+      },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
       "noJapaneseTextRemaining": true,
@@ -57,6 +67,11 @@
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.2.Dixie.Diddy.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판 Rev 1",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "46079C0F", "sha1": "710903D52EC009BB7A54CD5CCDFDC93594E440E2" },
+        "patched": { "crc32": "F3DCE9E5", "sha1": "714198C59CDAEC9CF82FFA26C4DB55996B2890CC" }
+      },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
       "noJapaneseTextRemaining": true,
