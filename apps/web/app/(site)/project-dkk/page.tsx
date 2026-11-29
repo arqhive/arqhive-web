@@ -1,7 +1,7 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { Metadata } from 'next';
 import {
-  fetchDkkPatchVersions,
+  fetchDkkPatches,
   ProjectDkkCatalog,
   ProjectDkkWorkMethod,
   withTitleScreen,
@@ -21,9 +21,9 @@ export const metadata: Metadata = pageMetadata({
 export const revalidate = 600;
 
 export default async function ProjectDkkRoute() {
-  const patchVersions = await fetchDkkPatchVersions();
+  const patches = await fetchDkkPatches();
   const games = projectDkkGames.flatMap((game) => {
-    const patchVersion = patchVersions?.[game.slug];
+    const patchVersion = patches?.[game.slug]?.version;
     return patchVersion === undefined ? [] : [{ ...withTitleScreen(game), patchVersion }];
   });
 
@@ -34,7 +34,7 @@ export default async function ProjectDkkRoute() {
           프로젝트 DKK
         </h1>
         <p className="break-keep text-ink-sub text-sm sm:text-base">{description}</p>
-        {patchVersions === null ? null : (
+        {patches === null ? null : (
           <p className="break-keep text-ink-sub text-sm sm:text-base">
             {projectDkkGames.length}개 중 <strong className="font-bold">{games.length}개</strong>의
             패치가 만들어졌습니다.
@@ -46,7 +46,7 @@ export default async function ProjectDkkRoute() {
         <ProjectDkkCatalog games={games} />
       ) : (
         <p className="text-ink-sub text-sm sm:text-base">
-          {patchVersions === null
+          {patches === null
             ? '패치 출시 정보를 불러오지 못했습니다.'
             : '아직 공개된 패치가 없습니다.'}
         </p>

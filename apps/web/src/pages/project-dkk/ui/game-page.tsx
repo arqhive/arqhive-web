@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { dkkCommentConfig } from '@/shared/config';
 import { MarkdownBody } from '@/shared/markdown';
 import { QueryProvider } from '@/shared/query';
+import type { DkkPatch } from '../api/patch-releases.ts';
 import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
 import { DkkComments } from './comments.tsx';
 import { PatchFacts } from './patch-facts.tsx';
@@ -12,11 +13,11 @@ import { TitleScreen } from './title-screen.tsx';
 export function ProjectDkkGamePage({
   game,
   screenshots,
-  patchVersion,
+  patch,
 }: {
   readonly game: CatalogGame;
   readonly screenshots: readonly GameScreenshot[];
-  readonly patchVersion: string | undefined;
+  readonly patch: DkkPatch | undefined;
 }) {
   const features = projectDkkFeatures.find(({ slug }) => slug === game.slug);
   const story = projectDkkStories.find(({ slug }) => slug === game.slug);
@@ -30,14 +31,24 @@ export function ProjectDkkGamePage({
       >
         <span aria-hidden="true">← </span>프로젝트 DKK 목록
       </Link>
-      <header className="space-y-2 border-stamp border-t-4 pt-4">
-        <h1 className="break-keep font-bold font-title text-3xl leading-tight wrap-anywhere sm:text-5xl">
-          <span className="block">{gameTitle(game)}</span>
-          {game.subtitle ? (
-            <span className="mt-1 block font-semibold text-xl sm:text-3xl">{game.subtitle}</span>
-          ) : null}
-        </h1>
-        <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
+      <header className="border-stamp border-t-4 pt-4 md:flex md:items-center md:justify-between md:gap-6">
+        <div className="min-w-0 space-y-2">
+          <h1 className="break-keep font-bold font-title text-3xl leading-tight wrap-anywhere sm:text-5xl">
+            <span className="block">{gameTitle(game)}</span>
+            {game.subtitle ? (
+              <span className="mt-1 block font-semibold text-xl sm:text-3xl">{game.subtitle}</span>
+            ) : null}
+          </h1>
+          <p className="break-keep text-ink-sub">({game.northAmericanName ?? '북미 미발매'})</p>
+        </div>
+        {patch ? (
+          <a
+            href={patch.downloadUrl}
+            className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-20 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-5 font-semibold text-paper text-sm shadow-lg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-stamp focus-visible:outline-offset-2 md:static md:shadow-none"
+          >
+            패치 다운로드
+          </a>
+        ) : null}
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
         <div className="min-w-0">
@@ -73,7 +84,7 @@ export function ProjectDkkGamePage({
             </div>
           ) : null}
         </div>
-        <PatchFacts game={game} patchVersion={patchVersion} />
+        <PatchFacts game={game} patchVersion={patch?.version} />
       </div>
       {features ? (
         <section className="space-y-5 border-line border-t pt-6 sm:pt-8">

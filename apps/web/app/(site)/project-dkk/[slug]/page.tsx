@@ -2,7 +2,7 @@ import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
-  fetchDkkPatchVersions,
+  fetchDkkPatches,
   gameScreenshots,
   ProjectDkkGamePage,
   withTitleScreen,
@@ -38,12 +38,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProjectDkkGameRoute(props: Props) {
   const game = withTitleScreen(await getGame(props));
-  const patchVersions = game.patchAssetPrefix === undefined ? null : await fetchDkkPatchVersions();
+  const patches = game.patchAssetPrefix === undefined ? null : await fetchDkkPatches();
   return (
     <ProjectDkkGamePage
       game={game}
       screenshots={gameScreenshots(game.slug)}
-      patchVersion={patchVersions?.[game.slug]}
+      patch={patches?.[game.slug]}
     />
   );
 }
