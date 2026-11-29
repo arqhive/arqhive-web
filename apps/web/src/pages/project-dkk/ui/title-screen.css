@@ -1,0 +1,26 @@
+.dkk-title-screen {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgb(43 60 58) 0%,
+    rgb(26 38 38) 50%,
+    rgb(18 27 29) 100%
+  );
+  color: rgb(192 206 197);
+  isolation: isolate;
+}
+
+.dkk-title-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 13%) 0 1px, transparent 1px 4px);
+  content: "";
+}
+
+.dkk-title-screen::after {
+  position: absolute;
+  z-index: -1;
+  inset: 10% 9%;
+  border: 1px solid rgb(192 206 197 / 15%);
+  content: "";
+}
