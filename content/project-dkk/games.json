@@ -8,6 +8,7 @@
       "originalEdition": "일본판 Rev 1",
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고",
         "게임 메뉴와 저장 화면",
@@ -34,6 +35,7 @@
       "originalEdition": "일본판",
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": ["타이틀 로고", "게임 선택·지우기·저장 화면의 제목", "엔딩 축하 문구"]
     },
     "northAmericanName": "동키콩 랜드",
@@ -54,6 +56,7 @@
       "originalEdition": "일본판 Rev 1",
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고와 부제",
         "게임 메뉴와 모드 선택",

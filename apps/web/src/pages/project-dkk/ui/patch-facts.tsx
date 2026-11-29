@@ -55,6 +55,11 @@ export function PatchFacts({
                 ) : null;
               })}
             </div>
+            {details.noJapaneseTextRemaining ? (
+              <p className="break-keep text-ink-sub">
+                <em>일본어는 한 글자도 남지 않았습니다.</em>
+              </p>
+            ) : null}
           </section>
         </>
       ) : null}
