@@ -17,7 +17,7 @@ export default function ProjectDkkRoute() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      <header className="space-y-2 border-stamp border-t-4 pt-4 sm:pt-6">
+      <header className="space-y-2">
         <h1 className="break-keep font-bold font-title text-4xl leading-tight sm:text-5xl">
           프로젝트 DKK
         </h1>
