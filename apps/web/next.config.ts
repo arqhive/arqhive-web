@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { DKK_MEDIA_ORIGIN } from './src/shared/config/dkk-media.ts';
 
 // biome-ignore lint/correctness/noProcessGlobal: 설정 파일은 빌드할 때 Node.js에서 환경 변수를 읽는다
 const { env } = process;
@@ -33,7 +34,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${turnstile} ${goatcounterScript}${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${reportImageOrigin} ${apiOrigin} ${goatcounterCount}`,
+  `img-src 'self' data: blob: ${reportImageOrigin} ${apiOrigin} ${goatcounterCount} ${DKK_MEDIA_ORIGIN}`,
   "font-src 'self'",
   `connect-src 'self' ${apiOrigin} ${commentOrigin} ${goatcounterCount}${isDev ? ' ws:' : ''}`,
   `frame-src ${turnstile}`,

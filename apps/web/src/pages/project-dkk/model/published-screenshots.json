@@ -1,0 +1,113 @@
+{
+  "donkey-kong-country-2-sfc": [
+    {
+      "src": "title.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_001.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_002.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_003.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_004.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_005.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_006.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_007.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk2_jp_ko_008.png",
+      "width": 256,
+      "height": 224
+    }
+  ],
+  "donkey-kong-country-sfc": [
+    {
+      "src": "title.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_001.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_002.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_003.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_004.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_005.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_006.png",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "src": "screenshots/sdk_jp_ko_007.png",
+      "width": 256,
+      "height": 224
+    }
+  ],
+  "donkey-kong-land": [
+    {
+      "src": "title.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/sdkgb_ko_ending_001.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/sdkgb_ko_ending_003.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/sdkgb_ko_ending_004.png",
+      "width": 160,
+      "height": 144
+    }
+  ]
+}
