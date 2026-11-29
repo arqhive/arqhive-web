@@ -27,7 +27,7 @@ function groupCatalog(games: readonly CatalogGame[], order: SortOrder) {
 
   const groups = Map.groupBy(chronological, (game) => game[order]);
   if (order === 'series') {
-    const marioSeries = '마리오 vs. 동키콩';
+    const marioSeries = '마리오 vs. 동키콩 시리즈';
     const marioGames = groups.get(marioSeries);
     if (marioGames) {
       groups.delete(marioSeries);
