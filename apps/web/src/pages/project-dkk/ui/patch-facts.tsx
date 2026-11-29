@@ -40,13 +40,21 @@ export function PatchFacts({
           </section>
           <section className="space-y-2 border-line border-t pt-4">
             <h2 className="font-bold font-title">번역 범위</h2>
-            <ul className="grid list-disc grid-cols-2 gap-x-5 gap-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
-              {details.translationScope.map((item) => (
-                <li key={item} className="min-w-0">
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-2 gap-x-5">
+              {[0, 1].map((column) => {
+                const items = details.translationScope.filter((_, index) => index % 2 === column);
+                return items.length > 0 ? (
+                  <ul
+                    key={column}
+                    className="list-disc space-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub"
+                  >
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null;
+              })}
+            </div>
           </section>
         </>
       ) : null}
