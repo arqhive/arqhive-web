@@ -6,9 +6,10 @@ import { cors } from 'hono/cors';
 import type { ApiEnv } from '../../platform/env.ts';
 import { sign, verify } from '../../platform/signing.ts';
 import { verifyTurnstile } from '../../platform/turnstile.ts';
+import { dkkCommentNotice, notify } from '../notifications/index.ts';
 import { insertComment, listComments } from './store.ts';
 
-const gameSlugs = new Set(projectDkkGames.map((game) => game.slug));
+const gamesBySlug = new Map(projectDkkGames.map((game) => [game.slug, game] as const));
 const commentId = /^\d{13}-[0-9a-f-]{36}$/u;
 const validNickname = new RegExp(`^${COMMENT_NICKNAME_PATTERN}$`, 'u');
 const bodyTextLimit = 1000;
@@ -65,7 +66,7 @@ export const dkkCommentsRoute = new Hono<{ Bindings: ApiEnv }>()
     const db = c.env.DKK_COMMENTS;
     const parent = c.req.query('parent') ?? null;
     const before = c.req.query('before') ?? null;
-    if (!gameSlugs.has(slug)) {
+    if (!gamesBySlug.has(slug)) {
       return c.json({ ok: false, code: 'notFound' } as const, codes.notFound);
     }
     if (
@@ -82,7 +83,8 @@ export const dkkCommentsRoute = new Hono<{ Bindings: ApiEnv }>()
   })
   .post('/:slug', bodyLimit({ maxSize: requestBytes }), async (c) => {
     const slug = c.req.param('slug');
-    if (!gameSlugs.has(slug)) {
+    const game = gamesBySlug.get(slug);
+    if (!game) {
       return c.json({ ok: false, code: 'notFound' } as const, codes.notFound);
     }
     const {
@@ -134,5 +136,8 @@ export const dkkCommentsRoute = new Hono<{ Bindings: ApiEnv }>()
     if (result.status === 'parent') {
       return c.json({ ok: false, code: 'invalid' } as const, codes.invalid);
     }
+    c.executionCtx.waitUntil(
+      notify(c.env, dkkCommentNotice(game, result.comment, parentId !== null)),
+    );
     return c.json({ ok: true, comment: result.comment } as const, codes.created);
   });

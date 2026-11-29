@@ -2,19 +2,20 @@ import { type DiscordMessage, sendDiscord } from '../../platform/discord.ts';
 import type { ApiEnv } from '../../platform/env.ts';
 
 /**
- * 운영자 알림(디스코드 웹훅). 새 제보가 이슈로 만들어지면 보낸다(ADR 0014).
+ * 운영자 알림(디스코드 웹훅). 새 제보와 DKK 댓글·답글을 알려 준다(ADR 0014).
  * 못 보낸 알림은 KV(RATE_LIMIT 이름공간, notify: 접두사)에 쌓아 두고 정기 실행(Cron)이 다시 보낸다. DB는 쓰지 않는다(ADR 0012).
- * 알림이 실패해도 제보는 성공이다.
+ * 알림이 실패해도 이미 등록된 제보나 댓글은 그대로 남는다.
  */
 
 const PENDING_KEY = 'notify:pending';
 /** 쌓아 둘 못 보낸 알림 수(넘치면 오래된 것부터 버린다) */
 const PENDING_MAX = 20;
-/** 디스코드 메시지에 담을 제보 글 길이(나머지는 이슈에서 본다) */
+/** 디스코드 메시지에 담을 원문 미리보기 길이 */
 const EXCERPT_MAX = 300;
 /** 임베드 띠 색: 사이트 강조색(도장 빨강 #b23a2e), 시험은 회색 */
 const COLOR_REPORT = 0xb2_3a_2e;
 const COLOR_DRY_RUN = 0x5d_66_73;
+const DKK_PROJECT_URL = 'https://arqhive.vercel.app/project-dkk';
 
 async function loadPending(kv: KVNamespace): Promise<DiscordMessage[]> {
   const raw = await kv.get(PENDING_KEY);
@@ -27,19 +28,38 @@ function savePending(kv: KVNamespace, pending: readonly DiscordMessage[]): Promi
     : kv.put(PENDING_KEY, JSON.stringify(pending.slice(-PENDING_MAX)));
 }
 
+function excerpt(text: string): string {
+  const trimmed = text.trim();
+  return trimmed.length > EXCERPT_MAX ? `${trimmed.slice(0, EXCERPT_MAX)}…` : trimmed;
+}
+
 /** 새 제보 알림: 푸시 한 줄 "새 제보 · 게임", 카드에는 이슈 제목 링크와 글 앞부분 */
 export function reportNotice(
   report: { readonly game: string; readonly title: string; readonly text: string },
   url: string,
   dryRun: boolean,
 ): DiscordMessage {
-  const text = report.text.trim();
   return {
     content: `${dryRun ? '[시험] ' : ''}새 제보 · ${report.game}`,
     title: report.title,
     url,
-    description: text.length > EXCERPT_MAX ? `${text.slice(0, EXCERPT_MAX)}…` : text,
+    description: excerpt(report.text),
     color: dryRun ? COLOR_DRY_RUN : COLOR_REPORT,
+  };
+}
+
+export function dkkCommentNotice(
+  game: { readonly slug: string; readonly name: string; readonly platform: string },
+  comment: { readonly nickname: string; readonly body: string },
+  isReply: boolean,
+): DiscordMessage {
+  const kind = isReply ? '답글' : '댓글';
+  return {
+    content: `DKK 새 ${kind} · ${game.name} (${game.platform})`,
+    title: `${comment.nickname}님의 ${kind}`,
+    url: `${DKK_PROJECT_URL}/${game.slug}#feedback`,
+    description: excerpt(comment.body),
+    color: COLOR_REPORT,
   };
 }
 

@@ -200,7 +200,12 @@ export function DkkComments({
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId} className="space-y-4 border-line border-t pt-6 sm:pt-8">
+    // biome-ignore lint/correctness/useUniqueElementIds: 상세 페이지마다 한 번만 렌더링하며 운영자 알림에서 이 위치로 연결한다.
+    <section
+      id="feedback"
+      aria-labelledby={titleId}
+      className="scroll-mt-4 space-y-4 border-line border-t pt-6 sm:pt-8 md:scroll-mt-24"
+    >
       <div className="space-y-1">
         <h2 id={titleId} className="font-bold font-title text-2xl">
           의견 및 제보
