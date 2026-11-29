@@ -5,6 +5,10 @@
 export type ApiEnv = Env & {
   /** Turnstile 비밀 키(서버 확인용) */
   readonly TURNSTILE_SECRET_KEY: string;
+  /** 프로젝트 DKK 댓글용 D1과 IP·운영자 인증 비밀값 */
+  readonly DKK_COMMENTS?: D1Database;
+  readonly DKK_COMMENT_IP_KEY?: string;
+  readonly DKK_COMMENT_OWNER_KEY?: string;
   /** 이슈를 만들 GitHub 토큰(Issues 읽기·쓰기). REPORT_DRY_RUN이 "1"이면 없어도 된다 */
   readonly GITHUB_ISSUES_TOKEN?: string;
   /** 운영자 알림을 보낼 디스코드 웹훅 주소. 없으면 알림을 보내지 않는다 */

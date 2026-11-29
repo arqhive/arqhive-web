@@ -34,6 +34,14 @@
   // id는 `wrangler kv namespace create RATE_LIMIT`로 만든 Cloudflare KV(비밀값 아님).
   // 못 보낸 운영자 알림(디스코드)도 이 저장소에 notify: 접두사로 둔다(ADR 0014).
   "kv_namespaces": [{ "binding": "RATE_LIMIT", "id": "fd69a10501a74b84841533334a70b85f" }],
+  // 프로젝트 DKK 댓글과 작성 제한을 저장한다. 운영 스키마는 dkk-comments/0001-comments.sql을 적용한다.
+  "d1_databases": [
+    {
+      "binding": "DKK_COMMENTS",
+      "database_name": "arqhive-dkk-comments",
+      "database_id": "2d4290b0-7527-4729-a0cb-44d6da0ab084"
+    }
+  ],
   // 정기 실행(무료 플랜은 5개까지, src/index.ts의 scheduled). 시각은 UTC 기준이다.
   // - 매시 정각: 못 보낸 운영자 알림 재전송
   // - 14:50(한국 23:50): 일일 정산(다운로드 기록 + 방문 통계 → 디스코드, ADR 0016)

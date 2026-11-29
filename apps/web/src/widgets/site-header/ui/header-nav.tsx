@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { isCurrent, NAV } from '../model/nav.ts';
+import { HEADER_NAV, isCurrent } from '../model/nav.ts';
 
 /**
  * 데스크톱 헤더 메뉴(md 이상). 지금 주소에 해당하는 메뉴만 빨간 밑줄과 진한 글자로 칠한다(aria-current="page").
@@ -13,7 +13,7 @@ export function HeaderNav() {
 
   return (
     <nav aria-label="주 메뉴" className="hidden flex-1 items-center gap-5 text-sm md:flex">
-      {NAV.map((item) => (
+      {HEADER_NAV.map((item) => (
         <Link
           key={item.label}
           href={item.href}

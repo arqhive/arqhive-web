@@ -11,6 +11,11 @@ export {
   timeBucket,
 } from './analytics-events.ts';
 export {
+  COMMENT_NICKNAME_MAX_LENGTH,
+  COMMENT_NICKNAME_PATTERN,
+  cleanCommentNickname,
+} from './comment-nickname.ts';
+export {
   type DownloadFile,
   type PatchDownloads,
   pickDownloads,

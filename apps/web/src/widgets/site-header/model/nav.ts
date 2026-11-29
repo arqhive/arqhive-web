@@ -1,12 +1,10 @@
-/**
- * 주 메뉴 목록(헤더 메뉴와 휴대폰 하단 메뉴가 함께 쓴다). 홈이 사이트 소개 역할을 한다.
- */
-export const NAV = [
-  { label: '홈', href: '/' },
-  { label: '한글 패치', href: '/korean-translation' },
-  { label: '가이드', href: '/guide' },
-  { label: '제보', href: '/report' },
-] as const;
+const ITEMS = {
+  home: { label: '홈', href: '/' },
+  patches: { label: '한글 패치', href: '/korean-translation' },
+  project: { label: '프로젝트 DKK', href: '/project-dkk' },
+  guide: { label: '가이드', href: '/guide' },
+  report: { label: '제보', href: '/report' },
+} as const;
 
 /**
  * 지금 주소가 이 메뉴에 속하는지. 홈("/")은 정확히 같을 때만, 나머지는 그 아래 주소도 포함한다
@@ -19,3 +17,6 @@ export function isCurrent(pathname: string | null, href: string): boolean {
   }
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 }
+
+export const HEADER_NAV = [ITEMS.home, ITEMS.patches, ITEMS.project, ITEMS.guide, ITEMS.report];
+export const BOTTOM_NAV = [ITEMS.home, ITEMS.project, ITEMS.patches, ITEMS.guide, ITEMS.report];

@@ -6,6 +6,9 @@ const isDev = env.NODE_ENV === 'development';
 
 /** 제보 API의 출처(origin). 양식이 여기로 보내고(connect-src), 개발 중에는 스크린샷도 여기서 받는다(img-src) */
 const apiOrigin = env.NEXT_PUBLIC_API_URL ? new URL(env.NEXT_PUBLIC_API_URL).origin : '';
+const commentOrigin = env.NEXT_PUBLIC_DKK_COMMENT_API_URL
+  ? new URL(env.NEXT_PUBLIC_DKK_COMMENT_API_URL).origin
+  : '';
 /** 제보 스크린샷을 올린 R2 버킷의 공개 주소(API의 REPORT_IMAGE_BASE_URL과 같다). 도메인을 연결하면 함께 바꾼다 */
 const reportImageOrigin = 'https://pub-032e2a3dea5c4e4c89f0c7196a9606ca.r2.dev';
 /** Cloudflare Turnstile(봇 확인 위젯): 스크립트를 받고, 확인 화면을 iframe으로 띄운다 */
@@ -32,7 +35,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${reportImageOrigin} ${apiOrigin} ${goatcounterCount}`,
   "font-src 'self'",
-  `connect-src 'self' ${apiOrigin} ${goatcounterCount}${isDev ? ' ws:' : ''}`,
+  `connect-src 'self' ${apiOrigin} ${commentOrigin} ${goatcounterCount}${isDev ? ' ws:' : ''}`,
   `frame-src ${turnstile}`,
   "frame-ancestors 'none'",
   "object-src 'none'",
