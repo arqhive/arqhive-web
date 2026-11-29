@@ -13,6 +13,7 @@ declare global {
       readonly NEXT_PUBLIC_TURNSTILE_SITE_KEY?: string;
       readonly NEXT_PUBLIC_DKK_COMMENT_API_URL?: string;
       readonly NEXT_PUBLIC_DKK_COMMENT_SITE_KEY?: string;
+      readonly VERCEL_ENV?: string;
     }
   }
 }
