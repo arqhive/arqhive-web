@@ -16,7 +16,8 @@ export function GameCard({
   return (
     <Link
       href={`/project-dkk/${game.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
+      data-dkk-card={game.slug}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
     >
       <TitleScreen />
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
