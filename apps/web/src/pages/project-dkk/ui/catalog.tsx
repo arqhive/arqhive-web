@@ -38,25 +38,20 @@ export function ProjectDkkCatalog({ games }: { readonly games: readonly ProjectD
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-line border-y py-3">
-        <fieldset className="flex gap-1 sm:gap-2">
-          <legend className="sr-only">작품 정렬</legend>
-          {sortOrders.map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={order === option}
-              onClick={() => setOrder(option)}
-              className="min-h-10 whitespace-nowrap border border-transparent px-3 py-1 text-ink-sub text-sm hover:border-line hover:text-ink focus-visible:outline-2 focus-visible:outline-stamp aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-bold aria-pressed:text-paper"
-            >
-              {SORT_OPTIONS[option]}
-            </button>
-          ))}
-        </fieldset>
-        <p className="text-ink-sub text-sm">
-          <span className="font-num">{games.length}</span>개 작품
-        </p>
-      </div>
+      <fieldset className="flex gap-1 border-line border-y py-3 sm:gap-2">
+        <legend className="sr-only">작품 정렬</legend>
+        {sortOrders.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={order === option}
+            onClick={() => setOrder(option)}
+            className="min-h-10 whitespace-nowrap border border-transparent px-3 py-1 text-ink-sub text-sm hover:border-line hover:text-ink focus-visible:outline-2 focus-visible:outline-stamp aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-bold aria-pressed:text-paper"
+          >
+            {SORT_OPTIONS[option]}
+          </button>
+        ))}
+      </fieldset>
 
       {groups.map(([label, items]) =>
         label ? (

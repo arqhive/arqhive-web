@@ -2,6 +2,7 @@
   {
     "slug": "donkey-kong-country-sfc",
     "name": "슈퍼 동키콩",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 1994,
     "releaseMonth": 11,
@@ -14,6 +15,7 @@
   {
     "slug": "donkey-kong-land",
     "name": "슈퍼 동키콩 GB",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 랜드",
     "releaseYear": 1995,
     "releaseMonth": 6,
@@ -26,6 +28,7 @@
   {
     "slug": "donkey-kong-country-2-sfc",
     "name": "슈퍼 동키콩 2 딕시 & 디디",
+    "patchCompleted": false,
     "subtitle": "딕시 & 디디",
     "northAmericanName": "동키콩 컨트리 2 디디의 콩 퀘스트",
     "releaseYear": 1995,
@@ -39,6 +42,7 @@
   {
     "slug": "donkey-kong-land-2",
     "name": "동키콩 랜드",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 랜드 2",
     "releaseYear": 1996,
     "releaseMonth": 9,
@@ -51,6 +55,7 @@
   {
     "slug": "donkey-kong-country-3-sfc",
     "name": "슈퍼 동키콩 3 수수께끼의 크레미스 섬",
+    "patchCompleted": false,
     "subtitle": "수수께끼의 크레미스 섬",
     "northAmericanName": "동키콩 컨트리 3 딕시콩의 더블 트러블",
     "releaseYear": 1996,
@@ -64,6 +69,7 @@
   {
     "slug": "diddy-kong-racing",
     "name": "디디콩 레이싱",
+    "patchCompleted": false,
     "northAmericanName": "디디콩 레이싱",
     "releaseYear": 1997,
     "releaseMonth": 11,
@@ -76,6 +82,7 @@
   {
     "slug": "donkey-kong-64",
     "name": "동키콩 64",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 64",
     "releaseYear": 1999,
     "releaseMonth": 11,
@@ -88,6 +95,7 @@
   {
     "slug": "donkey-kong-land-3",
     "name": "동키콩 GB 딩키콩 & 딕시콩",
+    "patchCompleted": false,
     "subtitle": "딩키콩 & 딕시콩",
     "northAmericanName": "동키콩 랜드 3",
     "releaseYear": 1997,
@@ -102,6 +110,7 @@
   {
     "slug": "donkey-kong-2001",
     "name": "동키콩 2001",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 2000,
     "releaseMonth": 11,
@@ -114,6 +123,7 @@
   {
     "slug": "donkey-kong-country-gba",
     "name": "슈퍼 동키콩",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 2003,
     "releaseMonth": 6,
@@ -126,6 +136,7 @@
   {
     "slug": "donkey-konga",
     "name": "동키콩가",
+    "patchCompleted": false,
     "northAmericanName": "동키콩가",
     "releaseYear": 2003,
     "releaseMonth": 12,
@@ -138,6 +149,7 @@
   {
     "slug": "mario-vs-donkey-kong",
     "name": "마리오 vs. 동키콩",
+    "patchCompleted": false,
     "northAmericanName": "마리오 vs. 동키콩",
     "releaseYear": 2004,
     "releaseMonth": 5,
@@ -150,6 +162,7 @@
   {
     "slug": "donkey-kong-country-2-gba",
     "name": "슈퍼 동키콩 2",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리 2",
     "releaseYear": 2004,
     "releaseMonth": 6,
@@ -162,6 +175,7 @@
   {
     "slug": "donkey-konga-2",
     "name": "동키콩가 2 히트송 퍼레이드",
+    "patchCompleted": false,
     "subtitle": "히트송 퍼레이드",
     "northAmericanName": "동키콩가 2",
     "releaseYear": 2004,
@@ -175,6 +189,7 @@
   {
     "slug": "donkey-kong-jungle-beat-gc",
     "name": "동키콩 정글 비트",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 정글 비트",
     "releaseYear": 2004,
     "releaseMonth": 12,
@@ -187,6 +202,7 @@
   {
     "slug": "donkey-konga-3",
     "name": "동키콩가 3 무한 리필! 봄철 갓 딴 50곡",
+    "patchCompleted": false,
     "subtitle": "무한 리필! 봄철 갓 딴 50곡",
     "northAmericanName": null,
     "releaseYear": 2005,
@@ -200,6 +216,7 @@
   {
     "slug": "dk-king-of-swing",
     "name": "대롱대롱 동키",
+    "patchCompleted": false,
     "northAmericanName": "DK 킹 오브 스윙",
     "releaseYear": 2005,
     "releaseMonth": 2,
@@ -212,6 +229,7 @@
   {
     "slug": "donkey-kong-country-3-gba",
     "name": "슈퍼 동키콩 3",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리 3",
     "releaseYear": 2005,
     "releaseMonth": 11,
@@ -224,6 +242,7 @@
   {
     "slug": "diddy-kong-racing-ds",
     "name": "디디콩 레이싱 DS",
+    "patchCompleted": false,
     "northAmericanName": "디디콩 레이싱 DS",
     "releaseYear": 2007,
     "releaseMonth": 2,
@@ -236,6 +255,7 @@
   {
     "slug": "mario-vs-donkey-kong-2",
     "name": "마리오 vs. 동키콩 2 미니미니 대행진!",
+    "patchCompleted": false,
     "subtitle": "미니미니 대행진!",
     "northAmericanName": "마리오 vs. 동키콩 2: 미니들의 행진",
     "releaseYear": 2006,
@@ -249,6 +269,7 @@
   {
     "slug": "donkey-kong-barrel-blast",
     "name": "동키콩 나무통 제트 레이스",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 배럴 블라스트",
     "releaseYear": 2007,
     "releaseMonth": 6,
@@ -261,6 +282,7 @@
   {
     "slug": "dk-jungle-climber",
     "name": "동키콩 정글 클라이머",
+    "patchCompleted": false,
     "northAmericanName": "DK: 정글 클라이머",
     "releaseYear": 2007,
     "releaseMonth": 8,
@@ -273,6 +295,7 @@
   {
     "slug": "donkey-kong-jungle-beat-wii",
     "name": "Wii로 즐기는 동키콩 정글 비트",
+    "patchCompleted": false,
     "northAmericanName": "뉴 플레이 컨트롤! 동키콩 정글 비트",
     "releaseYear": 2008,
     "releaseMonth": 12,
@@ -285,6 +308,7 @@
   {
     "slug": "mario-vs-donkey-kong-minis-march-again",
     "name": "마리오 vs. 동키콩 미니미니 재행진!",
+    "patchCompleted": false,
     "subtitle": "미니미니 재행진!",
     "northAmericanName": "마리오 vs. 동키콩: 미니들의 재행진!",
     "releaseYear": 2009,
@@ -298,6 +322,7 @@
   {
     "slug": "mario-vs-donkey-kong-mini-land-mayhem",
     "name": "마리오 vs. 동키콩 돌격! 미니랜드",
+    "patchCompleted": false,
     "subtitle": "돌격! 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 미니랜드 대소동!",
     "releaseYear": 2010,
@@ -311,6 +336,7 @@
   {
     "slug": "donkey-kong-returns",
     "name": "동키콩 리턴즈",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리 리턴즈",
     "releaseYear": 2010,
     "releaseMonth": 11,
@@ -323,6 +349,7 @@
   {
     "slug": "mario-and-donkey-kong-minis-on-the-move",
     "name": "마리오 AND 동키콩 미니미니 카니발",
+    "patchCompleted": false,
     "subtitle": "미니미니 카니발",
     "northAmericanName": "마리오와 동키콩: 미니들의 이동 작전",
     "releaseYear": 2013,
@@ -336,6 +363,7 @@
   {
     "slug": "donkey-kong-tropical-freeze",
     "name": "동키콩 트로피컬 프리즈",
+    "patchCompleted": false,
     "northAmericanName": "동키콩 컨트리 트로피컬 프리즈",
     "releaseYear": 2014,
     "releaseMonth": 2,
@@ -348,6 +376,7 @@
   {
     "slug": "mario-vs-donkey-kong-tipping-stars-3ds",
     "name": "마리오 vs. 동키콩 다 함께 미니랜드",
+    "patchCompleted": false,
     "subtitle": "다 함께 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 티핑 스타즈",
     "releaseYear": 2015,
@@ -361,6 +390,7 @@
   {
     "slug": "mario-vs-donkey-kong-tipping-stars-wii-u",
     "name": "마리오 vs. 동키콩 다 함께 미니랜드",
+    "patchCompleted": false,
     "subtitle": "다 함께 미니랜드",
     "northAmericanName": "마리오 vs. 동키콩: 티핑 스타즈",
     "releaseYear": 2015,
@@ -374,6 +404,7 @@
   {
     "slug": "mini-mario-amiibo-challenge-wii-u",
     "name": "미니 마리오 & 프렌즈 amiibo 챌린지",
+    "patchCompleted": false,
     "subtitle": "amiibo 챌린지",
     "northAmericanName": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "releaseYear": 2016,
@@ -387,6 +418,7 @@
   {
     "slug": "mini-mario-amiibo-challenge-3ds",
     "name": "미니 마리오 & 프렌즈 amiibo 챌린지",
+    "patchCompleted": false,
     "subtitle": "amiibo 챌린지",
     "northAmericanName": "미니 마리오 & 프렌즈 amiibo 챌린지",
     "releaseYear": 2016,
