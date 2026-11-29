@@ -1,6 +1,11 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { Metadata } from 'next';
-import { fetchDkkPatchVersions, ProjectDkkCatalog, withTitleScreen } from '@/pages/project-dkk';
+import {
+  fetchDkkPatchVersions,
+  ProjectDkkCatalog,
+  ProjectDkkWorkMethod,
+  withTitleScreen,
+} from '@/pages/project-dkk';
 import { pageMetadata } from '@/shared/lib';
 
 // biome-ignore lint/security/noSecrets: 공개 페이지의 한국어 소개 문구다.
@@ -35,6 +40,7 @@ export default async function ProjectDkkRoute() {
             패치가 만들어졌습니다.
           </p>
         )}
+        <ProjectDkkWorkMethod />
       </header>
       {games.length > 0 ? (
         <ProjectDkkCatalog games={games} />
