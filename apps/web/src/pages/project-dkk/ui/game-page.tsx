@@ -1,24 +1,18 @@
 import Link from 'next/link';
-import { type CatalogGame, gameRelease, gameTitle } from '../model/catalog.ts';
+import { type CatalogGame, gameTitle } from '../model/catalog.ts';
+import { PatchFacts } from './patch-facts.tsx';
 import { ScreenshotGallery } from './screenshot-gallery.tsx';
 import { TitleScreen } from './title-screen.tsx';
-
-const REGIONS = new Map([
-  ['JP', '일본'],
-  ['NA', '북미'],
-  ['EU', '유럽'],
-  ['UK', '영국'],
-]);
 
 export function ProjectDkkGamePage({
   game,
   screenshots,
+  patchVersion,
 }: {
   readonly game: CatalogGame;
   readonly screenshots: readonly string[];
+  readonly patchVersion: string | undefined;
 }) {
-  const release = gameRelease(game);
-  const region = REGIONS.get(game.releaseRegion) ?? game.releaseRegion;
   const images = game.titleScreen ? [game.titleScreen, ...screenshots] : screenshots;
 
   return (
@@ -44,30 +38,7 @@ export function ProjectDkkGamePage({
         ) : (
           <TitleScreen game={game} />
         )}
-        <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 border-line border-y py-4 text-sm sm:text-base">
-          <dt className="text-ink-sub">기종</dt>
-          <dd className="font-num font-semibold">{game.platform}</dd>
-          <dt className="text-ink-sub">시리즈</dt>
-          <dd className="min-w-0 break-keep font-semibold wrap-anywhere">{game.series}</dd>
-          <dt className="text-ink-sub">최초 출시일</dt>
-          <dd className="min-w-0">
-            <time className="font-num font-semibold" dateTime={release.iso}>
-              {release.date}
-            </time>
-            <span className="ml-2 text-ink-sub">
-              {region}
-              {game.releasePlatform ? ` ${game.releasePlatform}판` : ''}
-            </span>
-            <a
-              href={game.releaseSource}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 block w-fit text-ink-sub text-sm underline underline-offset-4 hover:text-stamp"
-            >
-              출시일 출처 <span aria-hidden="true">↗</span>
-            </a>
-          </dd>
-        </dl>
+        <PatchFacts game={game} patchVersion={patchVersion} />
       </div>
     </article>
   );

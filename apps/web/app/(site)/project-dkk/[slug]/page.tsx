@@ -1,7 +1,12 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { gameScreenshots, ProjectDkkGamePage, withTitleScreen } from '@/pages/project-dkk';
+import {
+  fetchDkkPatchVersions,
+  gameScreenshots,
+  ProjectDkkGamePage,
+  withTitleScreen,
+} from '@/pages/project-dkk';
 import { pageMetadata } from '@/shared/lib';
 
 type Props = PageProps<'/project-dkk/[slug]'>;
@@ -16,6 +21,7 @@ async function getGame({ params }: Props) {
 }
 
 export const dynamicParams = false;
+export const revalidate = 600;
 
 export function generateStaticParams() {
   return projectDkkGames.map(({ slug }) => ({ slug }));
@@ -32,5 +38,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProjectDkkGameRoute(props: Props) {
   const game = withTitleScreen(await getGame(props));
-  return <ProjectDkkGamePage game={game} screenshots={gameScreenshots(game.slug)} />;
+  const patchVersions = game.patchAssetPrefix === undefined ? null : await fetchDkkPatchVersions();
+  return (
+    <ProjectDkkGamePage
+      game={game}
+      screenshots={gameScreenshots(game.slug)}
+      patchVersion={patchVersions?.[game.slug]}
+    />
+  );
 }

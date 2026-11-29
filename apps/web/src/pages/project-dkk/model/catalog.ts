@@ -1,5 +1,4 @@
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
-import { formatDate } from '@/shared/lib';
 
 const SORT_OPTIONS = {
   release: '출시순',
@@ -43,7 +42,7 @@ function gameRelease(game: ProjectDkkGame) {
   const day = String(game.releaseDay).padStart(2, '0');
   const iso = `${game.releaseYear}-${month}-${day}`;
 
-  return { iso, month: `${game.releaseYear}.${month}`, date: formatDate(iso) };
+  return { iso, month: `${game.releaseYear}.${month}` };
 }
 
 function gameTitle(game: ProjectDkkGame): string {

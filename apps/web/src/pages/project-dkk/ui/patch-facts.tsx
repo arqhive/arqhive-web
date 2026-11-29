@@ -1,0 +1,55 @@
+import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
+
+export function PatchFacts({
+  game,
+  patchVersion,
+}: {
+  readonly game: ProjectDkkGame;
+  readonly patchVersion: string | undefined;
+}) {
+  const details = game.patchDetails;
+
+  return (
+    <div className="min-w-0 space-y-5 text-sm sm:text-base">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-line border-y py-4">
+        <dt className="text-ink-sub">기종</dt>
+        <dd className="font-num font-semibold">{game.platform}</dd>
+        {details || patchVersion ? (
+          <>
+            <dt className="text-ink-sub">버전</dt>
+            <dd className="font-num font-semibold">{patchVersion ?? '확인 못함'}</dd>
+          </>
+        ) : null}
+        {details ? (
+          <>
+            <dt className="text-ink-sub">원본</dt>
+            <dd className="font-semibold">{details.originalEdition}</dd>
+          </>
+        ) : null}
+      </dl>
+      {details ? (
+        <>
+          <section className="space-y-2">
+            <h2 className="font-bold font-title">구동 확인</h2>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
+              <dt className="text-ink-sub">에뮬레이터</dt>
+              <dd className="min-w-0 break-keep wrap-anywhere">{details.emulators.join(', ')}</dd>
+              <dt className="text-ink-sub">실기</dt>
+              <dd>{details.hardware}</dd>
+            </dl>
+          </section>
+          <section className="space-y-2 border-line border-t pt-4">
+            <h2 className="font-bold font-title">번역 범위</h2>
+            <ul className="grid list-disc grid-cols-2 gap-x-5 gap-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
+              {details.translationScope.map((item) => (
+                <li key={item} className="min-w-0">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      ) : null}
+    </div>
+  );
+}
