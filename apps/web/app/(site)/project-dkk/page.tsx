@@ -12,7 +12,7 @@ import { pageMetadata } from '@/shared/lib';
 const description = '동키콩 시리즈의 한글 패치를 제작하는 프로젝트입니다.';
 
 export const metadata: Metadata = pageMetadata({
-  title: '프로젝트 DKK',
+  title: '프로젝트 DKK | 동키콩 시리즈 한글 패치',
   description,
   path: '/project-dkk',
 });
