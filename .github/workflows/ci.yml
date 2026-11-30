@@ -64,6 +64,8 @@ jobs:
       - name: 타입 검사 · FSD 규칙 · 테스트 · 빌드
         run: pnpm turbo run typecheck lint:fsd test build --cache-dir=.turbo/cache
         env:
+          # 웹의 정적 페이지 생성에 필요한 공개 릴리즈·변경 기록 조회 한도를 늘린다.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # 도구들의 사용 통계 전송을 끈다.
           NEXT_TELEMETRY_DISABLED: '1'
           TURBO_TELEMETRY_DISABLED: '1'
