@@ -43,7 +43,7 @@ function OriginalEdition({
   selection,
 }: {
   readonly edition: string;
-  readonly selection?: string;
+  readonly selection: string | undefined;
 }) {
   if (!selection) {
     return <dd className="font-semibold">{edition}</dd>;

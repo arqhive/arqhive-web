@@ -106,6 +106,27 @@
     "slug": "donkey-kong-land-2",
     "name": "동키콩 랜드",
     "patchCompleted": false,
+    "patchAssetPrefix": "GB-Donkey.Kong.Land.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판 (SGB Enhanced)",
+      "editionSelection": "일본판에서는 보너스 카운트 버그가 수정되었고, 스테이지 배치도 다듬어졌습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "9AECA05C", "sha1": "18FD3FCF90E60122DA92079669942B0363049D8F" },
+        "patched": { "crc32": "1040D2DF", "sha1": "8A853BFACF52F36E49B8967FD2A220B647A8BDBD" }
+      },
+      "emulators": ["Mesen 2(Windows)", "Wii U VC"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고와 부제",
+        "대사와 메뉴",
+        "게임 선택·데이터 지우기·저장 화면",
+        "지도의 스테이지·월드·방문지·보스 이름 55개",
+        "보너스 스테이지 시작 문구 3종",
+        "엔딩의 비디오 게임 영웅들 제목과 출연진 소개 35줄"
+      ],
+      "reviewNotes": ["100% 달성 플레이 완료", "번역 대상의 모든 출력 확인 완료"]
+    },
     "northAmericanName": "동키콩 랜드 2",
     "releaseYear": 1996,
     "releaseMonth": 9,

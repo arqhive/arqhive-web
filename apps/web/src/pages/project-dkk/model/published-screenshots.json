@@ -109,5 +109,42 @@
       "width": 160,
       "height": 144
     }
+  ],
+  "donkey-kong-land-2": [
+    {
+      "src": "title.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/dkl_ko_02.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/dkl_ko_03.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/dkl_ko_04_coin.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/dkl_ko_05.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/dkl_ko_06.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/dkl_ko_07.png",
+      "width": 160,
+      "height": 144
+    }
   ]
 }

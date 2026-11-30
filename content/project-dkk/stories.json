@@ -56,5 +56,25 @@
         }
       ]
     }
+  },
+  {
+    "slug": "donkey-kong-land-2",
+    "paragraphs": [
+      "캡틴크루루와 크레믈린 일당이 동키콩을 납치했다. 캡틴크루루는 콩 패밀리를 겁쟁이라고 놀리며 동키를 돌려받고 싶다면 산더미처럼 쌓인 바나나를 몽땅 내놓으라고 했다.",
+      "시키는 대로 바나나를 넘기면 콩 패밀리는 정말 겁쟁이로 보일 터였다. 그래서 디디콩과 딕시콩이 동키를 직접 구하러 가기로 했다. 앞길에는 캡틴크루루의 부하들이 기다리고 있었고 곳곳에 함정이 놓여 있었다. 그래도 디디와 딕시는 동키를 구하러 길을 나섰다."
+    ],
+    "source": {
+      "title": "일본판 종이 설명서 「ストーリー」",
+      "links": [
+        {
+          "label": "2~3쪽 스캔",
+          "href": "https://agoras.hopto.org/game/donkey_kong/land/usersguide/4.jpg"
+        },
+        {
+          "label": "닌텐도 3DS 버추얼 콘솔 일본판 전자설명서",
+          "href": "https://www.nintendo.co.jp/data/software/manual/man_RCJJ_01.pdf"
+        }
+      ]
+    }
   }
 ]

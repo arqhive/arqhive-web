@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CatalogGame, GameScreenshot } from '../model/catalog.ts';
 import { ScreenshotImage } from './title-screen.tsx';
 import './screenshot-gallery.css';
@@ -62,6 +62,7 @@ export function ScreenshotGallery({
 }) {
   const [slide, setSlide] = useState<Slide>({ index: 0, previous: null, direction: 'next' });
   const [playing, setPlaying] = useState(true);
+  const rotationTimer = useRef<ReturnType<typeof globalThis.setTimeout> | undefined>(undefined);
   const count = images.length;
   const canRotate = count > 1;
   const activeImage = images[slide.index];
@@ -71,8 +72,14 @@ export function ScreenshotGallery({
       return;
     }
     const timer = globalThis.setTimeout(() => setSlide(advance(slide, 'next', count)), rotationMs);
+    rotationTimer.current = timer;
     return () => globalThis.clearTimeout(timer);
   }, [canRotate, count, playing, slide]);
+
+  function move(direction: Direction) {
+    globalThis.clearTimeout(rotationTimer.current);
+    setSlide((current) => advance(current, direction, count));
+  }
 
   return (
     <section
@@ -102,14 +109,8 @@ export function ScreenshotGallery({
       ))}
       {canRotate ? (
         <>
-          <GalleryArrow
-            direction="previous"
-            onClick={() => setSlide((current) => advance(current, 'previous', count))}
-          />
-          <GalleryArrow
-            direction="next"
-            onClick={() => setSlide((current) => advance(current, 'next', count))}
-          />
+          <GalleryArrow direction="previous" onClick={() => move('previous')} />
+          <GalleryArrow direction="next" onClick={() => move('next')} />
           <button
             type="button"
             aria-label={playing ? '자동 재생 일시 정지' : '자동 재생 시작'}
