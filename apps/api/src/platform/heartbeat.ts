@@ -4,16 +4,45 @@
  * 신호 주소(비밀값)가 없으면 아무것도 하지 않는다. 신호 실패는 작업 결과에 영향을 주지 않는다.
  */
 
-/** 신호를 오래 기다리지 않는다(정기 작업 시간을 잡아먹지 않게) */
-const TIMEOUT_MS = 5000;
+const TIMEOUT_MS = 10_000;
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 1000;
+const HTTP_REQUEST_TIMEOUT = 408;
+const HTTP_RATE_LIMIT = 429;
+const HTTP_SERVER_ERROR = 500;
 
-export async function heartbeat(url: string | undefined, ok: boolean): Promise<void> {
+async function sendPing(url: string): Promise<number | 'timeout' | 'network' | undefined> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    return response.ok ? undefined : response.status;
+  } catch (error) {
+    return error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)
+      ? 'timeout'
+      : 'network';
+  }
+}
+
+export async function heartbeat(url: string | undefined, ok: boolean, job: string): Promise<void> {
   if (!url) {
     return;
   }
-  try {
-    await fetch(ok ? url : `${url}/fail`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-  } catch {
-    // 신호 실패는 무시한다(healthchecks가 "안 옴"으로 알린다)
+  const target = ok ? url : `${url}/fail`;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    // biome-ignore lint/performance/noAwaitInLoops: 직전 전송이 실패했을 때만 다시 보낸다.
+    const failure = await sendPing(target);
+    if (failure === undefined) {
+      return;
+    }
+    const transient =
+      typeof failure !== 'number' ||
+      failure === HTTP_REQUEST_TIMEOUT ||
+      failure === HTTP_RATE_LIMIT ||
+      failure >= HTTP_SERVER_ERROR;
+    // biome-ignore lint/suspicious/noConsole: 신호 주소와 오류 원문을 빼고 실패 사유만 운영 로그에 남긴다.
+    console.warn('healthchecks ping failed', { job, ok, attempt, failure });
+    if (!transient || attempt === MAX_ATTEMPTS) {
+      return;
+    }
+    await new Promise<void>((resolve) => setTimeout(resolve, RETRY_DELAY_MS * attempt));
   }
 }
