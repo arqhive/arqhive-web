@@ -29,11 +29,17 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const game = await getGame(props);
-  return pageMetadata({
-    title: `${game.name} (${game.platform})`,
-    description: `프로젝트 DKK에서 다루는 ${game.name} ${game.platform}판입니다.`,
-    path: `/project-dkk/${game.slug}`,
-  });
+  const released = game.patchAssetPrefix !== undefined;
+  return {
+    ...pageMetadata({
+      title: released ? `${game.name} 한글 패치` : game.name,
+      description: released
+        ? `${game.name}(${game.platform}) 한글 패치를 내려받고 적용 대상, 번역 범위와 스크린샷을 확인하세요.`
+        : `프로젝트 DKK에서 다루는 ${game.name}(${game.platform})입니다.`,
+      path: `/project-dkk/${game.slug}`,
+    }),
+    ...(released ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function ProjectDkkGameRoute(props: Props) {
