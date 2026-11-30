@@ -109,6 +109,7 @@
     "patchAssetPrefix": "GB-Donkey.Kong.Land.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판 (SGB Enhanced)",
+      "editionSelection": "일본판에서는 보너스 카운트 버그가 수정되었고, 스테이지 배치도 다듬어졌습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "9AECA05C", "sha1": "18FD3FCF90E60122DA92079669942B0363049D8F" },
