@@ -12,6 +12,12 @@ import type { AgentRun, GuideChunk, SimilarReport } from './types.ts';
 const TOP_K = 3;
 /** 제보 임베딩에 남길 글 앞부분 길이(검색 결과로 모델에 보여 줄 만큼만) */
 const EXCERPT_MAX = 300;
+const GUIDE_READ_RETRY_MS = 500;
+const NEON_HTTP_STATUS = /^Server error \(HTTP status (\d{3})\):/u;
+const SQLSTATE = /^[0-9A-Z]{5}$/u;
+const RETRYABLE_SQL_STATES = new Set(['53300', '57P01', '57P02', '57P03']);
+const HTTP_RATE_LIMIT = 429;
+const HTTP_SERVER_ERROR = 500;
 
 /** 같은 패치의 지난 제보 중 비슷한 것. 시험(dry run) 제보는 시험끼리만 찾는다 */
 async function searchSimilarReports(
@@ -77,9 +83,47 @@ async function saveReportEmbedding(
     .onConflictDoNothing();
 }
 
-/** 가이드 문단 색인의 현재 상태(id → 내용 해시) */
+function guideReadFailure(error: unknown, attempt: number): boolean {
+  const cause = error instanceof Error && error.cause instanceof Error ? error.cause : error;
+  const sqlState =
+    cause instanceof Error &&
+    'code' in cause &&
+    typeof cause.code === 'string' &&
+    SQLSTATE.test(cause.code)
+      ? cause.code
+      : '';
+  const httpStatus = cause instanceof Error ? NEON_HTTP_STATUS.exec(cause.message)?.[1] : undefined;
+  const network =
+    cause instanceof Error && 'sourceError' in cause && cause.sourceError !== undefined;
+  // biome-ignore lint/suspicious/noConsole: 접속 문자열과 응답 원문을 제외한 Neon 조회 오류 정보를 남긴다.
+  console.warn('guide index: hash query failed', { attempt, sqlState, httpStatus, network });
+  return (
+    network ||
+    sqlState.startsWith('08') ||
+    RETRYABLE_SQL_STATES.has(sqlState) ||
+    Number(httpStatus) === HTTP_RATE_LIMIT ||
+    Number(httpStatus) >= HTTP_SERVER_ERROR
+  );
+}
+
+/** 가이드 문단 색인의 현재 상태(id → 내용 해시). 일시적인 연결 실패면 읽기만 한 번 더 시도한다. */
 async function loadGuideHashes(db: Db): Promise<Map<string, string>> {
-  const rows = await db.select({ id: guideChunks.id, hash: guideChunks.hash }).from(guideChunks);
+  const read = () => db.select({ id: guideChunks.id, hash: guideChunks.hash }).from(guideChunks);
+  let rows: Awaited<ReturnType<typeof read>>;
+  try {
+    rows = await read();
+  } catch (error) {
+    if (!guideReadFailure(error, 1)) {
+      throw error;
+    }
+    await new Promise<void>((resolve) => setTimeout(resolve, GUIDE_READ_RETRY_MS));
+    try {
+      rows = await read();
+    } catch (retryError) {
+      guideReadFailure(retryError, 2);
+      throw retryError;
+    }
+  }
   return new Map(rows.map((row) => [row.id, row.hash]));
 }
 

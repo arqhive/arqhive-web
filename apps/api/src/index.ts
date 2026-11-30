@@ -20,11 +20,11 @@ async function runJob(
 ): Promise<void> {
   try {
     await job();
-    await heartbeat(heartbeatUrl, true);
+    await heartbeat(heartbeatUrl, true, where);
   } catch (error) {
     // biome-ignore lint/suspicious/noConsole: 정기 작업 실패를 운영 로그로 남긴다
     console.error(where, error);
-    await Promise.all([heartbeat(heartbeatUrl, false), alertError(env, where, error)]);
+    await Promise.all([heartbeat(heartbeatUrl, false, where), alertError(env, where, error)]);
   }
 }
 

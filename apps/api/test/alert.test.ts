@@ -21,6 +21,8 @@ function fakeKv(): KVNamespace {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 describe('alertError', () => {
@@ -51,9 +53,47 @@ describe('heartbeat', () => {
       urls.push(url);
       return Promise.resolve(new Response('OK'));
     });
-    await heartbeat('https://hc.test/abc', true);
-    await heartbeat('https://hc.test/abc', false);
-    await heartbeat(undefined, true);
+    await heartbeat('https://hc.test/abc', true, '재전송');
+    await heartbeat('https://hc.test/abc', false, '정산');
+    await heartbeat(undefined, true, '재전송');
     expect(urls).toStrictEqual(['https://hc.test/abc', 'https://hc.test/abc/fail']);
+  });
+
+  it('타임아웃과 서버 오류 뒤에는 같은 신호만 다시 보낸다', async () => {
+    vi.useFakeTimers();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(vi.fn());
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException('https://hc.test/private', 'TimeoutError'))
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(new Response('OK'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const pending = heartbeat('https://hc.test/private', false, '정산');
+    await vi.runAllTimersAsync();
+    await pending;
+
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      'https://hc.test/private/fail',
+      'https://hc.test/private/fail',
+      'https://hc.test/private/fail',
+    ]);
+    expect(warn.mock.calls.map(([, detail]) => detail.failure)).toEqual(['timeout', 503]);
+    expect(JSON.stringify(warn.mock.calls)).not.toContain('https://');
+  });
+
+  it('설정 오류를 나타내는 404는 상태만 기록하고 다시 보내지 않는다', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(vi.fn());
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 404 }));
+    vi.stubGlobal('fetch', fetchMock);
+    await heartbeat('https://hc.test/private', true, '재전송');
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith('healthchecks ping failed', {
+      job: '재전송',
+      ok: true,
+      attempt: 1,
+      failure: 404,
+    });
   });
 });
