@@ -142,7 +142,7 @@
     "patchCompleted": false,
     "patchAssetPrefix": "SFC-Super.Donkey.Kong.3.Nazo.no.Krems.Shima.KRPatch.",
     "patchDetails": {
-      "originalEdition": "일본판 Rev 1 (헤더 없음)",
+      "originalEdition": "일본판 Rev 1",
       "editionSelection": "일본판에는 「고물 로켓으로 출발」의 G 패널이 있으며, 북미판에서 발견된 여러 버그도 수정되었습니다.",
       "hashes": {
         "version": "v1.0",
@@ -162,8 +162,8 @@
         "카오스·바론크루루 장면과 엔딩 자막",
         "엔딩 출연진 소개"
       ],
-      "reviewNotes": ["1인 플레이 103% 달성 (바나나 스타)"],
-      "unverifiedReviewNotes": ["2인 플레이 화면"]
+      "reviewNotes": ["1인 플레이 103% 클리어", "1인 플레이 중 모든 번역 대상의 확인"],
+      "unverifiedReviewNotes": ["2인 플레이"]
     },
     "subtitle": "수수께끼의 크레미스 섬",
     "northAmericanName": "동키콩 컨트리 3 딕시콩의 더블 트러블",
