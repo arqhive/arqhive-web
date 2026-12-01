@@ -103,7 +103,7 @@ export function MarkdownBody({
     h2: ({ children }) => <h3 className={block.h2}>{children}</h3>,
     h3: ({ children }) => <h4 className={block.h3}>{children}</h4>,
     p: ({ children }) => <p className={block.p}>{children}</p>,
-    ul: ({ children }) => <ul className={block.ul}>{children}</ul>,
+    ul: ({ children }) => <ul className={`${block.ul} [li>&]:list-[circle]`}>{children}</ul>,
     ol: ({ children }) => <ol className={block.ol}>{children}</ol>,
     blockquote: ({ children }) => <blockquote className={block.blockquote}>{children}</blockquote>,
     code: ({ children }) => <code className={block.code}>{children}</code>,
