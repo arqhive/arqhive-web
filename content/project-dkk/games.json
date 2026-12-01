@@ -140,6 +140,31 @@
     "slug": "donkey-kong-country-3-sfc",
     "name": "슈퍼 동키콩 3 수수께끼의 크레미스 섬",
     "patchCompleted": false,
+    "patchAssetPrefix": "SFC-Super.Donkey.Kong.3.Nazo.no.Krems.Shima.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판 Rev 1 (헤더 없음)",
+      "editionSelection": "일본판에는 「고물 로켓으로 출발」의 G 패널이 있으며, 북미판에서 발견된 여러 버그도 수정되었습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "5B337FB6", "sha1": "E4137A6E9D9A7AC836F8E568D44BDAF0451C664E" },
+        "patched": { "crc32": "0FC67469", "sha1": "E63B29ACC95AEF53F719E576093DA5BDA97AFB3C" }
+      },
+      "emulators": ["Mesen 2(Windows)", "Wii U VC"],
+      "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
+      "translationScope": [
+        "타이틀·뮤직 테스트·엔딩 사진첩의 로고",
+        "콩 패밀리·곰 13마리·바나나 퀸의 대사",
+        "파일·이름·모드 선택 화면의 안내와 랭킹·평가 칭호",
+        "펑키의 탈것 메뉴·스왕키의 텐트 메뉴·저장 선택지",
+        "지도의 스테이지·장소 이름 85곳",
+        "보너스 스테이지 시작 문구와 레이스 신기록 문구",
+        "카오스·바론크루루 장면과 엔딩 자막",
+        "엔딩 출연진 소개"
+      ],
+      "reviewNotes": ["1인 플레이 103% 달성 (바나나 스타)"],
+      "unverifiedReviewNotes": ["2인 플레이 화면"]
+    },
     "subtitle": "수수께끼의 크레미스 섬",
     "northAmericanName": "동키콩 컨트리 3 딕시콩의 더블 트러블",
     "releaseYear": 1996,
