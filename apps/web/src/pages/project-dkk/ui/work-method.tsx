@@ -142,6 +142,11 @@ export function ProjectDkkWorkMethod() {
             </button>
           </header>
           <div className="min-h-0 overflow-y-auto overscroll-contain break-keep px-4 py-5 wrap-anywhere sm:px-6">
+            <p className="mb-5 text-sm leading-relaxed sm:text-base">
+              한글 패치는 한글이 가장 예쁘게 표시되도록 게임을 개조하고, 게임 진행에 영향을 주지
+              않는 원본 버그를 수정합니다. 게임의 오리지널리티를 지키며, 그 외 어떠한 개조도 하지
+              않습니다.
+            </p>
             <WorkMethodContent />
           </div>
         </div>
