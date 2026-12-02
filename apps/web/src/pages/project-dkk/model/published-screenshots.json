@@ -203,5 +203,47 @@
       "width": 256,
       "height": 224
     }
+  ],
+  "donkey-kong-land-3": [
+    {
+      "src": "title.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/02.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/03.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/04.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/05.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/06.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/07.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/08.png",
+      "width": 160,
+      "height": 144
+    }
   ]
 }
