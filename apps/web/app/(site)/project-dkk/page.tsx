@@ -41,6 +41,9 @@ export default async function ProjectDkkRoute() {
           </p>
         )}
         <ProjectDkkWorkMethod />
+        <p className="break-keep font-semibold text-[color:light-dark(#785100,#ffde59)] text-sm sm:text-base">
+          이 이상 동키콩의 패치가 나올 필요 없도록 최고의 퀄리티로 제작합니다.
+        </p>
         <p className="break-keep font-semibold text-sm text-stamp sm:text-base">
           DKK의 한글 패치를 사용하여 다른 창작물을 만들어 공개적으로 배포하지 말아주세요.
         </p>
