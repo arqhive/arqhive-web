@@ -30,6 +30,28 @@ function WorkMethodContent() {
         </ul>
       </li>
       <li className="space-y-2 pl-1">
+        <h3 className="font-bold font-title">게임 제목의 선정</h3>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            『동키콩 리턴즈』의 국내 한국어판은 일본판 제목을 따릅니다. 북미판 제목은 『동키콩
+            컨트리 리턴즈』입니다.
+          </li>
+          <li>
+            『Donkey Kong Country: Tropical Freeze』는 국내에서도 영문 제목으로 발매되었습니다.
+            일본판 제목은 『동키콩 트로피컬 프리즈』입니다.
+          </li>
+          <li>
+            『슈퍼 동키콩』 1·2편은 2008년 국내 Wii 버추얼 콘솔에서 『동키콩 컨트리』와 『동키콩
+            컨트리 2』로 발매되었습니다. 한국닌텐도는 현재 Nintendo Switch Online에서도 1~3편에
+            『Donkey Kong Country』 계열의 영문 제목을 사용합니다.
+          </li>
+          <li>
+            『동키콩 바난자』는 전 세계에서 같은 이름으로 발매되었습니다. 프로젝트 DKK는 한국어로
+            발매된 『동키콩 리턴즈』의 사례를 따라 모든 게임의 제목을 일본판 기준으로 정합니다.
+          </li>
+        </ul>
+      </li>
+      <li className="space-y-2 pl-1">
         <h3 className="font-bold font-title">말투와 표기</h3>
         <p>『동키콩 리턴즈』와 『동키콩 바난자』의 공식 한국어 번역을 참고합니다.</p>
         <ul className="list-disc space-y-2 pl-5">
