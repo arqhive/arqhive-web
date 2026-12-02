@@ -41,6 +41,9 @@ export default async function ProjectDkkRoute() {
           </p>
         )}
         <ProjectDkkWorkMethod />
+        <p className="break-keep font-semibold text-sm text-stamp sm:text-base">
+          DKK의 한글 패치를 사용하여 다른 창작물을 만들어 공개적으로 배포하지 말아주세요.
+        </p>
       </header>
       {games.length > 0 ? (
         <ProjectDkkCatalog games={games} />
