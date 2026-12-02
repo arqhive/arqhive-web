@@ -24,6 +24,9 @@ function WorkMethodContent() {
             삼습니다. 패치를 적용할 판본이 북미판이나 유럽판이어도 일본어판 원문에서 번역합니다.
           </li>
           <li>이 게임이 한국에 정식 발매됐다면 어떤 번역이었을지 신경 쓰며 작업합니다.</li>
+          <li>
+            정식 한국어판에서도 영어로 쓰는 「PRESS START」 같은 짧은 안내문은 원문 그대로 둡니다.
+          </li>
         </ul>
       </li>
       <li className="space-y-2 pl-1">
