@@ -214,6 +214,32 @@
     "slug": "donkey-kong-land-3",
     "name": "동키콩 GB 딩키콩 & 딕시콩",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBC-Donkey.Kong.GB.Dinky.Kong.Dixie.Kong.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "일본에서만 출시된 게임보이 컬러판을 선정했습니다. 북미·유럽의 『동키콩 랜드 3』는 흑백 게임보이용으로 발매되었습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "28D7E8D3", "sha1": "55B133B739A5472D477336647CB9EC97B7FA85A2" },
+        "patched": { "crc32": "6088D012", "sha1": "D0D1EA4327ABE301013CF2B3239E5D27BA9E08B8" }
+      },
+      "emulators": ["Mesen 2(Windows)", "Wii U VC"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고와 부제",
+        "곰 아저씨·링클리·크루루의 대사와 선택지",
+        "지도의 스테이지·월드·방문지 이름 50개",
+        "파일 선택·지우기·저장 완료 안내와 지우기 확인",
+        "흑백 게임보이 경고 화면",
+        "보너스 스테이지 시작 문구 3종",
+        "시간 기록 목록",
+        "엔딩 문구와 출연진 소개"
+      ],
+      "reviewNotes": [
+        "103% 클리어 및 로스트 월드·엔딩·출연진 소개 확인",
+        "흑백 게임보이 모드에서 한글 경고 화면 출력 확인"
+      ]
+    },
     "subtitle": "딩키콩 & 딕시콩",
     "northAmericanName": "동키콩 랜드 3",
     "releaseYear": 1997,
