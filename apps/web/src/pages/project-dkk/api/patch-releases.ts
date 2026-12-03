@@ -1,6 +1,7 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import type { ReleaseAsset } from '@arqhive/shared';
 import { unstable_cache } from 'next/cache';
+import { connection } from 'next/server';
 import { GITHUB_API, GITHUB_CACHE_SECONDS, githubHeaders } from '@/shared/api';
 
 const releaseUrl = `${GITHUB_API}/repos/arqhive/donkey-kong-korean-translation/releases/tags/patches`;
@@ -55,6 +56,8 @@ const cachedReleaseAssets = unstable_cache(readReleaseAssets, ['dkk-patch-releas
 });
 
 export async function fetchDkkPatches(): Promise<Record<string, DkkPatch | undefined> | null> {
+  // 목록과 상세를 요청 시 렌더링하고 공통 GitHub 릴리스 데이터만 캐시한다.
+  await connection();
   const assets = await cachedReleaseAssets(releaseUrl).catch(() => null);
   if (assets === null) {
     return null;
