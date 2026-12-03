@@ -252,6 +252,33 @@
     "slug": "donkey-kong-2001",
     "name": "동키콩 2001",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBC-Donkey.Kong.2001.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "일본판은 시작 로고가 더 빠르게 지나가고 타이틀 화면을 바로 건너뛸 수 있습니다. SFC 『슈퍼 동키콩』 일본판과 겹치는 대사에 기존 번역과 말투를 이어 쓸 수 있는 점도 고려했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "CB065EBA", "sha1": "5BE5500D9FF9C4416DF77816EBD21CCA7A0B19DE" },
+        "patched": { "crc32": "F86F3F9B", "sha1": "6B6C22F91F529D8D2FEC965715ADCAF6AA2B09A4" }
+      },
+      "emulators": ["Mesen 2(Windows)", "BGB", "GBE+", "mGBA"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀과 엔딩 감사 화면의 로고",
+        "크랭키·펑키·캔디의 대사",
+        "지도 이름 59개",
+        "모드·파일 선택·옵션·보너스 메뉴",
+        "미니게임 설명·결과·일시정지 안내",
+        "프린트 메뉴와 상태·오류 안내",
+        "엔딩 대사와 가짜 크레딧",
+        "2인 통신 대전과 스티커북 그림 송수신 안내"
+      ],
+      "reviewNotes": [
+        "어드벤처 101% 클리어",
+        "대사·지도 이름·엔딩 화면의 한글 출력 확인",
+        "2인 통신 대전(BGB), 스티커북 적외선 그림 송수신(GBE+), 게임보이 프린터(mGBA) 동작 확인"
+      ]
+    },
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 2000,
     "releaseMonth": 11,
