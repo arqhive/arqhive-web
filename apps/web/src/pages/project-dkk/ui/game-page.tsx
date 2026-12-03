@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { dkkCommentConfig } from '@/shared/config';
 import { MarkdownBody } from '@/shared/markdown';
 import { QueryProvider } from '@/shared/query';
+import { dkkChangelogLinkBase, fetchDkkChangelog } from '../api/changelog.ts';
 import type { DkkPatch } from '../api/patch-releases.ts';
 import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
 import { DkkComments } from './comments.tsx';
@@ -34,7 +35,7 @@ function PatchDownloadLink({
   );
 }
 
-export function ProjectDkkGamePage({
+export async function ProjectDkkGamePage({
   game,
   screenshots,
   patch,
@@ -46,6 +47,8 @@ export function ProjectDkkGamePage({
   const features = projectDkkFeatures.find(({ slug }) => slug === game.slug);
   const story = projectDkkStories.find(({ slug }) => slug === game.slug);
   const comments = dkkCommentConfig();
+  const changelog =
+    patch && game.patchAssetPrefix ? await fetchDkkChangelog(game.patchAssetPrefix) : null;
 
   return (
     <article className="space-y-6">
@@ -103,7 +106,13 @@ export function ProjectDkkGamePage({
             </div>
           ) : null}
         </div>
-        <PatchFacts game={game} patchVersion={patch?.version} />
+        <PatchFacts
+          game={game}
+          patchVersion={patch?.version}
+          changelog={
+            changelog ? <MarkdownBody markdown={changelog} linkBase={dkkChangelogLinkBase} /> : null
+          }
+        />
       </div>
       {features ? (
         <section className="space-y-5 border-line border-t pt-6 sm:pt-8">

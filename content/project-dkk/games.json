@@ -73,14 +73,6 @@
     "patchDetails": {
       "originalEdition": "일본판 Rev 1",
       "editionSelection": "일본판은 다시 저장할 때 드는 바나나 코인이 더 적습니다.",
-      "updateHistory": [
-        {
-          "version": "v1.0.1",
-          "changes": [
-            "타이틀 로고에서 「키」 주변의 배경 픽셀을 정리해, 길어 보이던 ㅋ의 끝 획을 1·3편과 같은 모양으로 맞췄습니다. 로고 사이에 남아 있던 원본의 녹색 픽셀도 다듬었습니다."
-          ]
-        }
-      ],
       "hashes": {
         "version": "v1.0.1",
         "original": { "crc32": "46079C0F", "sha1": "710903D52EC009BB7A54CD5CCDFDC93594E440E2" },
@@ -124,14 +116,6 @@
     "patchDetails": {
       "originalEdition": "일본판 (SGB Enhanced)",
       "editionSelection": "일본판에서는 보너스 카운트 버그가 수정되었고, 스테이지 배치도 다듬어졌습니다.",
-      "updateHistory": [
-        {
-          "version": "v1.0.1",
-          "changes": [
-            "타이틀 화면의 부제를 「디디의 콩퀘스트」에서 「디디의 콩 퀘스트」로 수정했습니다. ‘컨퀘스트’와의 말장난을 살리기 위해 붙여 썼던 표기를 원본의 띄어쓰기에 맞췄습니다."
-          ]
-        }
-      ],
       "hashes": {
         "version": "v1.0.1",
         "original": { "crc32": "9AECA05C", "sha1": "18FD3FCF90E60122DA92079669942B0363049D8F" },

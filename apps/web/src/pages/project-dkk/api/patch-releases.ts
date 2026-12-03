@@ -4,7 +4,8 @@ import { unstable_cache } from 'next/cache';
 import { connection } from 'next/server';
 import { GITHUB_API, GITHUB_CACHE_SECONDS, githubHeaders } from '@/shared/api';
 
-const releaseUrl = `${GITHUB_API}/repos/arqhive/donkey-kong-korean-translation/releases/tags/patches`;
+const DKK_PATCH_REPO = { owner: 'arqhive', name: 'donkey-kong-korean-translation' };
+const releaseUrl = `${GITHUB_API}/repos/${DKK_PATCH_REPO.owner}/${DKK_PATCH_REPO.name}/releases/tags/patches`;
 const requestTimeoutMs = 5000;
 const versionOrder = new Intl.Collator('en', { numeric: true });
 const versionedZip = /^(v\d+(?:\.\d+)+[a-z]?)\.zip$/u;
@@ -73,3 +74,4 @@ export async function fetchDkkPatches(): Promise<Record<string, DkkPatch | undef
 }
 
 export type { DkkPatch };
+export { DKK_PATCH_REPO };
