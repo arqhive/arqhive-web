@@ -204,6 +204,53 @@
       "height": 224
     }
   ],
+  "donkey-kong-2001": [
+    {
+      "src": "title.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/02.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/03.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/04.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/05.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/07.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/08.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/09.png",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "src": "screenshots/11.png",
+      "width": 160,
+      "height": 144
+    }
+  ],
   "donkey-kong-land-3": [
     {
       "src": "title.png",
