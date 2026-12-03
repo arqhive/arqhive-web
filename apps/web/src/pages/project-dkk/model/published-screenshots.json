@@ -1,9 +1,9 @@
 {
   "donkey-kong-country-2-sfc": [
     {
-      "src": "title.png",
-      "width": 256,
-      "height": 224
+      "src": "title-v1.0.1.png",
+      "width": 768,
+      "height": 672
     },
     {
       "src": "screenshots/sdk2_jp_ko_001.png",
@@ -112,7 +112,7 @@
   ],
   "donkey-kong-land-2": [
     {
-      "src": "title.png",
+      "src": "title-v1.0.1.png",
       "width": 160,
       "height": 144
     },
