@@ -124,10 +124,16 @@
     "patchDetails": {
       "originalEdition": "일본판 (SGB Enhanced)",
       "editionSelection": "일본판에서는 보너스 카운트 버그가 수정되었고, 스테이지 배치도 다듬어졌습니다.",
+      "updateHistory": [
+        {
+          "version": "v1.0.1",
+          "changes": ["타이틀 화면의 부제 띄어쓰기를 「디디의 콩 퀘스트」로 고쳤습니다."]
+        }
+      ],
       "hashes": {
-        "version": "v1.0",
+        "version": "v1.0.1",
         "original": { "crc32": "9AECA05C", "sha1": "18FD3FCF90E60122DA92079669942B0363049D8F" },
-        "patched": { "crc32": "1040D2DF", "sha1": "8A853BFACF52F36E49B8967FD2A220B647A8BDBD" }
+        "patched": { "crc32": "8E471691", "sha1": "EAFDB66334D70AAC4CBF00E1908A1ACB9E6C20A3" }
       },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
