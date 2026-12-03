@@ -261,7 +261,7 @@
         "original": { "crc32": "CB065EBA", "sha1": "5BE5500D9FF9C4416DF77816EBD21CCA7A0B19DE" },
         "patched": { "crc32": "F86F3F9B", "sha1": "6B6C22F91F529D8D2FEC965715ADCAF6AA2B09A4" }
       },
-      "emulators": ["Mesen 2(Windows)", "BGB", "GBE+", "mGBA"],
+      "emulators": ["Mesen 2 · BGB · GBE+ · mGBA (Windows)", "VBA GX (Wii U 홈브류)"],
       "hardware": "확인 못함",
       "translationScope": [
         "타이틀과 엔딩 감사 화면의 로고",
