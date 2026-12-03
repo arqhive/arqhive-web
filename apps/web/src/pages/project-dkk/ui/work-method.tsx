@@ -1,6 +1,4 @@
-'use client';
-
-import { useId, useRef } from 'react';
+import { DkkDialog } from './dkk-dialog.tsx';
 
 function WorkMethodContent() {
   return (
@@ -101,56 +99,16 @@ function WorkMethodContent() {
 }
 
 export function ProjectDkkWorkMethod() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const titleId = useId();
-
   return (
-    <>
-      <button
-        ref={buttonRef}
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => dialogRef.current?.showModal()}
-        className="mt-2 rounded-full border border-line bg-card px-4 py-2 font-semibold text-ink text-sm hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
-      >
-        작업 방식
-      </button>
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: 키보드로는 dialog의 기본 Escape 동작으로 닫는다. */}
-      <dialog
-        ref={dialogRef}
-        aria-labelledby={titleId}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            event.currentTarget.close();
-          }
-        }}
-        onClose={() => buttonRef.current?.focus({ preventScroll: true })}
-        className="m-auto w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-2xl border border-line bg-paper p-0 text-ink shadow-xl backdrop:bg-black/55"
-      >
-        <div className="flex max-h-[min(86dvh,42rem)] flex-col">
-          <header className="flex shrink-0 items-center justify-between gap-4 border-line border-b px-4 py-3 sm:px-6">
-            <h2 id={titleId} className="font-bold font-title text-xl sm:text-2xl">
-              작업 방식
-            </h2>
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-              className="min-h-10 shrink-0 rounded-full border border-line px-3 text-sm hover:bg-card focus-visible:outline-2 focus-visible:outline-stamp"
-            >
-              닫기
-            </button>
-          </header>
-          <div className="min-h-0 overflow-y-auto overscroll-contain break-keep px-4 py-5 wrap-anywhere sm:px-6">
-            <p className="mb-5 text-sm leading-relaxed sm:text-base">
-              한글 패치는 한글이 가장 예쁘게 표시되도록 게임을 개조하고, 게임 진행에 영향을 주지
-              않는 원본 버그를 수정합니다. 게임의 오리지널리티를 지키며, 그 외 어떠한 개조도 하지
-              않습니다.
-            </p>
-            <WorkMethodContent />
-          </div>
-        </div>
-      </dialog>
-    </>
+    <DkkDialog
+      title="작업 방식"
+      triggerClassName="mt-2 rounded-full border border-line bg-card px-4 py-2 font-semibold text-ink text-sm hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
+    >
+      <p className="mb-5 text-sm leading-relaxed sm:text-base">
+        한글 패치는 한글이 가장 예쁘게 표시되도록 게임을 개조하고, 게임 진행에 영향을 주지 않는 원본
+        버그를 수정합니다. 게임의 오리지널리티를 지키며, 그 외 어떠한 개조도 하지 않습니다.
+      </p>
+      <WorkMethodContent />
+    </DkkDialog>
   );
 }

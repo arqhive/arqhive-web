@@ -1,8 +1,14 @@
 import type { ProjectDkkGame } from '@arqhive/content/project-dkk';
+import { DkkDialog } from './dkk-dialog.tsx';
 
 interface FileHashes {
   readonly crc32: string;
   readonly sha1: string;
+}
+
+interface PatchUpdate {
+  readonly version: string;
+  readonly changes: readonly string[];
 }
 
 function HashValues({ hashes }: { readonly hashes: FileHashes }) {
@@ -20,13 +26,45 @@ function HashValues({ hashes }: { readonly hashes: FileHashes }) {
   );
 }
 
-function ReviewList({ notes }: { readonly notes: readonly string[] }) {
+function PatchNoteList({ notes }: { readonly notes: readonly string[] }) {
   return (
     <ul className="list-disc space-y-1.5 break-keep pl-4 wrap-anywhere marker:text-ink-sub">
       {notes.map((note) => (
         <li key={note}>{note}</li>
       ))}
     </ul>
+  );
+}
+
+function PatchVersion({
+  version,
+  updates,
+}: {
+  readonly version: string | undefined;
+  readonly updates: readonly PatchUpdate[];
+}) {
+  return (
+    <>
+      <dt className="self-center text-ink-sub">버전</dt>
+      <dd className="flex min-w-0 flex-wrap items-center gap-2">
+        <span className="font-num font-semibold">{version ?? '확인 못함'}</span>
+        {updates.length > 0 ? (
+          <DkkDialog
+            title="업데이트 내역"
+            triggerClassName="min-h-8 rounded-full border border-line bg-card px-3 py-1 font-semibold text-ink-sub text-xs hover:border-ink-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stamp"
+          >
+            <div className="space-y-5 text-sm leading-relaxed sm:text-base">
+              {updates.map((update) => (
+                <section key={update.version} className="space-y-2">
+                  <h3 className="font-bold font-num">{update.version}</h3>
+                  <PatchNoteList notes={update.changes} />
+                </section>
+              ))}
+            </div>
+          </DkkDialog>
+        ) : null}
+      </dd>
+    </>
   );
 }
 
@@ -88,10 +126,7 @@ export function PatchFacts({
         <dt className="text-ink-sub">기종</dt>
         <dd className="font-num font-semibold">{game.platform}</dd>
         {details || patchVersion ? (
-          <>
-            <dt className="text-ink-sub">버전</dt>
-            <dd className="font-num font-semibold">{patchVersion ?? '확인 못함'}</dd>
-          </>
+          <PatchVersion version={patchVersion} updates={details?.updateHistory ?? []} />
         ) : null}
         {details ? (
           <>
@@ -156,13 +191,13 @@ export function PatchFacts({
             {reviewNotes.length === 0 ? (
               <p className="text-ink-sub">검수 내역을 정리 중입니다.</p>
             ) : (
-              <ReviewList notes={reviewNotes} />
+              <PatchNoteList notes={reviewNotes} />
             )}
           </section>
           {unverifiedReviewNotes.length > 0 ? (
             <section className="space-y-2 border-line border-t pt-4">
               <h2 className="font-bold font-title">검수하지 않은 부분</h2>
-              <ReviewList notes={unverifiedReviewNotes} />
+              <PatchNoteList notes={unverifiedReviewNotes} />
             </section>
           ) : null}
         </>
