@@ -1,6 +1,6 @@
+import { DKK_PATCH_REPO } from '@arqhive/shared';
 import { fetchChangelog } from '@/entities/patch';
 import { GITHUB_API, GITHUB_CACHE_SECONDS, githubHeaders } from '@/shared/api';
-import { DKK_PATCH_REPO } from './patch-releases.ts';
 
 const repository = `${DKK_PATCH_REPO.owner}/${DKK_PATCH_REPO.name}`;
 const branch = 'main';

@@ -1,9 +1,8 @@
-import { createDb, downloadSnapshots } from '@arqhive/db';
-import { and, inArray, sql } from 'drizzle-orm';
 import type { ApiEnv } from '../../platform/env.ts';
 import { fetchDownloadTotal } from '../../platform/github.ts';
 import { RELEASED_REPOS } from '../reports/index.ts';
 import { kstDay } from './kst.ts';
+import { recordDownloadSnapshots } from './snapshots.ts';
 
 /** 한 주(증가분 비교 날짜) */
 const WEEK_DAYS = 7;
@@ -40,27 +39,10 @@ async function collectDownloads(env: ApiEnv, now: number): Promise<readonly Down
   if (!env.DATABASE_URL || measured.length === 0) {
     return measured.map((row) => ({ ...row, today: null, week: null }));
   }
-  const db = createDb(env.DATABASE_URL);
-  // 같은 (slug, day)가 있으면 total만 새 값으로(하루에 여러 번 돌려도 한 줄)
-  await db
-    .insert(downloadSnapshots)
-    .values(measured.map(({ slug, total }) => ({ slug, day: today, total })))
-    .onConflictDoUpdate({
-      target: [downloadSnapshots.slug, downloadSnapshots.day],
-      set: { total: sql`excluded.total` },
-    });
-  const past = await db
-    .select()
-    .from(downloadSnapshots)
-    .where(
-      and(
-        inArray(downloadSnapshots.day, [yesterday, weekAgo]),
-        inArray(
-          downloadSnapshots.slug,
-          measured.map((row) => row.slug),
-        ),
-      ),
-    );
+  const past = await recordDownloadSnapshots(env.DATABASE_URL, today, measured, [
+    yesterday,
+    weekAgo,
+  ]);
   const totalOn = (slug: string, day: string) =>
     past.find((row) => row.slug === slug && row.day === day)?.total;
   return measured.map((row) => {

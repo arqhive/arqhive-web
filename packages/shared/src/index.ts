@@ -15,6 +15,7 @@ export {
   COMMENT_NICKNAME_PATTERN,
   cleanCommentNickname,
 } from './comment-nickname.ts';
+export { DKK_PATCH_RELEASE_PATH, DKK_PATCH_REPO, dkkPatchVersion } from './dkk-release.ts';
 export {
   type DownloadFile,
   type PatchDownloads,

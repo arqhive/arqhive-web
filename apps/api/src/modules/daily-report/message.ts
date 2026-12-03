@@ -2,6 +2,7 @@ import { parseEventPath, TIME_BUCKET_LABELS, TIME_BUCKETS } from '@arqhive/share
 import type { DiscordMessage } from '../../platform/discord.ts';
 import type { Count, GoatCounterDay } from '../../platform/goatcounter.ts';
 import type { AgentDayStats } from '../agent/index.ts';
+import type { DkkDownloadRow } from './dkk-downloads.ts';
 import type { DownloadRow } from './downloads.ts';
 import { shortKstLabel } from './kst.ts';
 
@@ -176,4 +177,24 @@ function buildDailyReport(input: {
   };
 }
 
-export { buildDailyReport };
+function buildDkkDailyReport(
+  day: string,
+  downloads: readonly DkkDownloadRow[],
+  siteUrl: string,
+): DiscordMessage {
+  const heading = `프로젝트 DKK 다운로드 · ${shortKstLabel(day)}`;
+  return {
+    content: heading,
+    title: heading,
+    url: siteUrl,
+    description: downloads
+      .map(
+        ({ title, today, total }) =>
+          `${title} · 오늘 ${today === null ? '—' : number(today)} · 누적 ${number(total)}`,
+      )
+      .join('\n'),
+    color: COLOR_REPORT,
+  };
+}
+
+export { buildDailyReport, buildDkkDailyReport };

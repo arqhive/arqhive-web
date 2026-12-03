@@ -1,14 +1,12 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
-import type { ReleaseAsset } from '@arqhive/shared';
+import { DKK_PATCH_RELEASE_PATH, dkkPatchVersion, type ReleaseAsset } from '@arqhive/shared';
 import { unstable_cache } from 'next/cache';
 import { connection } from 'next/server';
 import { GITHUB_API, GITHUB_CACHE_SECONDS, githubHeaders } from '@/shared/api';
 
-const DKK_PATCH_REPO = { owner: 'arqhive', name: 'donkey-kong-korean-translation' };
-const releaseUrl = `${GITHUB_API}/repos/${DKK_PATCH_REPO.owner}/${DKK_PATCH_REPO.name}/releases/tags/patches`;
+const releaseUrl = `${GITHUB_API}${DKK_PATCH_RELEASE_PATH}`;
 const requestTimeoutMs = 5000;
 const versionOrder = new Intl.Collator('en', { numeric: true });
-const versionedZip = /^(v\d+(?:\.\d+)+[a-z]?)\.zip$/u;
 
 interface PatchReleaseAsset extends Pick<ReleaseAsset, 'name' | 'browser_download_url'> {
   readonly state: string;
@@ -27,9 +25,7 @@ interface DkkPatch {
 
 function newestPatch(assets: readonly PatchReleaseAsset[], prefix: string): DkkPatch | undefined {
   const patches = assets.flatMap(({ name, browser_download_url: downloadUrl }) => {
-    const version = name.startsWith(prefix)
-      ? versionedZip.exec(name.slice(prefix.length))?.[1]
-      : undefined;
+    const version = dkkPatchVersion(name, prefix);
     return version === undefined ? [] : [{ version, downloadUrl }];
   });
   return patches.sort((a, b) => versionOrder.compare(a.version, b.version)).at(-1);
@@ -74,4 +70,3 @@ export async function fetchDkkPatches(): Promise<Record<string, DkkPatch | undef
 }
 
 export type { DkkPatch };
-export { DKK_PATCH_REPO };

@@ -2,9 +2,10 @@ import type { ApiEnv } from '../../platform/env.ts';
 import { fetchGoatCounterDay, type GoatCounterDay } from '../../platform/goatcounter.ts';
 import { type AgentDayStats, loadAgentDayStats } from '../agent/index.ts';
 import { notify } from '../notifications/index.ts';
+import { collectDkkDownloads } from './dkk-downloads.ts';
 import { collectDownloads } from './downloads.ts';
 import { kstDay, kstDayRange } from './kst.ts';
-import { buildDailyReport } from './message.ts';
+import { buildDailyReport, buildDkkDailyReport } from './message.ts';
 
 const SITE_URL = 'https://arqhive.vercel.app';
 
@@ -53,14 +54,23 @@ export async function runDailyReport(env: ApiEnv, now = Date.now()): Promise<voi
     readStats(env, now),
     readAgent(env, now),
   ]);
+  const day = kstDay(now);
   await notify(
     env,
     buildDailyReport({
-      day: kstDay(now),
+      day,
       downloads,
       stats,
       siteUrl: SITE_URL,
       ...(agent === undefined ? {} : { agent }),
     }),
   );
+  const dkkDownloads = await collectDkkDownloads(env.DATABASE_URL, now).catch(() => {
+    // biome-ignore lint/suspicious/noConsole: 부가 정산 실패를 운영 로그에 남긴다
+    console.warn('daily report: Project DKK downloads unavailable');
+    return [];
+  });
+  if (dkkDownloads.length > 0) {
+    await notify(env, buildDkkDailyReport(day, dkkDownloads, `${SITE_URL}/project-dkk`));
+  }
 }
