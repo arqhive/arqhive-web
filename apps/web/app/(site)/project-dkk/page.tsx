@@ -17,9 +17,6 @@ export const metadata: Metadata = pageMetadata({
   path: '/project-dkk',
 });
 
-// GitHub 릴리스 데이터의 캐시(GITHUB_CACHE_SECONDS)와 같은 주기로 목록을 갱신한다.
-export const revalidate = 600;
-
 export default async function ProjectDkkRoute() {
   const patches = await fetchDkkPatches();
   const games = projectDkkGames.flatMap((game) => {

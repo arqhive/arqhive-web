@@ -21,7 +21,6 @@ async function getGame({ params }: Props) {
 }
 
 export const dynamicParams = false;
-export const revalidate = 600;
 
 export function generateStaticParams() {
   return projectDkkGames.map(({ slug }) => ({ slug }));
