@@ -197,7 +197,7 @@
         "original": { "crc32": "B566FB94", "sha1": "23BA3D302025153D111416E751027CEF11213A19" },
         "patched": { "crc32": "B85CF748", "sha1": "3909C7516218AB134A6587170DE882645C3B7C16" }
       },
-      "emulators": ["RMG 0.9.1 (Windows)", "Project64 4.0 (Windows)", "Our64 1.3.0 (Wii U 홈브류)"],
+      "emulators": ["RMG (Windows)", "Project64 (Windows)", "Our64 (Wii U 홈브류)"],
       "hardware": "확인 못함",
       "translationScope": [
         "타이틀 로고",
@@ -209,7 +209,7 @@
         "매직 코드 표시 이름과 설명"
       ],
       "reviewNotes": [
-        "RMG 0.9.1에서 v1.0 구동과 저장 상태 확인",
+        "RMG에서 v1.0 구동과 저장 상태 확인",
         "BPS 패치 적용 결과와 최종 한글 빌드의 바이트 단위 일치 확인"
       ]
     },
