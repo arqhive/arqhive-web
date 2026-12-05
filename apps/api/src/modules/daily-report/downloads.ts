@@ -1,5 +1,6 @@
+import { releasesUrl, sumLargestDownloads } from '@arqhive/shared';
 import type { ApiEnv } from '../../platform/env.ts';
-import { fetchDownloadTotal } from '../../platform/github.ts';
+import { fetchDownloadReleases } from '../../platform/github.ts';
 import { RELEASED_REPOS } from '../reports/index.ts';
 import { kstDay } from './kst.ts';
 import { recordDownloadSnapshots } from './snapshots.ts';
@@ -28,13 +29,22 @@ async function collectDownloads(env: ApiEnv, now: number): Promise<readonly Down
   const yesterday = kstDay(now, 1);
   const weekAgo = kstDay(now, WEEK_DAYS);
   const patches = [...RELEASED_REPOS.entries()];
-  const totals = await Promise.all(
-    patches.map(([, repo]) => fetchDownloadTotal(env.GITHUB_ISSUES_TOKEN, repo, repo.countCode)),
+  const requests = new Map<string, ReturnType<typeof fetchDownloadReleases>>();
+  const rows = await Promise.all(
+    patches.map(async ([slug, repo]) => {
+      const key = releasesUrl(repo);
+      let request = requests.get(key);
+      if (request === undefined) {
+        request = fetchDownloadReleases(env.GITHUB_ISSUES_TOKEN, repo);
+        requests.set(key, request);
+      }
+      const releases = await request;
+      return releases === null
+        ? []
+        : [{ slug, title: repo.title, total: sumLargestDownloads(releases, repo.countCode) }];
+    }),
   );
-  const measured = patches.flatMap(([slug, repo], index) => {
-    const total = totals[index];
-    return total === null || total === undefined ? [] : [{ slug, title: repo.title, total }];
-  });
+  const measured = rows.flat();
 
   if (!env.DATABASE_URL || measured.length === 0) {
     return measured.map((row) => ({ ...row, today: null, week: null }));

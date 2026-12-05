@@ -6,7 +6,6 @@ import {
   type ReleaseStamp,
   releaseStamp,
   releasesUrl,
-  sumLargestDownloads,
 } from '@arqhive/shared';
 
 /**
@@ -150,14 +149,13 @@ export async function fetchLatestStamp(
 }
 
 /**
- * 저장소의 누적 다운로드 수(일일 정산용). 셈법은 사이트 화면과 같다(@arqhive/shared).
+ * 저장소의 릴리스 파일(다운로드 정산용). 여러 패치가 한 저장소를 쓰면 호출부에서 재사용한다.
  * 공개 저장소라 읽기만 하지만, 토큰이 있으면 붙여 한도(시간당 60번 → 5000번)를 넉넉하게 쓴다. 실패하면 null.
  */
-export async function fetchDownloadTotal(
+export function fetchDownloadReleases(
   token: string | undefined,
   repo: Repo,
-  countCode?: string,
-): Promise<number | null> {
+): Promise<readonly ReleaseAssets[] | null> {
   const requestHeaders = new Headers({
     accept: 'application/vnd.github+json',
     'user-agent': 'arqhive-api',
@@ -167,8 +165,7 @@ export async function fetchDownloadTotal(
     requestHeaders.set('authorization', `Bearer ${token}`);
   }
   // 빈 목록을 그대로 세면 다운로드 수 0이 그날 기록으로 저장된다. 비면 다시 받고, 끝까지 비면 null(그날 기록에서 뺀다)
-  const releases = await fetchReleaseList<ReleaseAssets>(() =>
+  return fetchReleaseList<ReleaseAssets>(() =>
     fetch(releasesUrl(repo), { headers: requestHeaders }),
   );
-  return releases === null ? null : sumLargestDownloads(releases, countCode);
 }

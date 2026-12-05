@@ -1,12 +1,15 @@
 import { app } from './app.ts';
 import { syncGuideIndex } from './modules/agent/index.ts';
-import { runDailyReport } from './modules/daily-report/index.ts';
+import { runDailyReport, runDkkDailyReport } from './modules/daily-report/index.ts';
 import { alertError, runNotificationCron } from './modules/notifications/index.ts';
 import type { ApiEnv } from './platform/env.ts';
 import { heartbeat } from './platform/heartbeat.ts';
 
-/** 일일 정산 일정(UTC 14:50 = 한국 23:50). wrangler.jsonc의 triggers.crons와 글자까지 같아야 한다 */
+/** wrangler.jsonc와 같은 UTC 일정. 외부 요청 한도를 공유하지 않도록 각각 실행한다. */
+const HOURLY_NOTIFICATION_CRON = '0 * * * *';
 const DAILY_REPORT_CRON = '50 14 * * *';
+const DKK_REPORT_CRON = '52 14 * * *';
+const GUIDE_INDEX_CRON = '55 14 * * *';
 
 /**
  * 정기 작업 하나 실행: 끝나면 healthchecks에 "다녀감" 신호, 실패하면 /fail 신호 + 디스코드 오류 알림.
@@ -16,7 +19,7 @@ async function runJob(
   env: ApiEnv,
   where: string,
   heartbeatUrl: string | undefined,
-  job: () => Promise<void>,
+  job: () => Promise<unknown>,
 ): Promise<void> {
   try {
     await job();
@@ -28,10 +31,25 @@ async function runJob(
   }
 }
 
-/** 하루 한 번: 일일 정산 → 가이드 문단 색인 맞추기(에이전트 검색용, 바뀐 문단만 임베딩) */
-async function runDailyJobs(env: ApiEnv): Promise<void> {
-  await runDailyReport(env);
-  await syncGuideIndex(env);
+function runScheduledJob(controller: ScheduledController, env: ApiEnv): Promise<void> {
+  switch (controller.cron) {
+    case HOURLY_NOTIFICATION_CRON:
+      return runJob(env, 'cron 알림 재전송', env.HEALTHCHECK_HOURLY_URL, () =>
+        runNotificationCron(env),
+      );
+    case DAILY_REPORT_CRON:
+      return runJob(env, 'cron 일일 정산', env.HEALTHCHECK_DAILY_URL, () =>
+        runDailyReport(env, controller.scheduledTime),
+      );
+    case DKK_REPORT_CRON:
+      return runJob(env, 'cron DKK 정산', undefined, () =>
+        runDkkDailyReport(env, controller.scheduledTime),
+      );
+    case GUIDE_INDEX_CRON:
+      return runJob(env, 'cron 가이드 색인', undefined, () => syncGuideIndex(env));
+    default:
+      return Promise.resolve();
+  }
 }
 
 /**
@@ -39,7 +57,7 @@ async function runDailyJobs(env: ApiEnv): Promise<void> {
  *
  * - `fetch`: HTTP 요청이 들어올 때
  * - `scheduled`: Cron 시각이 됐을 때(wrangler.jsonc의 triggers). 매시 정각은 못 보낸 운영자 알림 재전송,
- *   한국 시간 23시 50분은 일일 정산과 가이드 색인(controller.cron으로 어느 일정인지 가른다)
+ *   한국 시간 23시 50분은 일반 정산, 23시 52분은 DKK 정산, 23시 55분은 가이드 색인
  * - `queue`: 큐에 메시지가 쌓였을 때 (아직 안 씀)
  *
  * 한 Worker가 세 가지를 모두 맡고, 각각 해당 모듈로 나눠 보내기만 한다.
@@ -49,15 +67,6 @@ export default {
   fetch: app.fetch,
   // waitUntil: 응답(여기서는 없음)과 상관없이 이 작업이 끝날 때까지 Worker를 살려 둔다
   scheduled: (controller, env, ctx) => {
-    const apiEnv = env as ApiEnv;
-    const daily = controller.cron === DAILY_REPORT_CRON;
-    ctx.waitUntil(
-      runJob(
-        apiEnv,
-        daily ? 'cron 일일 정산' : 'cron 알림 재전송',
-        daily ? apiEnv.HEALTHCHECK_DAILY_URL : apiEnv.HEALTHCHECK_HOURLY_URL,
-        () => (daily ? runDailyJobs(apiEnv) : runNotificationCron(apiEnv)),
-      ),
-    );
+    ctx.waitUntil(runScheduledJob(controller, env as ApiEnv));
   },
 } satisfies ExportedHandler<Env>;

@@ -65,11 +65,12 @@ export async function runDailyReport(env: ApiEnv, now = Date.now()): Promise<voi
       ...(agent === undefined ? {} : { agent }),
     }),
   );
-  const dkkDownloads = await collectDkkDownloads(env.DATABASE_URL, now).catch(() => {
-    // biome-ignore lint/suspicious/noConsole: 부가 정산 실패를 운영 로그에 남긴다
-    console.warn('daily report: Project DKK downloads unavailable');
-    return [];
-  });
+}
+
+/** 한국 시간 23시 52분에 실행하는 DKK 다운로드 정산. */
+export async function runDkkDailyReport(env: ApiEnv, now = Date.now()): Promise<void> {
+  const day = kstDay(now);
+  const dkkDownloads = await collectDkkDownloads(env.DATABASE_URL, now);
   if (dkkDownloads.length > 0) {
     await notify(env, buildDkkDailyReport(day, dkkDownloads, `${SITE_URL}/project-dkk`));
   }

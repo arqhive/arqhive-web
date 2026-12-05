@@ -137,7 +137,7 @@ export const agentRoute = new Hono<{ Bindings: ApiEnv }>()
     );
     return c.json({ run, ms: Date.now() - started, promptVersion: PROMPT_VERSION });
   })
-  // 가이드 문단 색인만 바로 맞추기(개발용). 운영은 일일 정산 Cron이 한다
+  // 가이드 문단 색인만 바로 맞추기(개발용). 운영은 가이드 색인 Cron이 한다
   .post('/sync-guides', async (c) => {
     if (c.env.AGENT_EVAL !== '1') {
       return c.notFound();
