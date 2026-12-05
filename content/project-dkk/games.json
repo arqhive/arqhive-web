@@ -188,6 +188,35 @@
     "slug": "diddy-kong-racing",
     "name": "디디콩 레이싱",
     "patchCompleted": false,
+    "patchAssetPrefix": "N64-Diddy.Kong.Racing.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판 v79 (.z64)",
+      "editionSelection": "일본판의 2바이트 문자 처리 방식을 활용해 한글을 표시할 수 있어 패치 대상으로 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "B566FB94", "sha1": "23BA3D302025153D111416E751027CEF11213A19" },
+        "patched": { "crc32": "B85CF748", "sha1": "3909C7516218AB134A6587170DE882645C3B7C16" }
+      },
+      "emulators": [
+        "RMG 0.9.1 (Windows)",
+        "Project64 4.0 (Windows, 개발 빌드)",
+        "Our64 1.3.0 (Wii U Aroma, 이전 빌드)"
+      ],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고",
+        "게임·캐릭터·파일 선택과 옵션 메뉴",
+        "어드벤처 대사·자막과 풍선·열쇠 안내",
+        "일시 정지 메뉴와 경주 결과 문구",
+        "코스 이름과 정규 코스 입구 간판 20개",
+        "경주 전 탈것 선택과 T.T. 켜기·끄기 버튼",
+        "매직 코드 표시 이름과 설명"
+      ],
+      "reviewNotes": [
+        "RMG 0.9.1에서 v1.0 구동과 저장 상태 확인",
+        "BPS 패치 적용 결과와 최종 한글 빌드의 바이트 단위 일치 확인"
+      ]
+    },
     "northAmericanName": "디디콩 레이싱",
     "releaseYear": 1997,
     "releaseMonth": 11,
