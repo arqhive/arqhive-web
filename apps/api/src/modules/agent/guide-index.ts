@@ -6,7 +6,7 @@ import { buildGuideChunks } from './guide-chunks.ts';
 import { loadGuideHashes, writeGuideChunks } from './store.ts';
 
 /**
- * 가이드 문단 색인 맞추기(ADR 0017). 일일 정산 Cron이 부른다.
+ * 가이드 문단 색인 맞추기(ADR 0017). 한국 시간 23시 55분 Cron이 부른다.
  * 콘텐츠의 문단과 Neon의 내용 해시를 비교해 **바뀐 문단만** 다시 임베딩한다(임베딩도 뉴런을 쓴다).
  * 가이드를 고쳐 배포하면 그날 밤 반영된다.
  */

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { collectDkkDownloads } from '../src/modules/daily-report/dkk-downloads.ts';
-import { runDailyReport } from '../src/modules/daily-report/run.ts';
+import { runDailyReport, runDkkDailyReport } from '../src/modules/daily-report/run.ts';
 import { recordDownloadSnapshots } from '../src/modules/daily-report/snapshots.ts';
 import { notify } from '../src/modules/notifications/index.ts';
 import type { ApiEnv } from '../src/platform/env.ts';
@@ -79,17 +79,10 @@ describe('DKK 일일 정산', () => {
     ]);
   });
 
-  it('기존 정산에 이어 DKK의 오늘과 누적을 별도 메시지로 보낸다', async () => {
+  it('DKK 정산은 오늘과 누적만 보낸다', async () => {
     mockRelease();
-    await runDailyReport(env, now);
-    expect(notify).toHaveBeenCalledTimes(2);
-    expect(notify).toHaveBeenNthCalledWith(
-      1,
-      env,
-      expect.objectContaining({ title: '일일 정산 · 12/3(목)' }),
-    );
-    expect(notify).toHaveBeenNthCalledWith(
-      2,
+    await runDkkDailyReport(env, now);
+    expect(notify).toHaveBeenCalledExactlyOnceWith(
       env,
       expect.objectContaining({
         title: '프로젝트 DKK 다운로드 · 12/3(목)',
@@ -98,13 +91,20 @@ describe('DKK 일일 정산', () => {
     );
   });
 
-  it('GitHub 장애가 나도 일반 일일 정산을 보낸다', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
-    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  it('일반 정산에서는 DKK 릴리스를 조회하지 않는다', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
     await runDailyReport(env, now);
+    expect(fetch).not.toHaveBeenCalled();
     expect(notify).toHaveBeenCalledExactlyOnceWith(
       env,
       expect.objectContaining({ title: '일일 정산 · 12/3(목)' }),
     );
+  });
+
+  it('DKK 릴리스 장애를 해당 크론의 오류 처리로 전달한다', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
+    await expect(runDkkDailyReport(env, now)).rejects.toThrow('DKK release request failed (503)');
+    expect(notify).not.toHaveBeenCalled();
   });
 });
