@@ -188,6 +188,31 @@
     "slug": "diddy-kong-racing",
     "name": "디디콩 레이싱",
     "patchCompleted": false,
+    "patchAssetPrefix": "N64-Diddy.Kong.Racing.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "판본 간 게임 내용에 큰 차이가 없어 프로젝트 DKK의 판본 선정 기준에 따라 일본판을 선택했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "B566FB94", "sha1": "23BA3D302025153D111416E751027CEF11213A19" },
+        "patched": { "crc32": "B85CF748", "sha1": "3909C7516218AB134A6587170DE882645C3B7C16" }
+      },
+      "emulators": ["RMG (Windows)", "Project64 (Windows)", "Our64 (Wii U 홈브류)"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고",
+        "게임·캐릭터·파일 선택과 옵션 메뉴",
+        "어드벤처 대사·자막과 풍선·열쇠 안내",
+        "일시 정지 메뉴와 경주 결과 문구",
+        "코스 이름과 정규 코스 입구 간판 20개",
+        "경주 전 탈것 선택과 T.T. 켜기·끄기 버튼",
+        "매직 코드 표시 이름과 설명"
+      ],
+      "reviewNotes": [
+        "어드벤처와 어드벤처 2를 각각 100% 클리어하며 모든 번역 대상의 출력 확인",
+        "게임 내 모든 콘텐츠 동작 확인"
+      ]
+    },
     "northAmericanName": "디디콩 레이싱",
     "releaseYear": 1997,
     "releaseMonth": 11,
