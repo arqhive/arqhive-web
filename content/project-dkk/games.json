@@ -123,6 +123,7 @@
       },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고와 부제",
         "대사와 메뉴",
@@ -199,6 +200,7 @@
       },
       "emulators": ["RMG (Windows)", "Project64 (Windows)", "Our64 (Wii U 홈브류)"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고",
         "게임·캐릭터·파일 선택과 옵션 메뉴",
@@ -250,6 +252,7 @@
       },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고와 부제",
         "곰 아저씨·링클리·크루루의 대사와 선택지",
@@ -288,6 +291,7 @@
       },
       "emulators": ["Mesen 2 · BGB · GBE+ · mGBA (Windows)", "VBA GX (Wii U 홈브류)"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀과 엔딩 감사 화면의 로고",
         "크랭키·펑키·캔디의 대사",
