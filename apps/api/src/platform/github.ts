@@ -36,6 +36,18 @@ function headers(token: string): Headers {
   });
 }
 
+function githubReadHeaders(token: string | undefined): Headers {
+  const requestHeaders = new Headers({
+    accept: 'application/vnd.github+json',
+    'user-agent': 'arqhive-api',
+    'x-github-api-version': '2022-11-28',
+  });
+  if (token !== undefined) {
+    requestHeaders.set('authorization', `Bearer ${token}`);
+  }
+  return requestHeaders;
+}
+
 /** 저장소에 라벨이 없으면 만든다(이미 있으면 422 → 그대로 둔다) */
 async function ensureLabel(
   token: string,
@@ -132,14 +144,7 @@ export async function fetchLatestStamp(
   token: string | undefined,
   repo: Repo,
 ): Promise<ReleaseStamp | null> {
-  const requestHeaders = new Headers({
-    accept: 'application/vnd.github+json',
-    'user-agent': 'arqhive-api',
-    'x-github-api-version': '2022-11-28',
-  });
-  if (token !== undefined) {
-    requestHeaders.set('authorization', `Bearer ${token}`);
-  }
+  const requestHeaders = githubReadHeaders(token);
   // 200과 빈 목록이 가끔 와서(10/23) 비면 다시 받는다(@arqhive/shared fetchReleaseList)
   const releases = await fetchReleaseList<ReleaseMeta>(() =>
     fetch(releasesUrl(repo), { headers: requestHeaders }),
@@ -156,16 +161,11 @@ export function fetchDownloadReleases(
   token: string | undefined,
   repo: Repo,
 ): Promise<readonly ReleaseAssets[] | null> {
-  const requestHeaders = new Headers({
-    accept: 'application/vnd.github+json',
-    'user-agent': 'arqhive-api',
-    'x-github-api-version': '2022-11-28',
-  });
-  if (token !== undefined) {
-    requestHeaders.set('authorization', `Bearer ${token}`);
-  }
+  const requestHeaders = githubReadHeaders(token);
   // 빈 목록을 그대로 세면 다운로드 수 0이 그날 기록으로 저장된다. 비면 다시 받고, 끝까지 비면 null(그날 기록에서 뺀다)
   return fetchReleaseList<ReleaseAssets>(() =>
     fetch(releasesUrl(repo), { headers: requestHeaders }),
   );
 }
+
+export { githubReadHeaders };

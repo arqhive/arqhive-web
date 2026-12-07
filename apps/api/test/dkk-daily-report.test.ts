@@ -18,6 +18,16 @@ const gameKey = 'dkk:game:donkey-kong-country-sfc';
 const firstGame = { title: '슈퍼 동키콩', total: 1053 };
 const prefix = 'SFC-Super.Donkey.Kong.KRPatch.';
 const env = {} as ApiEnv;
+const databaseEnv = {
+  ...env,
+  // biome-ignore lint/style/useNamingConvention: Worker 환경변수 이름
+  DATABASE_URL: 'test-db',
+};
+const authenticatedEnv = {
+  ...env,
+  // biome-ignore lint/style/useNamingConvention: Worker 환경변수 이름
+  GITHUB_ISSUES_TOKEN: 'test-token',
+};
 
 function asset(id: number, suffix: string, downloads: number, state = 'uploaded') {
   // biome-ignore lint/style/useNamingConvention: GitHub API 응답의 필드 이름
@@ -56,7 +66,7 @@ describe('DKK 일일 정산', () => {
       { slug: 'dkk:asset:101', total: 1046, day: '2026-12-02' },
     ]);
 
-    await expect(collectDkkDownloads('test-db', now)).resolves.toEqual([
+    await expect(collectDkkDownloads(databaseEnv, now)).resolves.toEqual([
       { ...firstGame, today: 7 },
     ]);
     expect(recordDownloadSnapshots).toHaveBeenCalledWith(
@@ -74,16 +84,22 @@ describe('DKK 일일 정산', () => {
   it('어제 스냅샷이 없는 게임은 오늘 증가분 없이 누적을 돌려준다', async () => {
     mockRelease();
     vi.mocked(recordDownloadSnapshots).mockResolvedValueOnce([]);
-    await expect(collectDkkDownloads('test-db', now)).resolves.toEqual([
+    await expect(collectDkkDownloads(databaseEnv, now)).resolves.toEqual([
       { ...firstGame, today: null },
     ]);
   });
 
-  it('DKK 정산은 오늘과 누적만 보낸다', async () => {
+  it('DKK 정산은 기존 GitHub 토큰으로 조회하고 오늘과 누적만 보낸다', async () => {
     mockRelease();
-    await runDkkDailyReport(env, now);
+    await runDkkDailyReport(authenticatedEnv, now);
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+      'https://api.github.com/repos/arqhive/donkey-kong-korean-translation/releases/tags/patches',
+      expect.objectContaining({ headers: expect.any(Headers) }),
+    );
+    const request = vi.mocked(fetch).mock.calls[0]?.[1];
+    expect(new Headers(request?.headers).get('authorization')).toBe('Bearer test-token');
     expect(notify).toHaveBeenCalledExactlyOnceWith(
-      env,
+      authenticatedEnv,
       expect.objectContaining({
         title: '프로젝트 DKK 다운로드 · 12/3(목)',
         description: '슈퍼 동키콩 · 오늘 — · 누적 1,053',
@@ -101,10 +117,30 @@ describe('DKK 일일 정산', () => {
       expect.objectContaining({ title: '일일 정산 · 12/3(목)' }),
     );
   });
+});
 
-  it('DKK 릴리스 장애를 해당 크론의 오류 처리로 전달한다', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
-    await expect(runDkkDailyReport(env, now)).rejects.toThrow('DKK release request failed (503)');
+describe('DKK GitHub 조회 실패', () => {
+  it('403 응답은 한도 헤더만 알린다', async () => {
+    const resetAt = '1796664420';
+    const response = new Response('sensitive error body', {
+      status: 403,
+      headers: {
+        'x-ratelimit-remaining': '0',
+        'x-ratelimit-reset': resetAt,
+        'retry-after': '60',
+      },
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response));
+    const details = [
+      'authenticated=true',
+      'x-ratelimit-remaining=0',
+      `x-ratelimit-reset=${resetAt}`,
+      'retry-after=60',
+    ];
+    await expect(runDkkDailyReport({ ...databaseEnv, ...authenticatedEnv }, now)).rejects.toThrow(
+      new Error(`DKK release request failed (403): ${details.join(', ')}`),
+    );
+    expect(recordDownloadSnapshots).not.toHaveBeenCalled();
     expect(notify).not.toHaveBeenCalled();
   });
 });
