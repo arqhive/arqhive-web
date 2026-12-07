@@ -1,10 +1,14 @@
 import { projectDkkGames } from '@arqhive/content/project-dkk';
 import { DKK_PATCH_RELEASE_PATH, dkkPatchVersion } from '@arqhive/shared';
+import type { ApiEnv } from '../../platform/env.ts';
+import { githubReadHeaders } from '../../platform/github.ts';
 import { kstDay } from './kst.ts';
 import { recordDownloadSnapshots } from './snapshots.ts';
 
 const releaseUrl = `https://api.github.com${DKK_PATCH_RELEASE_PATH}`;
 const requestTimeoutMs = 5000;
+const rateLimitHeaders = ['x-ratelimit-remaining', 'x-ratelimit-reset', 'retry-after'];
+const unsignedIntegerHeader = /^\d{1,12}$/u;
 
 interface DkkReleaseAsset {
   readonly id: number;
@@ -26,17 +30,21 @@ interface DkkDownloadRow {
   readonly today: number | null;
 }
 
-async function readDkkReleaseAssets(): Promise<readonly DkkReleaseAsset[]> {
+async function readDkkReleaseAssets(
+  token: string | undefined,
+): Promise<readonly DkkReleaseAsset[]> {
+  const headers = githubReadHeaders(token);
   const response = await fetch(releaseUrl, {
-    headers: {
-      accept: 'application/vnd.github+json',
-      'user-agent': 'arqhive-api',
-      'x-github-api-version': '2022-11-28',
-    },
+    headers,
     signal: AbortSignal.timeout(requestTimeoutMs),
   });
   if (!response.ok) {
-    throw new Error(`DKK release request failed (${response.status})`);
+    const rateLimit = rateLimitHeaders.flatMap((name) => {
+      const value = response.headers.get(name);
+      return value !== null && unsignedIntegerHeader.test(value) ? [`${name}=${value}`] : [];
+    });
+    const context = [`authenticated=${headers.has('authorization')}`, ...rateLimit];
+    throw new Error(`DKK release request failed (${response.status}): ${context.join(', ')}`);
   }
   const release = (await response.json()) as DkkRelease;
   if (release.draft || release.prerelease || !Array.isArray(release.assets)) {
@@ -46,10 +54,10 @@ async function readDkkReleaseAssets(): Promise<readonly DkkReleaseAsset[]> {
 }
 
 async function collectDkkDownloads(
-  databaseUrl: string | undefined,
+  { DATABASE_URL: databaseUrl, GITHUB_ISSUES_TOKEN: token }: ApiEnv,
   now: number,
 ): Promise<readonly DkkDownloadRow[]> {
-  const assets = await readDkkReleaseAssets();
+  const assets = await readDkkReleaseAssets(token);
   const measured = projectDkkGames.flatMap(({ slug, name, patchAssetPrefix }) => {
     if (patchAssetPrefix === undefined) {
       return [];
