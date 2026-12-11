@@ -231,8 +231,8 @@
     "patchDetails": {
       "originalEdition": "일본판",
       "editionSelection": "북미판의 일부 버그가 수정된 일본판을 선정했습니다.",
-      "emulators": ["RMG (Windows)"],
-      "hardware": "검수 중",
+      "emulators": ["RMG (Windows)", "Project64 (Windows)"],
+      "hardware": "확인 못함",
       "translationScope": [
         "타이틀 한글 로고와 파일 선택·옵션·일시정지 메뉴",
         "어드벤처 대사, 컷신 자막과 DK 랩 가사",
@@ -240,10 +240,9 @@
         "미니게임 안내·결과 문구와 일부 간판·그림 글자"
       ],
       "reviewNotes": [
-        "RMG에서 주요 화면과 플레이 구간 확인",
-        "일본판 원본에 BPS 패치를 적용한 결과가 한글 빌드와 일치함을 확인"
-      ],
-      "unverifiedReviewNotes": ["Wii U 버추얼 콘솔과 N64 본체 구동"]
+        "어드벤처를 101% 클리어하며 모든 번역 대상의 출력 확인",
+        "해금 요소를 포함한 게임 내 모든 콘텐츠의 동작 확인"
+      ]
     },
     "northAmericanName": "동키콩 64",
     "releaseYear": 1999,
