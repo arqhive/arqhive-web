@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { groupCatalog, type ReleasedGame, SORT_OPTIONS, type SortOrder } from '../model/catalog.ts';
+import { type CatalogGame, groupCatalog, SORT_OPTIONS, type SortOrder } from '../model/catalog.ts';
 import { useCatalogMotion } from '../model/use-catalog-motion.ts';
 import { GameCard } from './game-card.tsx';
 import { ReleaseTimeline } from './release-timeline.tsx';
@@ -14,7 +14,7 @@ function GameGroup({
   games,
 }: {
   readonly label: string;
-  readonly games: readonly ReleasedGame[];
+  readonly games: readonly CatalogGame[];
 }) {
   return (
     <section aria-label={label} className="space-y-3">
@@ -33,7 +33,7 @@ function GameGroup({
   );
 }
 
-export function ProjectDkkCatalog({ games }: { readonly games: readonly ReleasedGame[] }) {
+export function ProjectDkkCatalog({ games }: { readonly games: readonly CatalogGame[] }) {
   const [order, setOrder] = useState<SortOrder>('release');
   const { contentRef, capture } = useCatalogMotion(order);
   const groups = groupCatalog(games, order);
