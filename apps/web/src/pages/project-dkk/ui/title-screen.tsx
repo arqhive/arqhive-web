@@ -25,16 +25,16 @@ export function ScreenshotImage({
 
 export function TitleScreen({
   game,
-  patchVersion,
+  badge,
 }: {
   readonly game: CatalogGame;
-  readonly patchVersion?: string;
+  readonly badge?: string;
 }) {
   return (
     <div className="dkk-title-screen relative grid aspect-[4/3] w-full place-items-center text-xs">
-      {patchVersion ? (
+      {badge ? (
         <span className="absolute top-2 right-2 z-10 whitespace-nowrap rounded-full border border-white/20 bg-black/55 px-2 py-1 font-num font-semibold text-[0.625rem] text-white shadow-sm backdrop-blur-sm sm:top-3 sm:right-3 sm:text-xs">
-          {patchVersion}
+          {badge}
         </span>
       ) : null}
       {game.titleScreen ? (

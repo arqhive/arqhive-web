@@ -293,6 +293,88 @@
       "height": 144
     }
   ],
+  "donkey-kong-64": [
+    {
+      "src": "title.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/02.png",
+      "width": 1718,
+      "height": 1254
+    },
+    {
+      "src": "screenshots/02a.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/03.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/04.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/05.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/06.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/07.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/08.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/09.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/10.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/11.png",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "screenshots/12.png",
+      "width": 1718,
+      "height": 1302
+    },
+    {
+      "src": "screenshots/13.png",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "screenshots/14.png",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "screenshots/15.png",
+      "width": 1718,
+      "height": 1302
+    }
+  ],
   "diddy-kong-racing": [
     {
       "src": "title.png",

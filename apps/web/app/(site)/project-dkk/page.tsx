@@ -19,10 +19,17 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function ProjectDkkRoute() {
   const patches = await fetchDkkPatches();
+  // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: 작성 중인 상세는 로컬 개발 서버에서만 목록에 보인다.
+  const showDrafts = process.env.NODE_ENV === 'development';
   const games = projectDkkGames.flatMap((game) => {
     const patchVersion = patches?.[game.slug]?.version;
-    return patchVersion === undefined ? [] : [{ ...withTitleScreen(game), patchVersion }];
+    if (patchVersion !== undefined) {
+      return [{ ...withTitleScreen(game), patchVersion }];
+    }
+    const isDraft = game.patchDetails !== undefined && game.patchAssetPrefix === undefined;
+    return showDrafts && isDraft ? [withTitleScreen(game)] : [];
   });
+  const releasedCount = games.filter(({ patchVersion }) => patchVersion !== undefined).length;
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -33,7 +40,7 @@ export default async function ProjectDkkRoute() {
         <p className="break-keep text-ink-sub text-sm sm:text-base">{description}</p>
         {patches === null ? null : (
           <p className="break-keep text-ink-sub text-sm sm:text-base">
-            {projectDkkGames.length}개 중 <strong className="font-bold">{games.length}개</strong>의
+            {projectDkkGames.length}개 중 <strong className="font-bold">{releasedCount}개</strong>의
             패치가 만들어졌습니다.
           </p>
         )}
@@ -45,15 +52,14 @@ export default async function ProjectDkkRoute() {
           DKK의 한글 패치를 사용하여 다른 창작물을 만들어 공개적으로 배포하지 말아주세요.
         </p>
       </header>
-      {games.length > 0 ? (
-        <ProjectDkkCatalog games={games} />
-      ) : (
+      {games.length > 0 ? <ProjectDkkCatalog games={games} /> : null}
+      {patches === null || games.length === 0 ? (
         <p className="text-ink-sub text-sm sm:text-base">
           {patches === null
             ? '패치 출시 정보를 불러오지 못했습니다.'
             : '아직 공개된 패치가 없습니다.'}
         </p>
-      )}
+      ) : null}
     </div>
   );
 }

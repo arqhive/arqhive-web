@@ -34,16 +34,20 @@ function PatchNoteList({ notes }: { readonly notes: readonly string[] }) {
 
 function PatchVersion({
   version,
+  pendingRelease,
   changelog,
 }: {
   readonly version: string | undefined;
+  readonly pendingRelease: boolean;
   readonly changelog: ReactNode;
 }) {
   return (
     <>
-      <dt className="self-center text-ink-sub">버전</dt>
+      <dt className="self-center text-ink-sub">{pendingRelease ? '배포 상태' : '버전'}</dt>
       <dd className="flex min-w-0 flex-wrap items-center gap-2">
-        <span className="font-num font-semibold">{version ?? '확인 못함'}</span>
+        <span className="font-num font-semibold">
+          {version ?? (pendingRelease ? '배포 준비 중' : '확인 못함')}
+        </span>
         {changelog ? (
           <DkkDialog
             title="업데이트 내역"
@@ -117,7 +121,11 @@ export function PatchFacts({
         <dt className="text-ink-sub">기종</dt>
         <dd className="font-num font-semibold">{game.platform}</dd>
         {details || patchVersion ? (
-          <PatchVersion version={patchVersion} changelog={changelog} />
+          <PatchVersion
+            version={patchVersion}
+            pendingRelease={game.patchAssetPrefix === undefined && patchVersion === undefined}
+            changelog={changelog}
+          />
         ) : null}
         {details ? (
           <>
