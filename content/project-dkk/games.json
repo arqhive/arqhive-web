@@ -244,6 +244,7 @@
     "slug": "donkey-kong-64",
     "name": "동키콩 64",
     "patchCompleted": false,
+    "patchAssetPrefix": "N64-Donkey.Kong.64.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
       "editionSelection": "북미판의 일부 버그가 수정된 일본판을 선정했습니다.",
