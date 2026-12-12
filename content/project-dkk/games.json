@@ -247,7 +247,7 @@
     "patchDetails": {
       "originalEdition": "일본판",
       "editionSelection": "북미판의 일부 버그가 수정된 일본판을 선정했습니다.",
-      "emulators": ["RMG (Windows)", "Project64 (Windows)"],
+      "emulators": ["RMG (Windows)", "Project64 (Windows)", "Wii U VC (Custom ini)"],
       "hardware": "확인 못함",
       "translationScope": [
         "타이틀 한글 로고",
