@@ -255,6 +255,7 @@
       },
       "emulators": ["RMG (Windows)", "Project64 (Windows)", "Wii U VC (Custom ini)"],
       "hardware": "확인 못함",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 한글 로고",
         "파일 선택, 옵션 및 일시정지 메뉴",
