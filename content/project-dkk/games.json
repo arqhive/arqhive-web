@@ -248,6 +248,11 @@
     "patchDetails": {
       "originalEdition": "일본판",
       "editionSelection": "북미판의 일부 버그가 수정된 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "919F7E74", "sha1": "F0AD2B2BBF04D574ED7AFBB1BB6A4F0511DCD87D" },
+        "patched": { "crc32": "6BF5A21D", "sha1": "CABC1E7BEC216A98C75B47A7C456BBCB4D7E39EE" }
+      },
       "emulators": ["RMG (Windows)", "Project64 (Windows)", "Wii U VC (Custom ini)"],
       "hardware": "확인 못함",
       "translationScope": [
