@@ -181,21 +181,5 @@
         }
       ]
     }
-  },
-  {
-    "slug": "donkey-kong-country-gba",
-    "paragraphs": [
-      "동키콩은 디디콩에게 밤새 바나나 창고를 지켜 달라고 부탁했다. 동키가 자러 간 사이, 크레믈린 일당이 창고에 들이닥쳤다. 일당은 디디를 나무통에 가둬 덤불에 던져 버리고 바나나를 훔쳐 달아났다.",
-      "아침이 되자 크랭키콩이 동키를 깨워 창고에 가 보라고 했다. 창고는 텅 비었고 디디도 보이지 않았다. 크레믈린의 짓임을 알아챈 동키는 디디와 바나나를 되찾으러 정글로 나섰다."
-    ],
-    "source": {
-      "title": "GBA 일본판 오프닝과",
-      "links": [
-        {
-          "label": "닌텐도 공식 게임 소개",
-          "href": "https://www.nintendo.com/en-gb/Games/Game-Boy-Advance/Donkey-Kong-Country-266551.html"
-        }
-      ]
-    }
   }
 ]
