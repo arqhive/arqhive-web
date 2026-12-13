@@ -370,6 +370,36 @@
     "slug": "donkey-kong-country-gba",
     "name": "슈퍼 동키콩",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Super.Donkey.Kong.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "프로젝트 DKK의 판본 선정 원칙에 따라 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "2206B04D", "sha1": "FCA4288A99046DFD7DD193EE9F4F8114E3758FCD" },
+        "patched": { "crc32": "FE90742D", "sha1": "2251BB51ECDADBF3FAEAFBB37C7EA544DAAF5AFB" }
+      },
+      "emulators": ["mGBA (Windows)", "Mesen 2 (Windows)"],
+      "hardware": "확인 못함",
+      "translationScope": [
+        "타이틀 로고",
+        "파일 선택, 이름 입력 및 모드 선택 메뉴",
+        "월드와 스테이지 이름",
+        "오두막과 이벤트 대사",
+        "일시정지 안내",
+        "앨범과 수집 상태 화면",
+        "펑키 피싱",
+        "캔디의 댄스 스튜디오와 2인 댄스 배틀",
+        "DK 어택",
+        "가짜 크레딧",
+        "엔딩의 출연진 소개"
+      ],
+      "reviewNotes": [
+        "mGBA에서 본편 플레이와 2인 연결 플레이 동작 확인",
+        "Mesen 2에서 주요 화면의 한글 출력 확인",
+        "AI 번역 초안을 원문과 한 줄씩 직접 대조한 뒤 윤문"
+      ]
+    },
     "northAmericanName": "동키콩 컨트리",
     "releaseYear": 2003,
     "releaseMonth": 6,
