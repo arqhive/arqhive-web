@@ -381,6 +381,7 @@
       },
       "emulators": ["mGBA (Windows)", "Wii U VC"],
       "hardware": "3DS (open_agb_firm)",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고",
         "파일 선택, 이름 입력, 모드 선택 및 옵션 메뉴",
