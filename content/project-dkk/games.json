@@ -373,14 +373,14 @@
     "patchAssetPrefix": "GBA-Super.Donkey.Kong.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
-      "editionSelection": "프로젝트 DKK의 판본 선정 원칙에 따라 일본판을 선정했습니다.",
+      "editionSelection": "판본별 차이가 없어 프로젝트 DKK의 작업 방식에 따라 일본판을 선정했습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "2206B04D", "sha1": "FCA4288A99046DFD7DD193EE9F4F8114E3758FCD" },
         "patched": { "crc32": "FE90742D", "sha1": "2251BB51ECDADBF3FAEAFBB37C7EA544DAAF5AFB" }
       },
-      "emulators": ["mGBA (Windows)", "Mesen 2 (Windows)"],
-      "hardware": "확인 못함",
+      "emulators": ["mGBA (Windows)", "Mesen 2 (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
       "translationScope": [
         "타이틀 로고",
         "파일 선택, 이름 입력 및 모드 선택 메뉴",
