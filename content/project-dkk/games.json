@@ -447,6 +447,44 @@
     "slug": "donkey-kong-country-2-gba",
     "name": "슈퍼 동키콩 2",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Super.Donkey.Kong.2.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "프로젝트 DKK의 일본판 우선 원칙에 따라 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "27A1CC75", "sha1": "CD2A45C2AF945D5861684060F087DB44024DFE59" },
+        "patched": { "crc32": "2A3983A3", "sha1": "8D791875EA92B74714998BF1413C6272135E2B6F" }
+      },
+      "emulators": ["mGBA (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
+      "noJapaneseTextRemaining": true,
+      "translationScope": [
+        "타이틀 로고",
+        "파일 선택, 이름 입력, 모드 선택 및 옵션 메뉴",
+        "월드와 스테이지 이름",
+        "오프닝부터 엔딩까지의 대사",
+        "크랭키의 힌트와 링클리의 수업",
+        "스왕키의 퀴즈와 보스 타임 어택",
+        "스크랩북과 수집 현황",
+        "펑키의 챌린지, 익스프레스 레이스, 버그 캐처",
+        "디디의 대시",
+        "2인 플레이 규칙, 조작 안내와 기록 화면",
+        "사운드 플레이어 모드 제목",
+        "엔딩의 출연진 소개와 「크랭키의 비디오 게임 영웅들」 현수막"
+      ],
+      "reviewNotes": [
+        "어드벤처 「혼자서 플레이」 102% 클리어하며 번역 대상 확인",
+        "클리어 후 가능한 보스 타임 어택 번역 확인",
+        "모든 콘텐츠 정상 동작 확인",
+        "mGBA로 통신 대전(보너스 게임, 디디의 대시)의 UI 및 번역 확인",
+        "AI 번역 초안을 원문과 한 줄씩 직접 대조한 뒤 윤문"
+      ],
+      "unverifiedReviewNotes": [
+        "실기 GBA에서 미니 게임 2인 통신 대전",
+        "어드벤처 「둘이서 팀 플레이」 끝까지 플레이"
+      ]
+    },
     "northAmericanName": "동키콩 컨트리 2",
     "releaseYear": 2004,
     "releaseMonth": 6,

@@ -1,4 +1,91 @@
 {
+  "donkey-kong-country-2-gba": [
+    {
+      "src": "title.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/02.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/02a.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/03.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/04.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/05.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/06.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/07.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/07a.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/08.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/09.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/10.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/11.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/12.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/13.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/14.png",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "src": "screenshots/15.png",
+      "width": 240,
+      "height": 160
+    }
+  ],
   "donkey-kong-country-2-sfc": [
     {
       "src": "title-v1.0.1.png",
