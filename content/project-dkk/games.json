@@ -454,7 +454,7 @@
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "27A1CC75", "sha1": "CD2A45C2AF945D5861684060F087DB44024DFE59" },
-        "patched": { "crc32": "D9862DEB", "sha1": "7031F3C12B9B948638624DF7C67AD315A62CFECA" }
+        "patched": { "crc32": "2A3983A3", "sha1": "8D791875EA92B74714998BF1413C6272135E2B6F" }
       },
       "emulators": ["mGBA (Windows)", "Wii U VC"],
       "hardware": "3DS (open_agb_firm)",
