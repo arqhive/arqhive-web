@@ -447,6 +447,40 @@
     "slug": "donkey-kong-country-2-gba",
     "name": "슈퍼 동키콩 2",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Super.Donkey.Kong.2.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "프로젝트 DKK의 일본판 우선 원칙에 따라 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "27A1CC75", "sha1": "CD2A45C2AF945D5861684060F087DB44024DFE59" },
+        "patched": { "crc32": "D9862DEB", "sha1": "7031F3C12B9B948638624DF7C67AD315A62CFECA" }
+      },
+      "emulators": ["mGBA (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
+      "noJapaneseTextRemaining": true,
+      "translationScope": [
+        "타이틀 로고",
+        "파일 선택, 이름 입력, 모드 선택 및 옵션 메뉴",
+        "월드와 스테이지 이름",
+        "오프닝부터 엔딩까지의 대사",
+        "크랭키의 힌트와 링클리의 수업",
+        "스왕키의 퀴즈와 보스 타임 어택",
+        "스크랩북과 수집 현황",
+        "펑키의 챌린지, 익스프레스 레이스, 버그 캐처",
+        "디디의 대시",
+        "2인 플레이 규칙, 조작 안내와 기록 화면",
+        "사운드 플레이어 모드 제목",
+        "엔딩의 출연진 소개와 「크랭키의 비디오 게임 영웅들」 현수막"
+      ],
+      "reviewNotes": [
+        "mGBA에서 어드벤처 본편을 끝까지 플레이하며 한글 출력과 진행 확인",
+        "디디의 대시와 보스 타임 어택의 안내 문구와 기록 화면 확인",
+        "일본판 원본에 배포용 패치를 적용해 검수한 한글 롬과 일치하는지 확인",
+        "AI 번역 초안을 원문과 한 줄씩 직접 대조한 뒤 윤문"
+      ],
+      "unverifiedReviewNotes": ["실기 GBA에서 미니 게임 2인 통신 대전"]
+    },
     "northAmericanName": "동키콩 컨트리 2",
     "releaseYear": 2004,
     "releaseMonth": 6,
