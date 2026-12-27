@@ -552,6 +552,33 @@
     "slug": "donkey-kong-country-3-gba",
     "name": "슈퍼 동키콩 3",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Super.Donkey.Kong.3.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "일본판과 유럽판의 게임 진행에 차이가 없어 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "4DCF6E20", "sha1": "4657C3070BD7AD8CE89F0491FC0F19A4F14ADA88" },
+        "patched": { "crc32": "5C7B5BC6", "sha1": "58262C054778425E042D9FF08E5DD0D45AD0FD47" }
+      },
+      "emulators": ["mGBA (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
+      "translationScope": [
+        "타이틀 로고",
+        "건강·안전 경고 화면",
+        "파일 선택, 이름 입력, 모드 선택 및 옵션 메뉴",
+        "월드와 스테이지 이름",
+        "등장인물의 대사와 선택지",
+        "펑키의 보트 오두막, 스왕키의 대시, 크랭키의 도장과 미니게임 안내",
+        "랭킹과 칭호",
+        "엑스트라의 지역 목록과 기록 표시"
+      ],
+      "reviewNotes": [
+        "mGBA에서 대사와 선택지, 지도 이름, 랭킹과 메뉴의 한글 출력 확인",
+        "엑스트라에서 지역별 기록 표시 확인",
+        "Wii U VC와 3DS (open_agb_firm)에서 한글 패치 적용본 구동 확인"
+      ]
+    },
     "northAmericanName": "동키콩 컨트리 3",
     "releaseYear": 2005,
     "releaseMonth": 11,
