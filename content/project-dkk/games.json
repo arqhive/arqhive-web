@@ -450,7 +450,7 @@
     "patchAssetPrefix": "GBA-Super.Donkey.Kong.2.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
-      "editionSelection": "프로젝트 DKK의 일본판 우선 원칙에 따라 일본판을 선정했습니다.",
+      "editionSelection": "일본판, 북미판, 유럽판 사이에 큰 차이가 없어 일본판을 선정했습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "27A1CC75", "sha1": "CD2A45C2AF945D5861684060F087DB44024DFE59" },
@@ -552,6 +552,34 @@
     "slug": "donkey-kong-country-3-gba",
     "name": "슈퍼 동키콩 3",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Super.Donkey.Kong.3.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "일본판, 북미판, 유럽판 사이에 큰 차이가 없어 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": { "crc32": "4DCF6E20", "sha1": "4657C3070BD7AD8CE89F0491FC0F19A4F14ADA88" },
+        "patched": { "crc32": "5C7B5BC6", "sha1": "58262C054778425E042D9FF08E5DD0D45AD0FD47" }
+      },
+      "emulators": ["mGBA (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
+      "translationScope": [
+        "타이틀 로고",
+        "건강·안전 경고 화면",
+        "파일 선택, 이름 입력, 모드 선택 및 옵션 메뉴",
+        "월드와 스테이지 이름",
+        "등장인물의 대사와 선택지",
+        "펑키의 보트 오두막, 스왕키의 대시, 크랭키의 도장과 미니게임 안내",
+        "랭킹과 칭호",
+        "엑스트라의 지역 목록과 기록 표시"
+      ],
+      "reviewNotes": [
+        "메인 게임 「혼자서 플레이」 103% 클리어하며 모든 번역 대상 확인",
+        "모든 콘텐츠 정상 동작 확인",
+        "AI 번역 초안을 원문과 한 줄씩 직접 대조한 뒤 윤문"
+      ],
+      "unverifiedReviewNotes": ["메인 게임 「둘이서 플레이」 끝까지 완주"]
+    },
     "northAmericanName": "동키콩 컨트리 3",
     "releaseYear": 2005,
     "releaseMonth": 11,
