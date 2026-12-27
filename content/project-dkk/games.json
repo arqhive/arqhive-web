@@ -450,7 +450,7 @@
     "patchAssetPrefix": "GBA-Super.Donkey.Kong.2.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
-      "editionSelection": "프로젝트 DKK의 일본판 우선 원칙에 따라 일본판을 선정했습니다.",
+      "editionSelection": "일본판, 북미판, 유럽판 사이에 큰 차이가 없어 일본판을 선정했습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "27A1CC75", "sha1": "CD2A45C2AF945D5861684060F087DB44024DFE59" },
@@ -555,7 +555,7 @@
     "patchAssetPrefix": "GBA-Super.Donkey.Kong.3.KRPatch.",
     "patchDetails": {
       "originalEdition": "일본판",
-      "editionSelection": "일본판과 유럽판의 게임 진행에 차이가 없어 일본판을 선정했습니다.",
+      "editionSelection": "일본판, 북미판, 유럽판 사이에 큰 차이가 없어 일본판을 선정했습니다.",
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "4DCF6E20", "sha1": "4657C3070BD7AD8CE89F0491FC0F19A4F14ADA88" },
