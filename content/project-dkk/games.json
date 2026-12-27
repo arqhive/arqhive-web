@@ -563,6 +563,7 @@
       },
       "emulators": ["mGBA (Windows)", "Wii U VC"],
       "hardware": "3DS (open_agb_firm)",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고",
         "건강·안전 경고 화면",
