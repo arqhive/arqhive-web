@@ -236,7 +236,7 @@
     "releaseMonth": 11,
     "releaseDay": 21,
     "platform": "N64",
-    "series": "디디콩 레이싱 시리즈",
+    "series": "레이싱",
     "releaseRegion": "JP",
     "releaseSource": "https://www.nintendo.co.jp/n01/n64/software/1997.html"
   },
@@ -277,7 +277,7 @@
     "releaseMonth": 11,
     "releaseDay": 22,
     "platform": "N64",
-    "series": "동키콩 컨트리 시리즈",
+    "series": "3D 원작",
     "releaseRegion": "NA",
     "releaseSource": "https://www.mariowiki.com/Donkey_Kong_64"
   },
@@ -570,7 +570,7 @@
     "releaseMonth": 2,
     "releaseDay": 5,
     "platform": "NDS",
-    "series": "디디콩 레이싱 시리즈",
+    "series": "레이싱",
     "releaseRegion": "NA",
     "releaseSource": "https://www.sec.gov/Archives/edgar/vprr/0702/07023161.pdf"
   },
