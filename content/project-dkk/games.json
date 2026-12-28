@@ -50,7 +50,7 @@
       "hashes": {
         "version": "v1.0",
         "original": { "crc32": "695F4600", "sha1": "FCA5EBC5EEBC20B0088423631719FB2DC862B276" },
-        "patched": { "crc32": "99761C41", "sha1": "C4AA3AF3EA56EE5DCD4B277D0E4F864D6129C169" }
+        "patched": { "crc32": "BE53B761", "sha1": "17327121493EDC6CB5CFD238B52B36F20712A697" }
       },
       "emulators": ["Mesen 2(Windows)", "Wii U VC"],
       "hardware": "확인 못함",
