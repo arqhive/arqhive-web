@@ -90,15 +90,18 @@ function resolveHref(href: string | undefined, linkBase: string | undefined): st
 export function MarkdownBody({
   markdown,
   linkBase,
+  image,
   variant = 'compact',
 }: {
   readonly markdown: string;
   readonly linkBase?: string | undefined;
+  readonly image?: Components['img'];
   /** compact: 모달 등 좁은 곳 / reading: 읽는 페이지(가이드) */
   readonly variant?: 'compact' | 'reading';
 }) {
   const block = variant === 'reading' ? READING : COMPACT;
   const components: Components = {
+    ...(image ? { img: image } : {}),
     h1: () => null,
     h2: ({ children }) => <h3 className={block.h2}>{children}</h3>,
     h3: ({ children }) => <h4 className={block.h3}>{children}</h4>,

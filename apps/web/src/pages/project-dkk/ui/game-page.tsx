@@ -6,11 +6,14 @@ import { QueryProvider } from '@/shared/query';
 import { dkkChangelogLinkBase, fetchDkkChangelog } from '../api/changelog.ts';
 import type { DkkPatch } from '../api/patch-releases.ts';
 import { type CatalogGame, type GameScreenshot, gameTitle } from '../model/catalog.ts';
+import { gameMediaUrl } from '../model/title-screen.server.ts';
 import { DkkComments } from './comments.tsx';
 import { PatchFacts } from './patch-facts.tsx';
 import { ScreenshotGallery } from './screenshot-gallery.tsx';
-import { TitleScreen } from './title-screen.tsx';
+import { ScreenshotImage, TitleScreen } from './title-screen.tsx';
 import './game-page.css';
+
+const featureScreenshotPath = /^[\w-]+(?:\/[\w-]+)*\.png$/;
 
 function PatchDownloadLink({
   href,
@@ -32,6 +35,31 @@ function PatchDownloadLink({
       </span>
       패치 다운로드
     </a>
+  );
+}
+
+function GameFeatures({
+  slug,
+  features,
+}: {
+  readonly slug: string;
+  readonly features: (typeof projectDkkFeatures)[number];
+}) {
+  return (
+    <section className="space-y-5 border-line border-t pt-6 sm:pt-8">
+      <h2 className="font-bold font-title text-2xl sm:text-3xl">{features.title}</h2>
+      <MarkdownBody
+        markdown={features.markdown.join('\n')}
+        variant="reading"
+        image={({ src, alt }) =>
+          typeof src === 'string' && featureScreenshotPath.test(src) ? (
+            <span className="relative mt-2 mb-4 block aspect-[3/2] w-full max-w-60 overflow-hidden rounded-md border border-line">
+              <ScreenshotImage src={gameMediaUrl(slug, src)} alt={alt ?? ''} />
+            </span>
+          ) : null
+        }
+      />
+    </section>
   );
 }
 
@@ -114,12 +142,7 @@ export async function ProjectDkkGamePage({
           }
         />
       </div>
-      {features ? (
-        <section className="space-y-5 border-line border-t pt-6 sm:pt-8">
-          <h2 className="font-bold font-title text-2xl sm:text-3xl">{features.title}</h2>
-          <MarkdownBody markdown={features.markdown.join('\n')} variant="reading" />
-        </section>
-      ) : null}
+      {features ? <GameFeatures slug={game.slug} features={features} /> : null}
       {comments ? (
         <QueryProvider>
           <DkkComments

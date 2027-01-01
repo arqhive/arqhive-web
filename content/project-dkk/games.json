@@ -434,6 +434,41 @@
     "slug": "mario-vs-donkey-kong",
     "name": "마리오 vs. 동키콩",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Mario.vs.Donkey.Kong.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "카드 e+ 내장 스테이지 14개가 수록된 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": {
+          "crc32": "7C2B5269",
+          "sha1": "5DA406AB472E9BCBF8709842731525F8FCA35559"
+        },
+        "patched": {
+          "crc32": "EE6AB3C5",
+          "sha1": "03BADCBD53A9221A78BBA0914232AD61C1A86C15"
+        }
+      },
+      "emulators": ["mGBA (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
+      "noJapaneseTextRemaining": true,
+      "translationScope": [
+        "타이틀 로고",
+        "파일 선택, 옵션 및 일시정지 메뉴",
+        "컷씬 자막",
+        "월드와 스테이지 이름 및 시작 안내",
+        "조작 도움말과 지도 표지판",
+        "결과 화면, 보너스 게임과 게임 오버",
+        "카드 e+ 메뉴, 안내 문구와 내장 스테이지 이름 14개"
+      ],
+      "reviewNotes": [
+        "월드와 엑스퍼트를 모두 클리어하며 모든 번역 대상 확인",
+        "챌린지 모두 클리어",
+        "그 외 모든 콘텐츠 확인",
+        "카드 e+ 내장 스테이지 추가·삭제, 재시작 후 저장 유지와 스테이지의 동작 확인"
+      ],
+      "unverifiedReviewNotes": ["실물 카드 e리더+와의 통신"]
+    },
     "northAmericanName": "마리오 vs. 동키콩",
     "releaseYear": 2004,
     "releaseMonth": 5,
