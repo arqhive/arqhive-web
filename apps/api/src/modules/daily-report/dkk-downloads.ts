@@ -26,6 +26,7 @@ interface DkkRelease {
 
 interface DkkDownloadRow {
   readonly title: string;
+  readonly platform: string;
   readonly total: number;
   readonly today: number | null;
 }
@@ -58,7 +59,7 @@ async function collectDkkDownloads(
   now: number,
 ): Promise<readonly DkkDownloadRow[]> {
   const assets = await readDkkReleaseAssets(token);
-  const measured = projectDkkGames.flatMap(({ slug, name, patchAssetPrefix }) => {
+  const measured = projectDkkGames.flatMap(({ slug, name, platform, patchAssetPrefix }) => {
     if (patchAssetPrefix === undefined) {
       return [];
     }
@@ -76,13 +77,14 @@ async function collectDkkDownloads(
           {
             slug: `dkk:game:${slug}`,
             title: name,
+            platform,
             total: patches.reduce((sum, patch) => sum + patch.total, 0),
             patches,
           },
         ];
   });
   if (!databaseUrl || measured.length === 0) {
-    return measured.map(({ title, total }) => ({ title, total, today: null }));
+    return measured.map(({ title, platform, total }) => ({ title, platform, total, today: null }));
   }
 
   // 파일 교체로 GitHub 카운터가 초기화될 수 있어 버전명 대신 파일 ID로 비교한다.
@@ -91,8 +93,9 @@ async function collectDkkDownloads(
     kstDay(now, 1),
   ]);
   const priorTotals = new Map(previous.map(({ slug, total }) => [slug, total]));
-  return measured.map(({ slug, title, total, patches }) => ({
+  return measured.map(({ slug, title, platform, total, patches }) => ({
     title,
+    platform,
     total,
     today: priorTotals.has(slug)
       ? patches.reduce(
