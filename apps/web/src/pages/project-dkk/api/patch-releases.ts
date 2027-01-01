@@ -10,6 +10,8 @@ const versionOrder = new Intl.Collator('en', { numeric: true });
 
 interface PatchReleaseAsset extends Pick<ReleaseAsset, 'name' | 'browser_download_url'> {
   readonly state: string;
+  // biome-ignore lint/style/useNamingConvention: GitHub API 응답의 필드 이름을 그대로 쓴다.
+  readonly created_at?: string;
 }
 
 interface PatchRelease {
@@ -21,12 +23,13 @@ interface PatchRelease {
 interface DkkPatch {
   readonly version: string;
   readonly downloadUrl: string;
+  readonly releasedAt: string | undefined;
 }
 
 function newestPatch(assets: readonly PatchReleaseAsset[], prefix: string): DkkPatch | undefined {
-  const patches = assets.flatMap(({ name, browser_download_url: downloadUrl }) => {
+  const patches = assets.flatMap(({ name, browser_download_url: downloadUrl, created_at }) => {
     const version = dkkPatchVersion(name, prefix);
-    return version === undefined ? [] : [{ version, downloadUrl }];
+    return version === undefined ? [] : [{ version, downloadUrl, releasedAt: created_at }];
   });
   return patches.sort((a, b) => versionOrder.compare(a.version, b.version)).at(-1);
 }

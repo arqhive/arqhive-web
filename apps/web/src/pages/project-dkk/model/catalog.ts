@@ -10,6 +10,7 @@ type SortOrder = keyof typeof SORT_OPTIONS;
 type CatalogGame = ProjectDkkGame & {
   readonly titleScreen?: string;
   readonly patchVersion?: string;
+  readonly patchNewUntil?: number;
 };
 interface GameScreenshot {
   readonly src: string;
