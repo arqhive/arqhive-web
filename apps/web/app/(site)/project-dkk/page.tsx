@@ -10,6 +10,9 @@ import { pageMetadata } from '@/shared/lib';
 
 // biome-ignore lint/security/noSecrets: 공개 페이지의 한국어 소개 문구다.
 const description = '동키콩 시리즈의 한글 패치를 제작하는 프로젝트입니다.';
+const newPatchHours = 168;
+const millisecondsPerHour = 3_600_000;
+const newPatchDurationMs = newPatchHours * millisecondsPerHour;
 
 export const metadata: Metadata = pageMetadata({
   title: '프로젝트 DKK | 동키콩 시리즈 한글 패치',
@@ -21,10 +24,19 @@ export default async function ProjectDkkRoute() {
   const patches = await fetchDkkPatches();
   // biome-ignore lint/style/noProcessEnv lint/correctness/noProcessGlobal: 작성 중인 상세는 로컬 개발 서버에서만 목록에 보인다.
   const showDrafts = process.env.NODE_ENV === 'development';
+  const now = Date.now();
   const games = projectDkkGames.flatMap((game) => {
-    const patchVersion = patches?.[game.slug]?.version;
-    if (patchVersion !== undefined) {
-      return [{ ...withTitleScreen(game), patchVersion }];
+    const patch = patches?.[game.slug];
+    if (patch !== undefined) {
+      const releasedAt = Date.parse(patch.releasedAt ?? '');
+      const expiresAt = releasedAt + newPatchDurationMs;
+      return [
+        {
+          ...withTitleScreen(game),
+          patchVersion: patch.version,
+          ...(releasedAt <= now && now < expiresAt ? { patchNewUntil: expiresAt } : {}),
+        },
+      ];
     }
     const isDraft = game.patchDetails !== undefined && game.patchAssetPrefix === undefined;
     return showDrafts && isDraft ? [withTitleScreen(game)] : [];
