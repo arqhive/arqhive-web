@@ -451,6 +451,7 @@
       },
       "emulators": ["mGBA (Windows)", "Wii U VC"],
       "hardware": "3DS (open_agb_firm)",
+      "noJapaneseTextRemaining": true,
       "translationScope": [
         "타이틀 로고",
         "파일 선택, 옵션 및 일시정지 메뉴",
