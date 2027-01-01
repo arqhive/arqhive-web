@@ -449,7 +449,7 @@
           "sha1": "03BADCBD53A9221A78BBA0914232AD61C1A86C15"
         }
       },
-      "emulators": ["mGBA", "Mesen2", "Wii U VC"],
+      "emulators": ["mGBA (Windows)", "Wii U VC"],
       "hardware": "3DS (open_agb_firm)",
       "translationScope": [
         "타이틀 로고",
