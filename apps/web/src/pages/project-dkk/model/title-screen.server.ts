@@ -15,6 +15,11 @@ function mediaUrl(slug: string, path: string): string {
   return `${DKK_MEDIA_ORIGIN}/${slug}/${path}`;
 }
 
+function gameMediaUrl(slug: string, path: string): string {
+  const local = `dkk-screens/${slug}/${path}`;
+  return existsSync(join(cwd(), 'public', local)) ? `/${local}` : mediaUrl(slug, path);
+}
+
 function withTitleScreen(game: ProjectDkkGame): CatalogGame {
   const path = `dkk-screens/${game.slug}/title.png`;
   if (existsSync(join(cwd(), 'public', path))) {
@@ -70,4 +75,4 @@ function gameScreenshots(slug: string): GameScreenshot[] {
     : (published[slug] ?? []).map((image) => ({ ...image, src: mediaUrl(slug, image.src) }));
 }
 
-export { gameScreenshots, withTitleScreen };
+export { gameMediaUrl, gameScreenshots, withTitleScreen };
