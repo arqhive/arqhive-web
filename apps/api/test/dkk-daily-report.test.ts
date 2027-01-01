@@ -15,7 +15,7 @@ vi.mock('../src/modules/notifications/index.ts', () => ({ notify: vi.fn() }));
 
 const now = Date.parse('2026-12-03T14:50:00Z');
 const gameKey = 'dkk:game:donkey-kong-country-sfc';
-const firstGame = { title: '슈퍼 동키콩', total: 1053 };
+const firstGame = { title: '슈퍼 동키콩', platform: 'SFC', total: 1053 };
 const prefix = 'SFC-Super.Donkey.Kong.KRPatch.';
 const env = {} as ApiEnv;
 const databaseEnv = {
@@ -29,12 +29,18 @@ const authenticatedEnv = {
   GITHUB_ISSUES_TOKEN: 'test-token',
 };
 
-function asset(id: number, suffix: string, downloads: number, state = 'uploaded') {
+function asset(
+  id: number,
+  suffix: string,
+  downloads: number,
+  options?: { namePrefix?: string; state?: string },
+) {
+  const { namePrefix = prefix, state = 'uploaded' } = options ?? {};
   // biome-ignore lint/style/useNamingConvention: GitHub API 응답의 필드 이름
-  return { id, name: `${prefix}${suffix}`, state, download_count: downloads };
+  return { id, name: `${namePrefix}${suffix}`, state, download_count: downloads };
 }
 
-function mockRelease() {
+function mockRelease(extraAssets: readonly ReturnType<typeof asset>[] = []) {
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue(
@@ -45,7 +51,8 @@ function mockRelease() {
           asset(101, 'v1.0.zip', 1049),
           asset(103, 'v1.0.1.zip', 4),
           asset(104, 'v1.0.1.zip.sha256', 850),
-          asset(105, 'v1.0.2.zip', 980, 'open'),
+          asset(105, 'v1.0.2.zip', 980, { state: 'open' }),
+          ...extraAssets,
         ],
       }),
     ),
@@ -89,7 +96,7 @@ describe('DKK 일일 정산', () => {
     ]);
   });
 
-  it('DKK 정산은 기존 GitHub 토큰으로 조회하고 오늘과 누적만 보낸다', async () => {
+  it('DKK 정산은 기존 GitHub 토큰으로 조회하고 비교 기록이 없으면 오늘 합계를 비워 둔다', async () => {
     mockRelease();
     await runDkkDailyReport(authenticatedEnv, now);
     expect(fetch).toHaveBeenCalledExactlyOnceWith(
@@ -102,7 +109,50 @@ describe('DKK 일일 정산', () => {
       authenticatedEnv,
       expect.objectContaining({
         title: '프로젝트 DKK 다운로드 · 12/3(목)',
-        description: '슈퍼 동키콩 · 오늘 — · 누적 1,053',
+        description:
+          '**오늘 전체 합계 —**\n\n**SFC · 오늘 합계 —**\n슈퍼 동키콩 · 오늘 — · 누적 1,053',
+      }),
+    );
+  });
+});
+
+describe('정산 메시지', () => {
+  it('오늘 다운로드를 기종별로 합산하고 집계 가능한 작품의 전체 합계를 표시한다', async () => {
+    mockRelease([
+      asset(201, 'v1.0.zip', 15, { namePrefix: 'GB-Super.Donkey.Kong.GB.KRPatch.' }),
+      asset(202, 'v1.0.zip', 100, { namePrefix: 'GBA-Super.Donkey.Kong.KRPatch.' }),
+      asset(203, 'v1.0.zip', 26, { namePrefix: 'GBA-Mario.vs.Donkey.Kong.KRPatch.' }),
+      asset(204, 'v1.0.zip', 16, { namePrefix: 'GBA-Super.Donkey.Kong.2.KRPatch.' }),
+    ]);
+    const yesterday = '2026-12-02';
+    vi.mocked(recordDownloadSnapshots).mockResolvedValueOnce([
+      { slug: gameKey, total: 1046, day: yesterday },
+      { slug: 'dkk:asset:101', total: 1046, day: yesterday },
+      { slug: 'dkk:game:donkey-kong-country-gba', total: 93, day: yesterday },
+      { slug: 'dkk:asset:202', total: 93, day: yesterday },
+      { slug: 'dkk:game:mario-vs-donkey-kong', total: 26, day: yesterday },
+      { slug: 'dkk:asset:203', total: 26, day: yesterday },
+    ]);
+
+    await runDkkDailyReport(databaseEnv, now);
+
+    expect(notify).toHaveBeenCalledExactlyOnceWith(
+      databaseEnv,
+      expect.objectContaining({
+        description: [
+          '**오늘 전체 합계 14회 (일부 미집계)**',
+          '',
+          '**SFC · 오늘 합계 7회**',
+          '슈퍼 동키콩 · 오늘 7 · 누적 1,053',
+          '',
+          '**GB · 오늘 합계 —**',
+          '슈퍼 동키콩 GB · 오늘 — · 누적 15',
+          '',
+          '**GBA · 오늘 합계 7회 (일부 미집계)**',
+          '슈퍼 동키콩 · 오늘 7 · 누적 100',
+          '마리오 vs. 동키콩 · 오늘 0 · 누적 26',
+          '슈퍼 동키콩 2 · 오늘 — · 누적 16',
+        ].join('\n'),
       }),
     );
   });

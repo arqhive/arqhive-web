@@ -177,22 +177,38 @@ function buildDailyReport(input: {
   };
 }
 
+function dkkTodayTotal(rows: readonly DkkDownloadRow[]): string {
+  const counted = rows.map(({ today }) => today).filter((today) => today !== null);
+  if (counted.length === 0) {
+    return '—';
+  }
+  const total = counted.reduce((sum, today) => sum + today, 0);
+  return `${number(total)}회${counted.length < rows.length ? ' (일부 미집계)' : ''}`;
+}
+
 function buildDkkDailyReport(
   day: string,
   downloads: readonly DkkDownloadRow[],
   siteUrl: string,
 ): DiscordMessage {
   const heading = `프로젝트 DKK 다운로드 · ${shortKstLabel(day)}`;
+  const groups = Map.groupBy(downloads, ({ platform }) => platform);
   return {
     content: heading,
     title: heading,
     url: siteUrl,
-    description: downloads
-      .map(
-        ({ title, today, total }) =>
-          `${title} · 오늘 ${today === null ? '—' : number(today)} · 누적 ${number(total)}`,
-      )
-      .join('\n'),
+    description: [
+      `**오늘 전체 합계 ${dkkTodayTotal(downloads)}**`,
+      ...Array.from(groups, ([platform, rows]) =>
+        [
+          `**${platform} · 오늘 합계 ${dkkTodayTotal(rows)}**`,
+          ...rows.map(
+            ({ title, today, total }) =>
+              `${title} · 오늘 ${today === null ? '—' : number(today)} · 누적 ${number(total)}`,
+          ),
+        ].join('\n'),
+      ),
+    ].join('\n\n'),
     color: COLOR_REPORT,
   };
 }
