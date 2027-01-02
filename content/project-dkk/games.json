@@ -572,8 +572,44 @@
   },
   {
     "slug": "dk-king-of-swing",
-    "name": "대롱대롱 동키",
+    "name": "흔들흔들 동키",
     "patchCompleted": false,
+    "patchAssetPrefix": "GBA-Bura.Bura.Donkey.KRPatch.",
+    "patchDetails": {
+      "originalEdition": "일본판",
+      "editionSelection": "일본판과 북미판의 스테이지 구성, 조작과 타임어택 기준에 차이가 없어 일본판을 선정했습니다.",
+      "hashes": {
+        "version": "v1.0",
+        "original": {
+          "crc32": "89B09753",
+          "sha1": "EC5671ABBB5DC39531F2E3630FC968EE050E12B2"
+        },
+        "patched": {
+          "crc32": "C2F67CF4",
+          "sha1": "4F01F9CD924FDDD2E99EFAFB52F0B82A1243E32A"
+        }
+      },
+      "emulators": ["mGBA (Windows)", "Mesen (Windows)", "Wii U VC"],
+      "hardware": "3DS (open_agb_firm)",
+      "translationScope": [
+        "타이틀 로고",
+        "파일·모드 선택, 옵션 및 일시정지 메뉴",
+        "오프닝부터 엔딩까지의 대사와 크랭키의 조작 안내",
+        "지도 간판과 월드·스테이지 이름",
+        "보너스와 타임어택",
+        "정글림픽의 경기 이름과 캐릭터 카드",
+        "경기 신호, 기록·결과 화면과 시상식 현수막",
+        "통신 메뉴와 카트리지 1개 배틀의 전송 안내 및 경기 화면",
+        "스태프롤의 영문 이름"
+      ],
+      "reviewNotes": [
+        "파일 선택 화면의 140% 달성 표시 확인",
+        "mGBA와 Mesen에서 대사, 메뉴, 지도와 경기 화면의 한글 출력 확인",
+        "카트리지 1개 배틀의 전송 안내와 경기 화면을 에뮬레이터에서 각각 확인",
+        "Wii U VC와 3DS open_agb_firm에서 한글판 구동 확인"
+      ],
+      "unverifiedReviewNotes": ["실기에서 다함께 정글림픽의 모든 모드 플레이"]
+    },
     "northAmericanName": "DK 킹 오브 스윙",
     "releaseYear": 2005,
     "releaseMonth": 2,
